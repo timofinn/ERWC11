@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.06 | Ad Vocab Flash Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#fbf1d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--ev);color:#fff;padding:22px max(4vw,16px) 18px;border-radius:0 0 14px 14px}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0 0 4px}
+h1{font:800 clamp(24px,4.5vw,36px)/1.05 Archivo,sans-serif;margin:0 0 6px}
+header p{margin:0;max-width:60ch;opacity:.92}
+main{max-width:720px;margin:auto;padding:16px max(4vw,16px) 32px}
+.decks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.decks button{font:500 14px Archivo,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+.decks button[aria-pressed=true]{background:var(--ev);color:#fff;border-color:var(--ev)}
+.toprow{display:flex;justify-content:space-between;font:500 13px Archivo,sans-serif;color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:99px;margin:6px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cr);transition:width .2s}
+.scene{perspective:1400px}
+.card{position:relative;min-height:340px;transition:transform .5s;transform-style:preserve-3d}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ev);border-radius:16px;padding:18px 20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.back{transform:rotateY(180deg);border-top-color:var(--cr)}
+.facehead{display:flex;justify-content:space-between;font:500 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.term{font:800 clamp(30px,7vw,52px)/1.05 Archivo,sans-serif;margin:auto 0;text-align:center;color:var(--ev);overflow-wrap:anywhere}
+.guess label{display:block;font:500 13px Archivo,sans-serif;color:var(--mute);margin-bottom:4px}
+.guess input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.back .t2{font:800 22px/1.1 Archivo,sans-serif;color:var(--cr);margin:10px 0 10px}
+.band{border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.band b{display:block;font:500 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.def{background:var(--soft);font-size:19px}
+.ad{background:var(--gold)}
+.yours{margin-top:auto;font-size:15px;color:var(--mute)}
+.nav{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.nav button{font:600 16px "Source Sans 3",sans-serif;padding:10px 18px;border-radius:10px;border:1px solid var(--ev);background:var(--ev);color:#fff;cursor:pointer;min-width:110px}
+.nav button.alt{background:var(--card);color:var(--ev)}
+.nav button.small{font-size:14px;padding:6px 14px;min-width:0}
+.nav button:focus-visible,.decks button:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:520px){.card{min-height:380px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+<header><p class="kick">ERWC 11 · 4.00 Selling a Feeling</p><h1>Ad Vocab Flash Cards</h1>
+<p>Thursday's quiz pulls from these 22 terms. Guess first, then flip. Your guess is the workout.</p></header>
+<main>
+<div class="decks" id="decks" role="group" aria-label="Pick a deck"></div>
+<div class="toprow"><span id="deckname"></span><span id="count"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="scene"><div class="card" id="card">
+  <div class="face front" id="front">
+    <div class="facehead"><span id="tagF"></span><span>Front</span></div>
+    <div class="term" id="term"></div>
+    <div class="guess"><label for="guess">Your guess</label>
+    <input id="guess" type="text" autocomplete="off" placeholder="What does it mean? Type it, then flip"></div>
+  </div>
+  <div class="face back" id="back" aria-hidden="true">
+    <div class="facehead"><span id="tagB"></span><span>Back</span></div>
+    <div class="t2" id="term2"></div>
+    <div class="band def"><b>What it means</b><span id="def"></span></div>
+    <div class="band ad"><b>Real ad</b><span id="ad"></span></div>
+    <div class="yours" id="yours"></div>
+  </div>
+</div></div>
+<div class="nav">
+  <button class="alt" id="prev" type="button">&larr; Back</button>
+  <button id="flip" type="button" aria-pressed="false">Flip card</button>
+  <button class="alt" id="next" type="button">Next &rarr;</button>
+</div>
+<div class="nav">
+  <button class="alt small" id="shuffle" type="button">Shuffle</button>
+  <button class="alt small" id="restart" type="button">Restart</button>
+</div>
+<div class="hint">Enter flips the card. Arrow keys move between cards.</div>
+<div class="sr" id="live" aria-live="polite"></div>
+</main>
+<script>
+{
+const ALL=[
+{d:"4.01",f:"Who's it for",t:"target audience",m:"The exact people an ad is built for.",a:"Apple, \"Misunderstood\": built for parents of teens, not for the teens."},
+{d:"4.01",f:"Who's it for",t:"demographic",m:"The stats version of an audience: age, money, where you live.",a:"Apple's \"Misunderstood\" audience in stats: parents, about 35 to 55, with a teen at home."},
+{d:"4.03",f:"Industry talk",t:"unspoken promise",m:"The feeling an ad promises without ever saying it.",a:"John Lewis, \"The Long Wait\": give the right gift and you're the one who feels the joy."},
+{d:"4.03",f:"Industry talk",t:"tagline",m:"The short line that sticks to the brand.",a:"Nike: \"Just Do It.\""},
+{d:"4.03",f:"Industry talk",t:"jingle",m:"A song written to get the brand stuck in your head.",a:"Coca-Cola's trucks: \"Holidays are coming, holidays are coming...\""},
+{d:"4.03",f:"Industry talk",t:"call to action",m:"The line that tells you what to do right now.",a:"\"Tap to shop.\" \"Order today.\" \"Link in bio.\""},
+{d:"4.03",f:"Borrowed trust",t:"expert appeal",m:"Someone with a title or a white coat vouches for it.",a:"Trident: \"4 out of 5 dentists recommend sugarless gum.\""},
+{d:"4.03",f:"Borrowed trust",t:"celebrity endorsement",m:"A famous face lends the product their cool.",a:"Matthew McConaughey has a staring contest with a bull for Lincoln."},
+{d:"4.03",f:"Borrowed trust",t:"athlete endorsement",m:"A star athlete says, basically, winners use this.",a:"Gatorade, \"Be Like Mike\" (1991), with Michael Jordan."},
+{d:"4.03",f:"Borrowed trust",t:"testimonial",m:"A regular person says, \"It worked for me.\"",a:"Chevy's \"Real People, Not Actors\" ads."},
+{d:"4.03",f:"Borrowed trust",t:"bandwagon",m:"Everybody's doing it, so you should too.",a:"McDonald's signs: \"Billions and billions served.\""},
+{d:"4.03",f:"Borrowed trust",t:"influencer marketing",m:"A creator you follow gets paid to post about it. Look for #ad or \"Paid partnership.\"",a:"Dunkin' put Charli D'Amelio's order on the menu as \"The Charli.\""},
+{d:"4.03",f:"Pressure",t:"urgency",m:"A clock. Act now or lose the deal.",a:"The countdown bar on an Amazon Lightning Deal."},
+{d:"4.03",f:"Pressure",t:"scarcity + FOMO",m:"Almost gone, and everyone else will have it.",a:"Fortnite's \"leaving soon\" item shop timers."},
+{d:"4.04",f:"How ads find you",t:"targeted advertising",m:"Ads picked for you, based on data about you.",a:"Look at one pair of sneakers, and sneaker ads follow you all over Instagram."},
+{d:"4.04",f:"How ads find you",t:"data avatar",m:"The version of you that lives in an ad company's data: your clicks, likes and location.",a:"To an ad company you might just be: 16, Bay Area, sneakers, up past midnight."},
+{d:"4.04",f:"How ads find you",t:"algorithm",m:"The rules an app uses to decide what shows up for you, ads included.",a:"YouTube picking which ad plays before your video."},
+{d:"4.04",f:"How ads find you",t:"bumper ad",m:"A 6-second ad you can't skip.",a:"YouTube rolled out bumper ads in 2016, a short answer to the skip button."},
+{d:"4.05",f:"The agency",t:"client",m:"The business that pays an ad agency to make its ad.",a:"John Lewis was the client. The agency adam&eve made \"The Long Wait.\""},
+{d:"4.05",f:"The agency",t:"creative brief",m:"The one-page plan for an ad: who it's for, their worry, the promise.",a:"Your trio's brief sheet. Buyer, worry, promise, moment."},
+{d:"4.05",f:"The agency",t:"copywriter",m:"The agency person who writes the words: taglines, scripts, slogans.",a:"Dan Wieden wrote Nike's \"Just Do It\" in 1988."},
+{d:"4.05",f:"The agency",t:"pain point",m:"The worry or problem the buyer wants fixed.",a:"Sensodyne: teeth that hurt when you sip something cold."}
+];
+const DECKS=[["all","All 22"],["4.01","4.01 Anchor Ads"],["4.03","4.03 Name That Move"],["4.04","4.04 Skip Button"],["4.05","4.05 The Brief"]];
+const $=id=>document.getElementById(id);
+let deck=[],i=0,flipped=false,guesses={},cur="all";
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+$("decks").innerHTML=DECKS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join("");
+function load(k,mix){cur=k;deck=ALL.filter(c=>k==="all"||c.d===k);if(mix||k==="all")deck=shuf(deck);i=0;guesses={};
+ document.querySelectorAll("#decks button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
+ $("deckname").textContent=DECKS.find(x=>x[0]===k)[1];show()}
+function setFlip(v){flipped=v;$("card").classList.toggle("flipped",v);$("flip").setAttribute("aria-pressed",v);
+ $("front").setAttribute("aria-hidden",v);$("back").setAttribute("aria-hidden",!v);
+ if(v){const g=guesses[i];$("yours").textContent=g?`Your guess: "${g}"`:"No guess? Next card, type one first.";$("live").textContent=deck[i].t+": "+deck[i].m}}
+function show(){const c=deck[i];setFlip(false);
+ $("term").textContent=c.t;$("term2").textContent=c.t;$("def").textContent=c.m;$("ad").textContent=c.a;
+ $("tagF").textContent=$("tagB").textContent=c.d+" · "+c.f;
+ $("guess").value=guesses[i]||"";$("count").textContent=`Card ${i+1} of ${deck.length}`;$("bar").style.width=((i+1)/deck.length*100)+"%"}
+$("guess").addEventListener("input",e=>guesses[i]=e.target.value.trim());
+$("guess").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();setFlip(true)}});
+$("flip").onclick=()=>setFlip(!flipped);
+$("next").onclick=()=>{if(i<deck.length-1){i++;show()}else $("live").textContent="Last card. Hit Shuffle to go again."};
+$("prev").onclick=()=>{if(i>0){i--;show()}};
+$("shuffle").onclick=()=>load(cur,true);
+$("restart").onclick=()=>{i=0;guesses={};show()};
+$("decks").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(b.dataset.k)});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
+ if(e.key==="ArrowRight")$("next").click();else if(e.key==="ArrowLeft")$("prev").click();else if(e.key==="Enter"||e.key===" "){e.preventDefault();setFlip(!flipped)}});
+load("all");
+}
+</script></body></html>
