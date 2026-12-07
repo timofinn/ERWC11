@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.03 | Name That Move</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Classical theme, same tokens as 4.01. */
+:root{
+  --paper:#FBF7EE; --card:#FFFDF8; --ink:#2A2724; --muted:#6B6358; --accent:#7A2E2A; --gold:#B8975A; --rule:#DCD2BF; --wash:#F3ECDD;
+  --display:"EB Garamond", Georgia, serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --util:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 56px}
+header{text-align:center;padding:18px 0 26px;border-bottom:1px solid var(--rule);margin-bottom:22px}
+.kicker{font-family:var(--util);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,7vw,50px);line-height:1.1;margin:.25em 0 .1em}
+.sub{font-style:italic;color:var(--accent);margin:0;font-size:19px}
+.orn{color:var(--gold);letter-spacing:.6em;margin:14px 0 0;font-size:13px}
+h2{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.2;margin:34px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2 .num{color:var(--accent)}
+h3.fam{font-family:var(--util);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:18px 0 6px}
+.meta{font-family:var(--util);font-size:14px;color:var(--muted);margin:0 0 14px}
+p{margin:0 0 12px}
+strong{font-weight:600}
+a{color:var(--accent)}
+.purpose{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:8px;padding:14px 18px 6px}
+.purpose p{margin:0 0 8px}
+.target{font-family:var(--util);font-size:15px;text-align:center;margin:12px 0 0}
+.prompt{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px 6px;margin:0 0 14px}
+.prompt h4,.hunt h4,.model h4{font-family:var(--util);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.hunt{background:var(--wash);border:1px solid var(--rule);border-radius:8px;padding:14px 18px 6px;margin:0 0 14px}
+.model{background:var(--card);border:1px dashed var(--gold);border-radius:8px;padding:14px 18px 6px;margin:0 0 14px}
+.stem{font-family:var(--util);font-size:16px;background:var(--wash);border-radius:6px;padding:8px 12px;margin:0 0 12px}
+.stuck{font-family:var(--util);font-size:15px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:0 0 14px;background:var(--card);font-size:16px}
+th,td{border:1px solid var(--rule);padding:9px 11px;text-align:left;vertical-align:top}
+th{font-family:var(--util);font-size:14px;letter-spacing:.04em;background:var(--wash)}
+td.term{font-weight:600;width:27%}
+.ex{color:var(--muted);font-size:15px}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.ad{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:10px 12px 8px}
+.ad img{width:100%;border-radius:6px;border:1px solid var(--rule);display:block}
+.ad p{margin:6px 0 0;font-size:16px}
+.ad .tag{font-family:var(--util);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.thumb{display:block;text-align:center;margin:0 0 6px}
+.thumb img{width:100%;max-width:420px;border:1px solid var(--rule);border-radius:8px}
+ul.tight{margin:0 0 10px;padding-left:1.2em}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks li{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:10px 14px 10px 40px;position:relative}
+.checks li::before{content:"\2713";position:absolute;left:14px;top:10px;color:var(--accent);font-weight:600}
+details.model summary,details.reveal summary{font-family:var(--util);font-size:15px;font-weight:600;color:var(--accent);cursor:pointer;list-style:none}
+details.model summary::before,details.reveal summary::before{content:"\25B8  "}
+details[open] summary::before{content:"\25BE  "}
+details.model[open] summary{margin-bottom:8px}
+details.reveal{margin:4px 0 0}
+.quiz{font-family:var(--util);font-size:15px;display:inline-flex;align-items:center;gap:8px;background:var(--wash);border:1px solid var(--rule);border-radius:99px;padding:6px 14px;cursor:pointer;margin:0 0 6px}
+.quiz input{width:18px;height:18px;accent-color:var(--accent)}
+body:has(#quizmode:checked) .mean{visibility:hidden}
+body:has(#quizmode:checked) td:has(.mean){cursor:pointer}
+body:has(#quizmode:checked) td:has(.mean):hover .mean,body:has(#quizmode:checked) td:has(.mean):focus-within .mean{visibility:visible}
+.spotter{display:block;text-align:center;font-family:var(--util);font-size:18px;font-weight:600;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:14px 18px;margin:0 0 8px}
+.spotter:hover{background:#5f2320}
+footer{text-align:center;color:var(--gold);letter-spacing:.6em;margin-top:40px;font-size:13px}
+@media (max-width:560px){.ads{grid-template-columns:1fr} td.term{width:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">4.00 Selling a Feeling</p>
+  <h1>4.03 | Name That Move</h1>
+  <p class="sub">Every ad borrows something. Catch what.</p>
+  <p class="orn" aria-hidden="true">◆ ◆ ◆</p>
+</header>
+<main>
+<div class="purpose">
+  <p>Ads borrow trust: a famous face, a doctor, a crowd.</p>
+  <p>Or they borrow pressure: a clock, a "last one."</p>
+  <p>Today you learn the names. Then you get ads with no labels.</p>
+  <p>Thursday's quiz pulls from this bank.</p>
+</div>
+<p class="target"><strong>Target:</strong> Name the move an ad uses to sell, and prove it.</p>
+
+<section>
+<h2>Warm-up</h2>
+<p class="meta">3 min · partners, out loud</p>
+<div class="prompt"><p>Sixty seconds each: What's the last thing an ad made you want? Who sold it to you: a person, a crowd, or a clock?</p></div>
+</section>
+
+<section>
+<h2><span class="num">I.</span> The Move Bank</h2>
+<p class="meta">15 min · notebook, left page: write each move and your own 5-word version</p>
+<label class="quiz"><input type="checkbox" id="quizmode"> Quiz mode: hide the meanings (hover or tap a row to peek)</label>
+
+<h3 class="fam">Industry talk</h3>
+<table>
+<tr><th>Move</th><th>What it means, and one ad that does it</th></tr>
+<tr><td class="term">Target audience</td><td tabindex="0"><span class="mean">The exact people the ad is built for. The <em>demographic</em> is the stats version: age, money, where you live.</span><br><span class="ex">Apple, "Misunderstood": built for parents of teens.</span></td></tr>
+<tr><td class="term">Unspoken promise</td><td tabindex="0"><span class="mean">The feeling the ad promises without ever saying it.</span><br><span class="ex">John Lewis, "The Long Wait": give the right gift and you're the one who gets it.</span></td></tr>
+<tr><td class="term">Tagline</td><td tabindex="0"><span class="mean">The short line that sticks to the brand.</span><br><span class="ex">Nike: "Just Do It."</span></td></tr>
+<tr><td class="term">Jingle</td><td tabindex="0"><span class="mean">A song written to get the brand stuck in your head.</span><br><span class="ex">Coca-Cola's trucks: "Holidays are coming, holidays are coming..."</span></td></tr>
+<tr><td class="term">Call to action</td><td tabindex="0"><span class="mean">The line that tells you what to do right now.</span><br><span class="ex">"Tap to shop." "Order today." "Link in bio."</span></td></tr>
+</table>
+
+<h3 class="fam">Borrowed trust</h3>
+<table>
+<tr><th>Move</th><th>What it means, and one ad that does it</th></tr>
+<tr><td class="term">Expert appeal</td><td tabindex="0"><span class="mean">Someone with a title or a white coat vouches for it.</span><br><span class="ex">Trident: "4 out of 5 dentists recommend sugarless gum." Plot twist: the 1976 survey asked about sugarless gum in general, not Trident. The fifth dentist said skip gum.</span></td></tr>
+<tr><td class="term">Celebrity endorsement</td><td tabindex="0"><span class="mean">A famous face lends the product their cool.</span><br><span class="ex">Matthew McConaughey has a staring contest with a bull for Lincoln. <a href="https://www.ispot.tv/ad/7Mxg/2015-lincoln-mkc-bull-featuring-matthew-mcconaughey" target="_blank" rel="noopener">&#9654; Watch "Bull"</a></span></td></tr>
+<tr><td class="term">Athlete endorsement</td><td tabindex="0"><span class="mean">A star athlete says, basically, winners use this.</span><br><span class="ex">Gatorade, "Be Like Mike" (1991), with Michael Jordan. <a href="https://www.youtube.com/watch?v=qs2BRSWzrJE" target="_blank" rel="noopener">&#9654; Watch</a></span></td></tr>
+<tr><td class="term">Testimonial</td><td tabindex="0"><span class="mean">A regular person says, "It worked for me."</span><br><span class="ex">Chevy's "Real People, Not Actors" ads.</span></td></tr>
+<tr><td class="term">Bandwagon</td><td tabindex="0"><span class="mean">Everybody's doing it, so you should too.</span><br><span class="ex">McDonald's signs: "Billions and billions served."</span></td></tr>
+<tr><td class="term">Influencer marketing</td><td tabindex="0"><span class="mean">A creator you follow gets paid to post about it. Look for "#ad" or "Paid partnership."</span><br><span class="ex">Dunkin' put Charli D'Amelio's order on the menu as "The Charli."</span></td></tr>
+</table>
+
+<h3 class="fam">Pressure</h3>
+<table>
+<tr><th>Move</th><th>What it means, and one ad that does it</th></tr>
+<tr><td class="term">Urgency</td><td tabindex="0"><span class="mean">A clock. Act now or lose the deal.</span><br><span class="ex">The countdown bar on an Amazon Lightning Deal.</span></td></tr>
+<tr><td class="term">Scarcity + FOMO</td><td tabindex="0"><span class="mean">Almost gone, and everyone else will have it.</span><br><span class="ex">Fortnite's "leaving soon" timers. In 2025, parents sued Epic, saying "limited" items stuck around for weeks. Epic says it already removed the timer.</span></td></tr>
+</table>
+<p class="stuck">Two moves can live in one ad. That's normal. Your job is to name the main one.</p>
+</section>
+
+<section>
+<h2><span class="num">II.</span> Watch Me Do One</h2>
+<p class="meta">4 min · eyes up, pencils down</p>
+<a class="thumb" href="https://www.youtube.com/watch?v=A4c6TvOxSko" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/A4c6TvOxSko/hqdefault.jpg" alt="Play McDonald's The Home Alone Meal on YouTube"></a>
+<p style="text-align:center"><a href="https://www.youtube.com/watch?v=A4c6TvOxSko" target="_blank" rel="noopener">&#9654; Mystery ad: McDonald's, "The Home Alone Meal" (2026)</a></p>
+<div class="prompt"><h4>Three questions, every ad</h4><ul class="tight"><li>Who's talking?</li><li>Why should I trust them?</li><li>Why buy it now?</li></ul></div>
+<details class="model"><summary>Show the model answer</summary><p><strong>Main move:</strong> Celebrity endorsement. <strong>Could also be:</strong> Urgency, since McDonald's says the meal drops 12/1. <strong>Evidence:</strong> The whole ad rides on Kevin McCallister, played by the same actor as the 1990 movie. I picked celebrity because the date is the cherry. The famous face is the sundae.</p></details>
+</section>
+
+<section>
+<h2><span class="num">III.</span> All Together Now</h2>
+<p class="meta">6 min · fingers up on three, everybody at once</p>
+<a class="thumb" href="https://www.youtube.com/watch?v=SX6JPpXZxYA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/SX6JPpXZxYA/hqdefault.jpg" alt="Play Amazon Joy Ride on YouTube"></a>
+<p style="text-align:center"><a href="https://www.youtube.com/watch?v=SX6JPpXZxYA" target="_blank" rel="noopener">&#9654; Mystery ad: Amazon, "Joy Ride" (2023)</a></p>
+<div class="prompt"><p><strong>1</strong> Unspoken promise &nbsp; <strong>2</strong> Celebrity endorsement &nbsp; <strong>3</strong> Bandwagon &nbsp; <strong>4</strong> Urgency</p><p class="stuck">Fingers up, then be ready to name the second it happened.</p><details class="reveal"><summary>Show the answer</summary><p>Mostly <strong>1, unspoken promise.</strong> Now prove it: what second sells the feeling?</p></details></div>
+</section>
+
+<section>
+<h2><span class="num">IV.</span> Name That Move</h2>
+<p class="meta">20 min · partners, one Chromebook · notebook, right page</p>
+<div class="hunt"><h4>Rules</h4><ul class="tight"><li>Watch each ad once. Rewind only to grab your time.</li><li>Each of you names a move out loud. If you agree, one of you argues for a different one anyway.</li><li>Pick the main move. Write one evidence line.</li></ul></div>
+<a class="spotter" href="4.03-move-spotter.html" target="_blank" rel="noopener">&#9654; Open Move Spotter</a>
+<p class="stuck" style="text-align:center">Tap every move while the ad plays. Then pick the main one for your table.</p>
+<p class="stem">Main move: ___. It could also be ___, but it's mostly ___ because at 0:__ ___.</p>
+<div class="ads">
+  <div class="ad"><a href="https://www.youtube.com/watch?v=suVKdrwxMsQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/suVKdrwxMsQ/hqdefault.jpg" alt="Play Mystery A, Sensodyne, on YouTube"></a><p><span class="tag">Mystery A</span><br>Sensodyne, "Clinical Repair" (16 sec)</p></div>
+  <div class="ad"><a href="https://www.youtube.com/watch?v=WvuS3Xz_q-8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/WvuS3Xz_q-8/hqdefault.jpg" alt="Play Mystery B, Walkers, on YouTube"></a><p><span class="tag">Mystery B</span><br>Walkers, "All Mariah Carey Wants" (2019)</p></div>
+  <div class="ad"><a href="https://www.youtube.com/watch?v=-lfHXKbsMLE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/-lfHXKbsMLE/hqdefault.jpg" alt="Play Mystery C, Google, on YouTube"></a><p><span class="tag">Mystery C</span><br>Google, "Home Alone Again" (2018). Same actor as the McDonald's ad. Same move?</p></div>
+  <div class="ad"><p><span class="tag">Mystery D: no video, just read</span><br>A sneaker brand posts: "500 pairs. Drops Friday, 7 a.m." That morning, a creator you follow posts an unboxing tagged #ad.</p></div>
+</div>
+<table>
+<tr><th>Ad</th><th>Main move</th><th>Could also be</th><th>Evidence line</th></tr>
+<tr><td>A</td><td></td><td></td><td></td></tr>
+<tr><td>B</td><td></td><td></td><td></td></tr>
+<tr><td>C</td><td></td><td></td><td></td></tr>
+<tr><td>D</td><td></td><td></td><td></td></tr>
+</table>
+<p class="stuck">Stuck? Ask the three questions: Who's talking? Why trust them? Why now?</p>
+</section>
+
+<section>
+<h2>Exit</h2>
+<p class="meta">5 min · notebook, under your table</p>
+<div class="prompt"><p>Which move works on you best? Name one place outside of ads where someone uses that same move on you: a coach, a friend, a group chat, a politician. Three sentences.</p></div>
+</section>
+
+<section>
+<h2>Success Looks Like</h2>
+<p class="meta">5 points, stamped before you leave</p>
+<ul class="checks">
+  <li>Move Bank: all 13 moves, each in your own words. (1)</li>
+  <li>Four mystery ads, each with a main move, a rival, and a timed evidence line. (3)</li>
+  <li>Exit names a real place outside ads where the move shows up. (1)</li>
+</ul>
+</section>
+</main>
+<footer aria-hidden="true">◆ ◆ ◆</footer>
+</div>
+</body>
+</html>
