@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.03 | Move Spotter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#c99a2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--ev);color:#fff;padding:18px max(4vw,16px)}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0}
+h1{font:800 clamp(26px,4.5vw,38px)/1.05 Archivo,sans-serif;margin:2px 0 6px}
+header ol{margin:0;padding-left:20px;opacity:.92;font-size:16px}
+main{max-width:1100px;margin:auto;padding:16px max(4vw,16px) 40px;display:grid;gap:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:sticky;top:0;z-index:2}
+.clock{font:800 44px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:4ch}
+.clock.run{color:var(--cr)}
+button{font:600 16px "Source Sans 3",sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+.go{background:var(--ev);color:#fff;border-color:var(--ev);min-width:96px}
+.adname{display:flex;align-items:center;gap:6px;margin-left:auto;font-weight:600}
+.adname input{font:inherit;width:9ch;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.fam{font:500 12px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:6px 0}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mv{min-height:64px;font-size:17px;line-height:1.15;text-align:left;border-left:6px solid var(--ev);transition:transform .08s}
+.mv.trust{border-left-color:var(--gold)}.mv.press{border-left-color:var(--cr)}
+.mv:active{transform:scale(.97)}
+.mv.flash{background:var(--soft)}
+h2{font:800 22px Archivo,sans-serif;margin:8px 0 0}
+.empty{color:var(--mute);font-style:italic}
+.ad{font:500 13px Archivo,sans-serif;color:var(--ev);margin:14px 0 4px;letter-spacing:.06em;text-transform:uppercase}
+.spot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.spot b{color:var(--cr)}
+.spot input{flex:1 1 220px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.spot .x{margin-left:auto;padding:4px 10px;font-size:14px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copy{background:var(--cr);color:#fff;border-color:var(--cr)}
+.note{color:var(--mute);font-size:15px}
+</style></head><body>
+<header><p class="kick">4.00 Selling a Feeling</p><h1>4.03 | Move Spotter</h1>
+<ol><li>Hit <b>Start</b> when the ad starts on the board.</li><li>Tap a move the second you spot it.</li><li>Finish each "because" line. Then copy your sentences.</li></ol></header>
+<main>
+<div class="bar"><span class="clock" id="clock">0:00</span>
+<button class="go" id="go">Start</button><button id="newad">New ad</button>
+<label class="adname">Ad <input id="ad" value="A" maxlength="12" aria-label="Which ad"></label></div>
+<section aria-label="Moves" id="board"></section>
+<section aria-label="Your sentences"><h2>Your sentences</h2><div id="list"></div>
+<div class="tools"><button class="copy" id="copy">Copy my sentences</button><button id="clear">Clear all</button><span class="note" id="msg"></span></div></section>
+</main>
+<script>
+{
+const FAM=[["Industry talk","",["Target audience","Unspoken promise","Tagline","Jingle","Call to action"]],
+["Borrowed trust","trust",["Expert appeal","Celebrity endorsement","Athlete endorsement","Testimonial","Bandwagon","Influencer marketing"]],
+["Pressure","press",["Urgency","Scarcity + FOMO"]]];
+const KEY="erwc11-move-spotter";
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{spots:[],ad:"A"};
+let t0=null,acc=0,tick=null;
+const $=id=>document.getElementById(id),save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const secs=()=>Math.floor((acc+(t0?Date.now()-t0:0))/1000);
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const draw=()=>{$("clock").textContent=fmt(secs())};
+$("ad").value=S.ad;
+$("board").innerHTML=FAM.map(([n,c,ms])=>`<p class="fam">${n}</p><div class="moves">${ms.map(m=>`<button class="mv ${c}" data-m="${m}">${m}</button>`).join("")}</div>`).join("");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const render=()=>{const L=$("list");if(!S.spots.length){L.innerHTML='<p class="empty">Tap a move above and it shows up here.</p>';return}
+let last=null,h="";S.spots.forEach((s,i)=>{if(s.ad!==last){h+=`<p class="ad">Ad ${esc(s.ad)}</p>`;last=s.ad}
+h+=`<div class="spot">This ad uses <b>${s.m}</b> because at <b>${fmt(s.t)}</b>, <input data-i="${i}" value="${esc(s.why)}" placeholder="what you saw or heard"><button class="x" data-del="${i}" aria-label="Delete">✕</button></div>`});L.innerHTML=h};
+$("go").onclick=()=>{if(t0){acc+=Date.now()-t0;t0=null;clearInterval(tick);$("go").textContent="Start";$("clock").classList.remove("run")}else{t0=Date.now();tick=setInterval(draw,250);$("go").textContent="Pause";$("clock").classList.add("run")}draw()};
+$("newad").onclick=()=>{t0=null;acc=0;clearInterval(tick);$("go").textContent="Start";$("clock").classList.remove("run");draw();
+const v=$("ad").value.trim();$("ad").value=/^[A-Y]$/i.test(v)?String.fromCharCode(v.toUpperCase().charCodeAt(0)+1):"";S.ad=$("ad").value;save();$("ad").focus()};
+$("ad").oninput=e=>{S.ad=e.target.value;save()};
+$("board").onclick=e=>{const b=e.target.closest(".mv");if(!b)return;
+S.spots.push({m:b.dataset.m,t:secs(),why:"",ad:$("ad").value.trim()||"?"});save();render();
+b.classList.add("flash");setTimeout(()=>b.classList.remove("flash"),300);
+$("msg").textContent=t0?"":"Tip: hit Start so the time is right.";};
+$("list").oninput=e=>{const i=e.target.dataset.i;if(i!=null){S.spots[i].why=e.target.value;save()}};
+$("list").onclick=e=>{const i=e.target.dataset.del;if(i!=null){S.spots.splice(+i,1);save();render()}};
+$("copy").onclick=async()=>{const txt=S.spots.map(s=>`Ad ${s.ad}: This ad uses ${s.m} because at ${fmt(s.t)}, ${s.why||"___"}.`).join("\n");
+if(!txt){$("msg").textContent="Nothing to copy yet.";return}
+try{await navigator.clipboard.writeText(txt);$("msg").textContent="Copied. Paste it where you need it."}
+catch{const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();$("msg").textContent="Copied."}};
+$("clear").onclick=()=>{if(confirm("Clear every sentence?")){S.spots=[];save();render()}};
+render();draw();
+}
+</script></body></html>
