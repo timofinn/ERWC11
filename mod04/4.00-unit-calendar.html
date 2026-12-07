@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.00 | Selling a Feeling: Unit Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--ev);color:#fff;padding:26px max(4vw,16px) 22px;border-radius:0 0 14px 14px}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0 0 4px}
+h1{font:800 clamp(26px,4.5vw,40px)/1.05 Archivo,sans-serif;margin:0 0 8px}
+header p{margin:0;max-width:60ch;opacity:.92}
+.count{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:99px;font:500 14px Archivo,sans-serif}
+main{padding:20px max(4vw,16px) 32px;display:grid;gap:20px;max-width:1180px;margin:auto}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}#detail{position:sticky;top:12px}}
+.hint{margin:0 0 4px;color:var(--mute);font-size:15px}
+.wk{font:500 13px Archivo,sans-serif;color:var(--mute);margin:14px 0 6px}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.d{min-height:92px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:transform .12s,box-shadow .12s}
+.d:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.d:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+.d.empty{visibility:hidden}
+.d.off{background:transparent;border-style:dashed;cursor:default;color:var(--mute)}.d.off:hover{transform:none;box-shadow:none}
+.d .dt{font:500 12px Archivo,sans-serif;color:var(--mute)}
+.d .t{font-weight:600;font-size:14px;line-height:1.2}
+.d .tag{margin-top:auto;font-size:12px;color:var(--mute)}
+.d.today{border:2px solid var(--cr)}.d.today .dt{color:var(--cr)}
+.d.pitch{background:var(--ev);color:#fff;border-color:var(--ev)}.d.pitch .dt,.d.pitch .tag{color:#d8eee3}
+.d.sel{box-shadow:0 0 0 3px var(--cr) inset}
+#detail{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--ev);border-radius:14px;padding:20px 22px}
+.meta{color:var(--mute);font:500 13px Archivo,sans-serif;margin:0}
+#detail h2{font:800 clamp(22px,3vw,28px)/1.1 Archivo,sans-serif;margin:4px 0 14px}
+.pts{display:inline-block;background:var(--cr);color:#fff;font:500 12px Archivo,sans-serif;padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+dl{margin:0;display:grid;gap:12px}
+dt{font:500 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ev)}
+dd{margin:2px 0 0}
+.target{background:var(--soft);border-radius:10px;padding:10px 12px}
+.terms span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin:3px 4px 0 0;font-size:15px}
+@media(max-width:560px){.d{min-height:74px;padding:6px}.d .t{font-size:12px}.d .tag{display:none}}
+</style></head><body>
+<header><p class="kick">ERWC 11 · Unit 4</p><h1>4.00 Selling a Feeling</h1>
+<p>Ads sell a feeling, then slip you a product. You learn how, then your trio pitches one to a client.</p>
+<span class="count" id="count"></span></header>
+<main>
+<section aria-label="Calendar"><p class="hint">Tap a day to see what's happening.</p><div id="grid"></div></section>
+<section id="detail" aria-live="polite"></section>
+</main>
+<script>
+{
+const D=[
+{d:"2026-12-03",lbl:"Thu 12/3",n:"4.01",t:"Anchor Ads",pts:"",tg:"Name who an ad is really for, and prove it.",dO:"Three holiday ads. Catch the moment each one turns, then prove its audience with one frame.",terms:["target audience","demographic"]},
+{d:"2026-12-04",lbl:"Fri 12/4",off:true,t:"No lesson"},
+{d:"2026-12-07",lbl:"Mon 12/7",n:"4.03",t:"Name That Move",pts:"5 pts",tg:"Name the move an ad uses to sell, and prove it.",dO:"Learn 13 moves ads use. Then you and a partner label four mystery ads, with proof.",terms:["unspoken promise","tagline","jingle","call to action","expert appeal","celebrity endorsement","athlete endorsement","testimonial","bandwagon","influencer marketing","urgency","scarcity + FOMO"]},
+{d:"2026-12-08",lbl:"Tue 12/8",n:"4.04",t:"Skip Button and the Avatar",pts:"5 pts",tg:"Explain how phones and data changed the way ads find you.",dO:"Bumper ads, algorithms, and the version of you that lives in an ad company's data. Then: is your phone listening, or does it just not need to?",terms:["targeted advertising","data avatar","algorithm","bumper ad"]},
+{d:"2026-12-09",lbl:"Wed 12/9",n:"4.05",t:"The Brief",pts:"",tg:"Name what a buyer wants but would never say out loud.",dO:"Trios form. You draw a product and a client. Find the worry behind the purchase.",terms:["client","creative brief","copywriter","pain point"]},
+{d:"2026-12-10",lbl:"Thu 12/10",n:"4.06",t:"The Promise and the Moment",pts:"5 pts + quiz",tg:"Name the unspoken promise, then pick the moment that delivers it.",dO:"15-minute vocab quiz first thing, on every term from 4.01 to 4.05. Then your trio writes its ad's promise.",terms:["brand promise"]},
+{d:"2026-12-11",lbl:"Fri 12/11",n:"4.07",t:"SantaLand Diaries",pts:"",sub:true,tg:"Hear how a deadpan voice makes the holiday sales machine funny.",dO:"Sub day. Listen to David Sedaris, count the laughs, and write an Elf Diary about your own client's ad.",terms:[]},
+{d:"2026-12-14",lbl:"Mon 12/14",n:"4.08",t:"Record, Listen, Fix",pts:"",tg:"Control your pace and pauses when you pitch.",dO:"Pitch order comes out of a hat. Record a run, play it back, fix one thing, record again.",terms:[]},
+{d:"2026-12-15",lbl:"Tue 12/15",n:"4.09",t:"Grill Day",pts:"",tg:"Answer a client's question with a moment and a reason.",dO:"Another trio fires questions at you and picks who answers. All three of you need the whole pitch.",terms:[]},
+{d:"2026-12-16",lbl:"Wed 12/16",n:"4.10",t:"Client Pitches",pts:"15 pts",pitch:true,tg:"Name the unspoken promise and how it's delivered.",dO:"The final. Your trio pitches for 2 minutes, then takes about 2 minutes of client questions. Brief sheets due today.",terms:[]},
+{d:"2026-12-17",lbl:"Thu 12/17",n:"4.10",t:"Client Pitches",pts:"15 pts",pitch:true,tg:"Name the unspoken promise and how it's delivered.",dO:"The rest of the trios pitch and take questions.",terms:[]},
+{d:"2026-12-18",lbl:"Fri 12/18",n:"4.11",t:"White Elephant",pts:"",tg:"No academics. Just fun.",dO:"Buy Nothing white elephant. Pitch your wrapped gift in 15 seconds: \"I'm not giving you ___. I'm giving you ___.\"",terms:[]}];
+const pad=n=>String(n).padStart(2,"0"),x=new Date(),today=x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate());
+const weeks=[["Week of Nov 30",[null,null,null,0,1]],["Week of Dec 7",[2,3,4,5,6]],["Week of Dec 14",[7,8,9,10,11]]];
+const g=document.getElementById("grid"),det=document.getElementById("detail");
+g.innerHTML=weeks.map(([w,ix])=>`<div class="wk">${w}</div><div class="row">${ix.map(i=>{if(i===null)return'<div class="d empty"></div>';const y=D[i];
+if(y.off)return`<div class="d off"><span class="dt">${y.lbl}</span><span class="t">${y.t}</span></div>`;
+const tag=y.sub?"Sub day":y.pts;return`<button class="d${y.d===today?" today":""}${y.pitch?" pitch":""}" data-i="${i}"><span class="dt">${y.n} · ${y.lbl}</span><span class="t">${y.t}</span><span class="tag">${tag}</span></button>`}).join("")}</div>`).join("");
+const show=i=>{const y=D[i];g.querySelectorAll(".sel").forEach(b=>b.classList.remove("sel"));g.querySelector(`[data-i="${i}"]`).classList.add("sel");
+det.innerHTML=`<p class="meta">${y.lbl}${y.d===today?" · TODAY":""}</p><h2>${y.n} | ${y.t}${y.pts?`<span class="pts">${y.pts}</span>`:""}</h2>
+<dl><div class="target"><dt>Target</dt><dd>${y.tg}</dd></div><div><dt>What you'll do</dt><dd>${y.dO}</dd></div>${y.terms.length?`<div class="terms"><dt>Key terms</dt><dd>${y.terms.map(t=>`<span>${t}</span>`).join("")}</dd></div>`:""}</dl>`};
+g.addEventListener("click",e=>{const b=e.target.closest("button.d");if(b)show(+b.dataset.i)});
+let s=D.findIndex(y=>y.d===today&&!y.off);if(s<0)s=D.findIndex(y=>y.d>today&&!y.off);if(s<0)s=D.length-1;show(s);
+const left=D.filter(y=>!y.off&&y.d>=today&&y.d<"2026-12-16").length;
+document.getElementById("count").textContent=today>="2026-12-16"?"Pitch week is here":`${left} class day${left===1?"":"s"} until pitch day`;
+}
+</script></body></html>
