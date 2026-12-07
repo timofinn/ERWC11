@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4.04 | Trick Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#c99a2e;--shop:#ff3d6e;--shop2:#ffb400}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif}
+header{background:var(--ev);color:#fff;padding:18px max(4vw,16px)}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0}
+h1{font:800 clamp(26px,4.5vw,38px)/1.05 Archivo,sans-serif;margin:2px 0 6px}
+.def{margin:0;font-size:18px}
+main{max-width:1100px;margin:auto;padding:16px max(4vw,16px) 40px;display:grid;gap:16px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;position:sticky;top:0;z-index:5}
+.bar ol{margin:0;padding-left:20px;flex:1 1 320px}
+.clock{font:800 40px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:4ch}
+.clock.run{color:var(--cr)}
+button{font:600 16px "Source Sans 3",sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:48px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--cr);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--ev);color:#fff;border-color:var(--ev)}
+h2{font:800 22px Archivo,sans-serif;margin:10px 0 0}
+h2 span{font:500 13px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.num{font:800 13px Archivo,sans-serif;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+/* the fake shop screen */
+.scr{position:relative;border:2px solid #222;border-radius:16px;background:#fff;padding:14px 12px;min-height:230px;overflow:hidden;display:flex;flex-direction:column;gap:8px;font-family:Arial,Helvetica,sans-serif}
+.brand{font:900 15px Arial,sans-serif;color:var(--shop);letter-spacing:.02em}
+.item{font-weight:700;font-size:17px;margin:0}
+.price{font-size:26px;font-weight:900;color:#111}
+.price s{font-size:15px;color:#888;font-weight:400;margin-left:6px}
+.hot{background:var(--shop);color:#fff;font-weight:900;border-radius:8px;padding:6px 10px;text-align:center}
+.warn{color:#d10000;font-weight:800}
+.fine{font-size:12px;color:#777;line-height:1.3}
+.shopbtn{background:var(--shop2);border:0;color:#111;font:800 17px Arial,sans-serif;border-radius:999px;min-height:52px;width:100%}
+.ghost{background:none;border:0;color:#999;font:400 13px Arial,sans-serif;text-decoration:underline;min-height:44px;padding:4px}
+.after{color:var(--ev);font-weight:700;font-size:15px;min-height:1.3em;margin:0}
+/* reveal */
+.rev{border-radius:10px;background:var(--soft);padding:0}
+.rev button{width:100%;background:var(--ev);color:#fff;border-color:var(--ev)}
+.rev .ans{padding:10px 12px;display:none}
+.rev.open button{display:none}.rev.open .ans{display:block}
+.ans b{font:800 19px Archivo,sans-serif;color:var(--cr);display:block}
+.ans small{color:var(--mute);font-size:14px}
+/* wheel */
+.wheelbox{position:relative;width:180px;height:180px;margin:4px auto 0}
+.wheel{width:180px;height:180px;border-radius:50%;border:4px solid #222;transition:transform 3.2s cubic-bezier(.15,.8,.2,1);
+background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 180deg,#7b5cff 180deg 240deg,#ffd23f 240deg 300deg,#ff8c42 300deg 360deg)}
+.wheel span{position:absolute;left:50%;top:50%;font:900 12px Arial,sans-serif;color:#111;white-space:nowrap;transform-origin:0 0}
+.pointer{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #111;z-index:2}
+/* toasts */
+.toasts{position:absolute;left:8px;right:8px;bottom:8px;display:grid;gap:6px}
+.toast{background:#111;color:#fff;border-radius:10px;padding:8px 10px;font-size:14px;animation:pop .3s ease-out}
+@keyframes pop{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+/* modal */
+.modal{border:2px dashed var(--shop);border-radius:12px;padding:10px;text-align:center;display:grid;gap:6px}
+.modal .shopbtn{min-height:48px}
+.rows{display:grid;gap:4px;font-size:15px}
+.rows div{display:flex;justify-content:space-between}
+.rows .new{color:#d10000;animation:pop .3s ease-out}
+.rows .tot{border-top:2px solid #222;padding-top:4px;font-weight:900;font-size:18px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.chips span{background:#f1edff;border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;font-weight:700;animation:pop .3s ease-out}
+.steps{margin:0;padding-left:18px;font-size:14px}
+.foot{color:var(--mute);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){.wheel{transition-duration:.3s}.toast,.rows .new,.chips span{animation:none}}
+</style></head><body>
+<header><p class="kick">4.00 Selling a Feeling</p><h1>4.04 | Trick Shop</h1>
+<p class="def"><b>Dark pattern:</b> a screen built to steer you into a choice you didn't plan to make.</p></header>
+<main>
+<div class="bar">
+<ol><li>One partner tries the screen. You get <b>one tap</b>.</li><li>Say what it made you want to do.</li><li>Guess the move. Then tap <b>Name the move</b>.</li></ol>
+<span class="clock" id="clock">3:00</span><button class="go" id="go">Start round</button>
+</div>
+
+<h2>Round 1: Hurry Up <span>3 minutes</span></h2>
+<section class="grid">
+
+<article class="card"><span class="num">Screen 1</span>
+<div class="scr"><span class="brand">SNUGHAUS</span>
+<p class="item">Cloud Slippers</p><span class="price">$14.99<s>$49.99</s></span>
+<div class="hot">FLASH DEAL ENDS IN <span id="cd">10:00</span></div>
+<button class="shopbtn" data-one id="reload">Reload the page</button>
+<p class="after" id="cdNote"></p></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Fake countdown</b>A timer that rushes you, then quietly starts over. <small>Cousin of: urgency</small></div></div>
+</article>
+
+<article class="card"><span class="num">Screen 2</span>
+<div class="scr"><span class="brand">GLOWCART</span>
+<p class="item">Starlight Hoodie</p><span class="price">$29.00</span>
+<span class="warn">Only 3 left in stock!</span>
+<span><b id="viewers">12</b> people are looking at this right now</span>
+<button class="shopbtn" data-one id="refresh">Refresh</button>
+<p class="after" id="scNote"></p></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Fake scarcity</b>Claims there's barely any left so you buy before you think. <small>Cousin of: scarcity + FOMO</small></div></div>
+</article>
+
+<article class="card"><span class="num">Screen 3</span>
+<div class="scr"><span class="brand">PEPPERMINT &amp; PINE</span>
+<p class="item">Holiday Candle Set</p><span class="price">$22.00</span>
+<button class="shopbtn" data-one id="browse">Start browsing</button>
+<div class="toasts" id="toasts"></div></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Fake social proof</b>Pop-ups saying other people just bought it, whether or not they did. <small>Cousin of: bandwagon</small></div></div>
+</article>
+</section>
+
+<h2>Round 2: Play Along <span>3 minutes</span></h2>
+<section class="grid">
+
+<article class="card"><span class="num">Screen 4</span>
+<div class="scr"><span class="brand">WHEELIEMART</span>
+<p class="item" style="text-align:center">Spin for a prize!</p>
+<div class="wheelbox"><div class="pointer"></div><div class="wheel" id="wheel"></div></div>
+<button class="shopbtn" data-one id="spin">SPIN</button>
+<p class="after" id="spinNote"></p><p class="fine" id="spinFine"></p></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Spin to win</b>Turns a discount into a game, so the prize feels earned and the catch hides in fine print.</div></div>
+</article>
+
+<article class="card"><span class="num">Screen 5</span>
+<div class="scr"><span class="brand">GLOWCART</span>
+<div class="modal" id="shame"><b style="font-size:20px">Want 15% off?</b>
+<button class="shopbtn" data-one data-k="yes">Yes, I love saving!</button>
+<button class="ghost" data-one data-k="no">No thanks, I like paying full price.</button></div>
+<p class="after" id="shameNote"></p></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Confirmshaming</b>The "no" button is written to make you feel dumb for saying no.</div></div>
+</article>
+
+<article class="card"><span class="num">Screen 6</span>
+<div class="scr"><span class="brand">MUGSHOT CO.</span>
+<p class="item">Your cart</p>
+<div class="rows" id="cart"><div><span>Holiday Mug</span><span>$43.88</span></div><div><span>Shipping</span><span id="ship">$5.99</span></div><div class="tot"><span>Total</span><span id="cartTot">$49.87</span></div></div>
+<div class="hot" id="nudge">Add $6.12 more for FREE shipping!</div>
+<button class="shopbtn" data-one id="socks">Add fuzzy socks ($7.99)</button>
+<p class="after" id="sockNote"></p></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Free shipping nudge</b>A finish line that gets you to spend more to "save" a little.</div></div>
+</article>
+</section>
+
+<h2>Round 3: Pay More <span>3 minutes</span></h2>
+<section class="grid">
+
+<article class="card"><span class="num">Screen 7</span>
+<div class="scr"><span class="brand">TICKETYBOO</span>
+<p class="item">Glitter Fest: Floor Seat</p><span class="price">$39.00</span>
+<div class="rows" id="fees"></div>
+<button class="shopbtn" data-one id="checkout">Checkout</button></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Drip pricing</b>The real price shows up one fee at a time, after you've already decided.</div></div>
+</article>
+
+<article class="card"><span class="num">Screen 8</span>
+<div class="scr"><span class="brand">PUFFIN OUTFITTERS</span>
+<p class="item">Puffer Jacket</p><span class="price">$39.96</span>
+<span>or <b>4 payments of $9.99</b> with SplitPay</span>
+<button class="shopbtn" data-one id="split">Split it!</button>
+<div class="chips" id="chips"></div>
+<p class="after" id="splitNote"></p></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Buy now, pay later</b>Chops the price into small bites so it feels cheaper. It isn't.</div></div>
+</article>
+
+<article class="card"><span class="num">Screen 9</span>
+<div class="scr"><span class="brand">STREAMNEST</span>
+<p class="item">You joined in 1 tap. Welcome!</p><span>$12.99 a month</span>
+<button class="shopbtn" type="button">Keep watching</button>
+<button class="ghost" data-one id="cancel">Cancel membership</button>
+<ol class="steps" id="maze" hidden><li>Call us, weekdays 9 to 10 AM only.</li><li>Tell a "loyalty specialist" why.</li><li>Say no to three special offers.</li><li>Wait 30 days for a letter.</li></ol></div>
+<div class="rev"><button>Name the move</button><div class="ans"><b>Roach motel</b>Easy to get in, hard to get out.</div></div>
+</article>
+</section>
+<p class="foot">Every shop on this page is made up.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const once=(btn,fn)=>btn.addEventListener('click',()=>{if(btn.dataset.used)return;btn.dataset.used=1;fn(btn);btn.closest('.scr').querySelectorAll('[data-one]').forEach(b=>b.disabled=true)});
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* reveals */
+document.querySelectorAll('.rev button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.add('open')));
+/* round timer */
+let t=180,tick=null;$('go').addEventListener('click',()=>{clearInterval(tick);t=180;$('clock').textContent='3:00';$('clock').classList.add('run');$('go').textContent='Restart';
+tick=setInterval(()=>{t--;$('clock').textContent=mmss(t);if(t<=0){clearInterval(tick);$('clock').textContent='Time!';$('clock').classList.remove('run')}},1000)});
+/* 1 countdown */
+let cd=600;setInterval(()=>{if(cd>0)cd--;$('cd').textContent=mmss(cd)},1000);
+once($('reload'),()=>{cd=600;$('cd').textContent='10:00';$('cdNote').textContent='Huh. The deal "ends" in 10:00 again.'});
+/* 2 scarcity */
+once($('refresh'),()=>{$('viewers').textContent=9+Math.floor(Math.random()*30);$('scNote').textContent='Still exactly 3 left. Funny.'});
+/* 3 social proof */
+once($('browse'),()=>{const msgs=['Maria in Ohio just bought this!','Maria in Ohio just bought this!','Someone in {CITY} just bought this!'];
+msgs.forEach((m,i)=>setTimeout(()=>{const d=document.createElement('div');d.className='toast';d.textContent=m;$('toasts').appendChild(d)},500+i*1300))});
+/* 4 wheel */
+const labels=['5% off','Free sticker','10% off','70% OFF','Try again','15% off'];
+labels.forEach((l,i)=>{const s=document.createElement('span');s.textContent=l;s.style.transform=`rotate(${i*60+30}deg) translateY(-62px) translateX(-50%)`;$('wheel').appendChild(s)});
+once($('spin'),()=>{$('wheel').style.transform=`rotate(${360*5-(3*60+30)}deg)`;
+setTimeout(()=>{$('spinNote').textContent='YOU WON 70% OFF!* Claim it in 15:00!';$('spinFine').textContent='*Orders over $80 only. Download the app to claim. One item. Excludes sale items.'},3300)});
+/* 5 confirmshaming */
+document.querySelectorAll('#shame [data-k]').forEach(b=>once(b,()=>{$('shameNote').textContent=b.dataset.k==='yes'?'Great! Now enter your email and phone number.':'Ouch. That button was written to sting.'}));
+/* 6 free shipping */
+once($('socks'),()=>{$('cart').innerHTML='<div><span>Holiday Mug</span><span>$43.88</span></div><div class="new"><span>Fuzzy Socks</span><span>$7.99</span></div><div><span>Shipping</span><span>FREE</span></div><div class="tot"><span>Total</span><span>$51.87</span></div>';
+$('nudge').textContent='You unlocked FREE shipping!';$('sockNote').textContent='Before: $49.87. After: $51.87.'});
+/* 7 drip pricing */
+once($('checkout'),()=>{const f=[['Service fee','$11.50'],['Facility fee','$6.00'],['Order processing','$4.25'],['Total','$60.75']];
+f.forEach(([k,v],i)=>setTimeout(()=>{const d=document.createElement('div');d.className=i===3?'tot new':'new';d.innerHTML=`<span>${k}</span><span>${v}</span>`;$('fees').appendChild(d)},400+i*700))});
+/* 8 pay later */
+once($('split'),()=>{['Today','2 weeks','4 weeks','6 weeks'].forEach((w,i)=>setTimeout(()=>{const s=document.createElement('span');s.innerHTML=`$9.99<br>${w}`;$('chips').appendChild(s)},i*300));
+setTimeout(()=>$('splitNote').textContent='Still $39.96. Miss one and a late fee can land on top.',1400)});
+/* 9 roach motel */
+once($('cancel'),()=>{$('maze').hidden=false});
+</script>
+</body></html>
