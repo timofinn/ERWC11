@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4.04 | Trick Shop</title>
-<meta name="claude:search" content="A classroom page with a timeline of advertising from radio to the social feed, a term bank, and nine clickable fake shopping screens that show dark patterns, like a countdown deal, a spin-to-win wheel, fake scarcity and drip pricing. Students try each screen once, guess the trick, then tap to reveal its name and a one-line definition. Green and cream lesson page with loud mock shop cards and a 3-minute round timer.">
+<meta name="claude:search" content="A classroom page with an eight-era tap-to-open timeline of advertising from town criers to AI, a term bank, and nine clickable fake shopping screens that show dark patterns, like a countdown deal, a spin-to-win wheel, fake scarcity and drip pricing. Students try each screen once, guess the trick, then tap to reveal its name and a one-line definition. Green and cream lesson page with loud mock shop cards and a 3-minute round timer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#c99a2e;--shop:#ff3d6e;--shop2:#ffb400}
@@ -65,20 +65,24 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 .chips span{background:#f1edff;border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;font-weight:700;animation:pop .3s ease-out}
 .steps{margin:0;padding-left:18px;font-size:14px}
 .tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.tl h2{margin:0 0 4px}
-.shift{display:flex;justify-content:space-between;gap:10px;font:500 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
-.shift b{color:var(--cr)}
-.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
-.stops:before{content:"";position:absolute;left:4%;right:4%;top:31px;height:4px;background:linear-gradient(90deg,var(--ev),var(--cr));border-radius:2px}
-.stops li{position:relative;text-align:center;font-size:15px;line-height:1.3}
-.ic{width:62px;height:62px;border-radius:50%;background:var(--card);border:3px solid var(--ev);display:grid;place-items:center;margin:0 auto 6px;position:relative}
-.stops li:nth-child(4) .ic,.stops li:nth-child(5) .ic{border-color:var(--cr)}
-.ic svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.yr{font:800 18px Archivo,sans-serif;display:block}
-.what{font-weight:700;display:block;margin-bottom:2px}
+.tl h2{margin:0}
+.tl .sub{margin:2px 0 10px;color:var(--mute)}
+.pw{--c:var(--gold)}.pw.brand{--c:#2f6fb3}.pw.data{--c:#7b5cff}.pw.algo{--c:var(--cr)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.strip span{border-top:6px solid var(--c);font:800 13px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--c);padding-top:4px;text-align:center}
+.eras{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.era{border:2px solid var(--c);border-radius:12px;background:var(--card);padding:8px 6px;text-align:center;line-height:1.15;display:grid;gap:3px;align-content:start}
+.era .y{font:800 15px Archivo,sans-serif}
+.era .n{font-size:14px;font-weight:600}
+.era .t{display:none;font:800 11px Archivo,sans-serif;text-transform:uppercase;color:var(--c)}
+.era[aria-expanded=true]{background:var(--c);color:#fff}.era[aria-expanded=true] .t{color:#fff}
+.panel{margin-top:10px;border-left:6px solid var(--c);background:var(--bg);border-radius:10px;padding:10px 14px}
+.panel h3{font:800 19px Archivo,sans-serif;margin:0 0 4px}
+.panel p{margin:4px 0}
+.panel .tag{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 10px;font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .next{margin:12px 0 0;font-weight:700;color:var(--ev)}
-@media (max-width:760px){.stops{grid-template-columns:1fr;gap:12px}.stops:before{left:30px;right:auto;top:8px;bottom:8px;width:4px;height:auto;background:linear-gradient(180deg,var(--ev),var(--cr))}
-.stops li{display:grid;grid-template-columns:62px 1fr;gap:0 12px;text-align:left;align-items:start}.ic{margin:0;grid-row:span 3}.shift{flex-direction:column}}
+@media (max-width:900px){.strip{display:none}.eras{grid-template-columns:repeat(4,minmax(0,1fr))}.era .t{display:block}}
+@media (max-width:480px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bank{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
 .bank summary{font:800 20px Archivo,sans-serif;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px}
 .bank summary span{font:400 15px "Source Sans 3",sans-serif;color:var(--mute)}
@@ -96,16 +100,12 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 <span class="clock" id="clock">3:00</span><button class="go" id="go">Start round</button>
 </div>
 
-<section class="tl" aria-label="Timeline of how ads reach you">
-<h2>How the ad found you</h2>
-<p class="shift"><span>Then: <b>the ad goes where the audience is</b></span><span>Now: <b>the ad finds you</b></span></p>
-<ol class="stops">
-<li><span class="ic"><svg viewBox="0 0 32 32"><rect x="4" y="11" width="24" height="16" rx="3"/><circle cx="12" cy="19" r="4"/><path d="M20 16h5M20 20h5M9 11l14-6"/></svg></span><span class="yr">1920s</span><span class="what">Radio</span>Everyone hears the same jingle.</li>
-<li><span class="ic"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" rx="2"/><path d="M12 29h8M11 3l5 5 5-5"/></svg></span><span class="yr">1950s</span><span class="what">TV</span>The commercial break. Same ad in every living room.</li>
-<li><span class="ic"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="M3 11h26M7 15h18v6H7z"/></svg></span><span class="yr">1994</span><span class="what">Banner ads + cookies</span>The first web ads. Sites start remembering what you clicked.</li>
-<li><span class="ic"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M13 12l7 4-7 4z"/></svg></span><span class="yr">2010s</span><span class="what">Skip button + bumper ads</span>Software auctions your screen in a split second.</li>
-<li><span class="ic"><svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M13 8h6M13 13h6M13 18h4"/></svg></span><span class="yr">Now</span><span class="what">The feed that knows you</span>An algorithm builds your data avatar. Ads look like posts.</li>
-</ol>
+<section class="tl" aria-label="Timeline of advertising">
+<h2>Who has the power?</h2>
+<p class="sub">Tap an era. Watch the power move from the seller to the algorithm.</p>
+<div class="strip"><span class="pw seller">The seller</span><span class="pw brand">The brand</span><span class="pw data">The data broker</span><span class="pw algo">The algorithm</span></div>
+<div class="eras"><button class="era pw seller" aria-expanded="false" data-i="0"><span class="y">Before 1440</span><span class="n">Criers &amp; signs</span><span class="t">The seller</span></button><button class="era pw seller" aria-expanded="false" data-i="1"><span class="y">1440 to 1880s</span><span class="n">Print</span><span class="t">The seller</span></button><button class="era pw brand" aria-expanded="false" data-i="2"><span class="y">1920s to 40s</span><span class="n">Radio</span><span class="t">The brand</span></button><button class="era pw brand" aria-expanded="false" data-i="3"><span class="y">1950s to 80s</span><span class="n">TV</span><span class="t">The brand</span></button><button class="era pw data" aria-expanded="false" data-i="4"><span class="y">1994 to 2006</span><span class="n">Banners &amp; search</span><span class="t">The data broker</span></button><button class="era pw data" aria-expanded="false" data-i="5"><span class="y">2007 to 2015</span><span class="n">Phones &amp; feeds</span><span class="t">The data broker</span></button><button class="era pw algo" aria-expanded="false" data-i="6"><span class="y">2016 to 2022</span><span class="n">Creators &amp; For You</span><span class="t">The algorithm</span></button><button class="era pw algo" aria-expanded="false" data-i="7"><span class="y">2023 to now</span><span class="n">AI ads</span><span class="t">The algorithm</span></button></div>
+<div class="panel pw" id="eraPanel" hidden></div>
 <p class="next">Next stop: the store itself is the ad. Read the term bank, then try the Trick Shop.</p>
 </section>
 <details class="bank" open><summary>Term bank <span>Read it first. Tap to hide when you test yourself.</span></summary>
@@ -220,6 +220,12 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 const $=id=>document.getElementById(id);
 const once=(btn,fn)=>btn.addEventListener('click',()=>{if(btn.dataset.used)return;btn.dataset.used=1;fn(btn);btn.closest('.scr').querySelectorAll('[data-one]').forEach(b=>b.disabled=true)});
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* timeline */
+const ERAS=[{c:"seller",y:"Before 1440",n:"Criers &amp; signs",a:"No mass media. Just voices and painted signs.",b:"Town criers shouted deals in the square. A boot sign meant cobbler, since most people couldn't read."},{c:"seller",y:"1440 to 1880s",n:"Print",a:"The printing press makes copies cheap. Newspapers carry ads by the 1600s.",b:'Ads say what it is and where to buy it. By the late 1800s, packaged brands like Ivory Soap ask you to trust a logo.'},{c:"brand",y:"1920s to 40s",n:"Radio",a:"Radio talks into every home at the same time.",b:"Jingles, plus soap operas sponsored by actual soap companies. Edward Bernays, Freud's nephew, sells to hidden wants, not facts."},{c:"brand",y:"1950s to 80s",n:"TV",a:"Sound, picture, motion, and only a few channels.",b:'One ad for millions: mascots like Tony the Tiger, Super Bowl ads, aimed at big groups like "women 18 to 49."'},{c:"data",y:"1994 to 2006",n:"Banners &amp; search",a:"For the first time, ads can count clicks.",b:"The first banner ad runs in 1994. Google's search ads (2000) charge per click. Cookies track where you browse."},{c:"data",y:"2007 to 2015",n:"Phones &amp; feeds",a:"Smartphones put an ad screen in every pocket.",b:'Ads target your interests, friends, and location. Software auctions each ad spot in a split second.'},{c:"algo",y:"2016 to 2022",n:"Creators &amp; For You",a:"Feeds learn you from watch time. Apple and governments start limiting tracking.",b:'People tune out banners, so brands pay creators to make ads that look like normal posts.'},{c:"algo",y:"2023 to now",n:"AI ads",a:"AI writes, draws, and edits ads on the fly.",b:'Two kids see the same sneakers. One gets a skate video, the other a clean photo, each picked from their data.'}],PN={seller:"The seller",brand:"The brand",data:"The data broker",algo:"The algorithm"};
+document.querySelectorAll('.era').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';
+document.querySelectorAll('.era').forEach(x=>x.setAttribute('aria-expanded','false'));const P=$('eraPanel');
+if(open){P.hidden=true;return}b.setAttribute('aria-expanded','true');const e=ERAS[b.dataset.i];
+P.className='panel pw '+e.c;P.innerHTML=`<h3>${e.y}: ${e.n}</h3><p><b>Tech shift:</b> ${e.a}</p><p><b>How it works:</b> ${e.b}</p><span class="tag">Power: ${PN[e.c]}</span>`;P.hidden=false}));
 /* reveals */
 document.querySelectorAll('.rev button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.add('open')));
 /* round timer */
