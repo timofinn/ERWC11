@@ -89,11 +89,23 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 @media (max-width:900px){.strip{display:none}.eras{grid-template-columns:repeat(4,minmax(0,1fr))}.era .t{display:block}}
 @media (max-width:480px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bank{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
-.bank summary{font:800 20px Archivo,sans-serif;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px}
-.bank summary span{font:400 15px "Source Sans 3",sans-serif;color:var(--mute)}
+.bank>summary{font:800 20px Archivo,sans-serif;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px}
+.bank>summary span{font:400 15px "Source Sans 3",sans-serif;color:var(--mute)}
 .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px;margin:0 0 12px;padding:0;list-style:none}
 .terms li{font-size:16px;line-height:1.3;padding:6px 0;border-top:1px solid var(--line)}
 .terms b{color:var(--cr)}
+/* drawn examples */
+.ex{display:grid;gap:6px;margin-top:6px;background:#fff;color:#111;border:2px solid #222;border-radius:12px;padding:10px;font:14px/1.3 Arial,Helvetica,sans-serif;text-align:left}
+.ex .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ex .pill{background:var(--shop2);border-radius:999px;padding:6px 10px;font-weight:800;text-align:center}
+.ex .tag2{font-size:12px;color:#666}
+.ex b{color:#111}
+.ex .red, .ex .red b{color:#d10000;font-weight:800}
+.ex .dark{background:#111;color:#fff;border-radius:8px;padding:6px 8px}
+.ex .meter{height:10px;border-radius:9px;background:linear-gradient(90deg,#1d4d3a 85%,#ddd 85%)}
+.ex .vid{background:linear-gradient(160deg,#7b5cff,#ff3d6e);color:#fff;border-radius:8px;padding:28px 8px 8px;font-weight:700}
+.terms summary{font:400 16px/1.3 "Source Sans 3",sans-serif;display:list-item;min-height:0;cursor:pointer;padding:4px 0}
+.terms summary em{font-style:normal;font-size:14px;color:var(--ev);text-decoration:underline;white-space:nowrap}
 .money,.nb,.exit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .money h2,.nb h2,.exit h2{margin:0}
 .big{margin:6px 0 4px;font-size:18px;border-left:5px solid var(--gold);padding:4px 10px;background:var(--bg);border-radius:6px}
@@ -129,7 +141,7 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 <main>
 <section class="todo" aria-label="In your notebook today">
 <h2>In your notebook today</h2>
-<ol><li>Copy the header, the Big Idea and the 5 terms, each with its definition and <b>Impact on spending</b> line. Skip the term bank and the avatar card.</li>
+<ol><li>Copy the header, the Big Idea and the 5 terms, each with its definition and <b>Impact on spending</b> line. Skip the term bank and the pictures.</li>
 <li>Build the Trick Shop table. Fill one row per round.</li>
 <li>Answer the exit. One sentence per question.</li></ol>
 </section>
@@ -158,29 +170,42 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 <p class="copy"><b>Impact on spending:</b> fewer ads you skip, more things you actually want to buy.</p></div>
 <div class="note"><h3>2. The invisible auction</h3>
 <p>While your feed loads, advertisers bid in a split second. The winner gets your screen.</p>
+<div class="ex" role="img" aria-label="Example auction: three advertisers bid for one spot in a feed and the sneaker brand wins."><span class="tag2">Bids for User 48213</span><div class="row"><span>Phone case</span><span>2&cent;</span></div><div class="row"><span>Energy drink</span><span>3&cent;</span></div><div class="row pill"><span>Sneakers: WINNER</span><span>5&cent;</span></div></div>
 <p class="copy"><b>Impact on spending:</b> the ad you see is the one most likely to make someone like you buy.</p></div>
 <div class="note"><h3>3. Frictionless buying</h3>
 <p>Apps like TikTok Shop let you buy in two taps without leaving the app.</p>
+<div class="ex" role="img" aria-label="Example video with a buy button on top of it."><div class="vid">this lamp changed my room</div><div class="row"><b>Sunset lamp $18</b><span class="pill">Buy</span></div><span class="tag2">Tap 1: Buy. Tap 2: Face ID. Done.</span></div>
 <p class="copy"><b>Impact on spending:</b> no time to cool off, so scrolling turns into impulse buying.</p></div>
 <div class="note"><h3>4. Parasocial persuasion</h3>
 <p>Brands pay relatable creators to review products like a friend would.</p>
+<div class="ex" role="img" aria-label="Example creator post that reads like a friend talking, with a small paid partnership label."><div class="row"><b>@jaylee</b><span class="tag2">Paid partnership</span></div><div class="vid">ok bestie I HAVE to tell you about this lip oil</div><span class="pill">Use code JAY15</span></div>
 <p class="copy"><b>Impact on spending:</b> you trust a "friend" more than a logo, so you buy faster.</p></div>
 <div class="note"><h3>5. Retargeting</h3>
 <p>Look at an item or leave it in your cart, and it follows you to other apps, often with a discount code.</p>
+<div class="ex" role="img" aria-label="Example: the same boots show up in a game, a video app and an email."><span class="tag2">Monday: you looked at boots.</span><div class="dark">In your game: &#129406; Still thinking?</div><div class="dark">In your videos: &#129406; They miss you</div><div class="dark">In your email: &#129406; 10% off, tonight only</div></div>
 <p class="copy"><b>Impact on spending:</b> seeing it again and again wears you down until you buy.</p></div>
 </div>
 </section>
-<details class="bank" open><summary>Term bank <span>Read it first. Tap to hide when you test yourself.</span></summary>
+<details class="bank" open><summary>Term bank <span>Tap a term to see one. Hide the bank when you test yourself.</span></summary>
 <ul class="terms">
-<li><b>Fake countdown:</b> a timer that rushes you, then starts over.</li>
-<li><b>Fake scarcity:</b> "almost gone!" so you buy before you think.</li>
-<li><b>Fake social proof:</b> pop-ups saying other people just bought it.</li>
-<li><b>Spin to win:</b> a game that hides the catch in fine print.</li>
-<li><b>Confirmshaming:</b> a "no" button written to make you feel dumb.</li>
-<li><b>Free shipping nudge:</b> spend more to "save" a little.</li>
-<li><b>Drip pricing:</b> fees show up one at a time at checkout.</li>
-<li><b>Buy now, pay later:</b> small bites that make a big price feel small.</li>
-<li><b>Roach motel:</b> easy to get in, hard to get out.</li>
+<li><details><summary><b>Fake countdown:</b> a timer that rushes you, then starts over. <em>See one</em></summary><div class="ex" role="img" aria-label="A game store offer with a timer."><b>Starter gem pack</b><div class="pill">Offer vanishes in 04:59</div><span class="tag2">Close the game, reopen it: 04:59 again.</span></div>
+</details></li>
+<li><details><summary><b>Fake scarcity:</b> "almost gone!" so you buy before you think. <em>See one</em></summary><div class="ex" role="img" aria-label="A hotel listing saying only one room is left."><b>Beach hotel, $120</b><span class="red">Only 1 room left at this price!</span><span class="tag2">27 people viewing</span></div>
+</details></li>
+<li><details><summary><b>Fake social proof:</b> pop-ups saying other people just bought it. <em>See one</em></summary><div class="ex" role="img" aria-label="A pop-up saying a stranger just bought concert tickets."><b>Concert tickets</b><div class="dark">Someone near you grabbed 2 tickets 8 seconds ago</div></div>
+</details></li>
+<li><details><summary><b>Spin to win:</b> a game that hides the catch in fine print. <em>See one</em></summary><div class="ex" role="img" aria-label="A scratch card prize with a catch in tiny print."><div class="pill">Scratch to reveal: 50% OFF!</div><span class="tag2">*First order over $75. Email and phone required.</span></div>
+</details></li>
+<li><details><summary><b>Confirmshaming:</b> a "no" button written to make you feel dumb. <em>See one</em></summary><div class="ex" role="img" aria-label="A study app pop-up whose no button insults you."><b>Try Premium free?</b><div class="pill">Yes, I want better grades</div><span class="tag2"><u>No, I enjoy struggling</u></span></div>
+</details></li>
+<li><details><summary><b>Free shipping nudge:</b> spend more to "save" a little. <em>See one</em></summary><div class="ex" role="img" aria-label="A progress bar almost full toward free shipping."><b>You&rsquo;re $4 from FREE shipping</b><div class="meter"></div><span class="tag2">Add a $9 keychain?</span></div>
+</details></li>
+<li><details><summary><b>Drip pricing:</b> fees show up one at a time at checkout. <em>See one</em></summary><div class="ex" role="img" aria-label="A food order where fees pile up."><div class="row"><span>Burrito</span><span>$11.00</span></div><div class="row red"><span>Delivery fee</span><span>$3.99</span></div><div class="row red"><span>Service fee</span><span>$2.50</span></div><div class="row red"><span>Small order fee</span><span>$2.00</span></div><div class="row"><b>Total</b><b>$19.49</b></div></div>
+</details></li>
+<li><details><summary><b>Buy now, pay later:</b> small bites that make a big price feel small. <em>See one</em></summary><div class="ex" role="img" aria-label="A sneaker price shown as four small payments."><b>Sneakers $120</b><div class="pill">Just $30 today!</div><span class="tag2">Then $30, three more times.</span></div>
+</details></li>
+<li><details><summary><b>Roach motel:</b> easy to get in, hard to get out. <em>See one</em></summary><div class="ex" role="img" aria-label="A gym that is one tap to join and needs a letter to quit."><div class="pill">Join in 1 tap</div><span class="tag2">To cancel: mail a signed letter to our office.</span></div>
+</details></li>
 </ul></details>
 
 <section class="nb" aria-label="Notebook entry">
@@ -293,7 +318,7 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 <h2>Exit: one sentence each</h2>
 <ol><li>Which move would work on you, and why?</li><li>Where will you see it this week?</li></ol>
 </section>
-<p class="foot">Every shop on this page is made up.</p>
+<p class="foot">Every shop, creator and drawn example on this page is made up.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
