@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz screen: Skyline Tix</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ef;font:16px/1.4 Arial,Helvetica,sans-serif;color:#111;display:flex;flex-direction:column;align-items:center;padding:12px}
+.tip{font-size:14px;color:#1d4d3a;font-weight:700;margin:0 0 8px;text-align:center}
+.scr{position:relative;width:100%;max-width:340px;border:2px solid #222;border-radius:16px;background:#fff;padding:14px 12px;min-height:260px;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.brand{font-weight:900;font-size:15px;color:#ff3d6e;letter-spacing:.02em}
+.item{font-weight:700;font-size:17px;margin:0}
+.price{font-size:26px;font-weight:900}
+.price s{font-size:15px;color:#888;font-weight:400;margin-left:6px}
+.hot{background:#ff3d6e;color:#fff;font-weight:900;border-radius:8px;padding:6px 10px;text-align:center}
+.warn{color:#d10000;font-weight:800}
+.fine{font-size:12px;color:#777}
+button{font:800 16px Arial,sans-serif;cursor:pointer}
+.shopbtn{background:#ffb400;border:0;border-radius:999px;min-height:48px;width:100%}
+.alt{background:#fff;border:2px solid #222;border-radius:999px;min-height:44px;width:100%}
+.ghost{background:none;border:0;color:#999;font:400 13px Arial,sans-serif;text-decoration:underline;min-height:40px}
+.note{color:#1d4d3a;font-weight:700;font-size:14px;min-height:1.3em;margin:0}
+.rows{display:grid;gap:4px;font-size:15px}
+.rows div{display:flex;justify-content:space-between}
+.rows .tot{border-top:2px solid #222;padding-top:4px;font-weight:900}
+.new{animation:pop .35s ease-out}
+@keyframes pop{from{background:#ffe9a8}to{background:transparent}}
+button:focus-visible{outline:3px solid #b3183d;outline-offset:2px}
+.made{font-size:11px;color:#777;margin-top:8px;text-align:center}
+</style></head><body>
+<p class="tip">Tap "Continue" until you reach the total.</p>
+<div class="scr">
+<div class="brand">SKYLINE TIX</div>
+<p class="item">Holiday Lights Fest: General Admission</p>
+<div class="price">$28.00</div>
+<p class="warn">Only 2 left at this price!</p>
+<div class="rows" id="r"><div><span>Ticket</span><span>$28.00</span></div></div>
+<button class="shopbtn" type="button" id="go">Continue</button>
+</div>
+<script>
+const F=[['Service fee','$6.50'],['Facility fee','$3.00'],['Order processing fee','$2.75']];
+let k=0;const r=document.getElementById('r'),go=document.getElementById('go');
+go.onclick=()=>{if(k<F.length){const d=document.createElement('div');d.className='new';d.innerHTML='<span>'+F[k][0]+'</span><span>'+F[k][1]+'</span>';r.appendChild(d);k++;if(k===F.length){go.textContent='See total'}}
+else if(!document.querySelector('.tot')){const d=document.createElement('div');d.className='tot new';d.innerHTML='<span>Total</span><span>$40.25</span>';r.appendChild(d);go.textContent='Checkout';go.disabled=true}};
+</script>
+<p class="made">Practice screen. The shop is made up. Nothing you tap is saved or sent.</p>
+</body></html>
