@@ -133,22 +133,30 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 .todo{background:var(--soft);border:2px solid var(--ev);border-radius:14px;padding:12px 16px}
 .todo h2{margin:0}
 .todo ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+.purpose{margin:0;font-size:19px;line-height:1.4}
+.pair{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.pair figure{margin:0;flex:1 1 220px;max-width:360px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.pair img{width:100%;height:220px;object-fit:contain;display:block}
+.pair figcaption{font-size:15px;margin-top:4px}
+.talk{background:var(--soft);border-left:5px solid var(--ev);border-radius:8px;padding:8px 12px}
+.cq{margin:0;font-size:19px;color:var(--cr)}
+.cq b{color:var(--ink)}
+.dp{margin:4px 0 8px}
 .foot{color:var(--mute);font-size:14px;text-align:center}
 @media (prefers-reduced-motion:reduce){.wheel{transition-duration:.3s}.toast,.rows .new,.chips span{animation:none}}
 </style></head><body>
-<header><p class="kick">4.00 Selling a Feeling</p><h1>4.04 | Trick Shop</h1>
-<p class="def"><b>Dark pattern:</b> a screen built to steer you into a choice you didn't plan to make.</p></header>
+<header><p class="kick">4.00 Selling a Feeling</p><h1>4.04 | Trick Shop</h1></header>
 <main>
-<section class="todo" aria-label="In your notebook today">
-<h2>In your notebook today</h2>
-<ol><li>Copy the header, the Big Idea and the 5 terms, each with its definition and <b>Impact on spending</b> line. Skip the term bank and the pictures.</li>
-<li>Build the Trick Shop table. Fill one row per round.</li>
-<li>Answer the exit. One sentence per question.</li></ol>
-</section>
-<div class="bar">
-<ol><li>One partner tries the screen. You get <b>one tap</b>.</li><li>Say what it made you want to do.</li><li>Guess the move. Then tap <b>Name the move</b>.</li></ol>
-<span class="clock" id="clock">3:00</span><button class="go" id="go">Start round</button>
+<section class="intro" aria-label="Today">
+<p class="purpose">Ads used to sell a product. Now they sell <b>you</b>: your attention and your data.<br>Today you'll trace how that happened, then name the moves shops use on you.</p>
+<div class="pair">
+<figure><img src="img/coffee-1920.jpg" alt="1920 print ad: two hands pass a cup of coffee. Headline: COFFEE, the universal drink."><figcaption><b>Then:</b> print ad, 1920</figcaption></figure>
+<figure><img src="img/countdown-sale-banner.jpg" alt="Web banner: Mid Year Sale, up to 60 percent, with a countdown of days, hours, minutes and seconds."><figcaption><b>Now:</b> web banner</figcaption></figure>
 </div>
+<div class="talk"><b>Partner talk, 2 minutes:</b> What do you notice? What changed?</div>
+<p class="cq">Today's question: <b>Who has the power now: the shopper or the shop?</b></p>
+</section>
 
 <section class="tl" aria-label="Timeline of advertising">
 <h2>Who has the power?</h2>
@@ -156,7 +164,7 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 <div class="strip"><span class="pw seller">The seller</span><span class="pw brand">The brand</span><span class="pw data">The data broker</span><span class="pw algo">The algorithm</span></div>
 <div class="eras"><button class="era pw seller" aria-expanded="false" data-i="0"><span class="y">Before 1440</span><span class="n">Criers &amp; signs</span><span class="t">The seller</span></button><button class="era pw seller" aria-expanded="false" data-i="1"><span class="y">1440 to 1880s</span><span class="n">Print</span><span class="t">The seller</span></button><button class="era pw brand" aria-expanded="false" data-i="2"><span class="y">1920s to 40s</span><span class="n">Radio</span><span class="t">The brand</span></button><button class="era pw brand" aria-expanded="false" data-i="3"><span class="y">1950s to 80s</span><span class="n">TV</span><span class="t">The brand</span></button><button class="era pw data" aria-expanded="false" data-i="4"><span class="y">1994 to 2006</span><span class="n">Banners &amp; search</span><span class="t">The data broker</span></button><button class="era pw data" aria-expanded="false" data-i="5"><span class="y">2007 to 2015</span><span class="n">Phones &amp; feeds</span><span class="t">The data broker</span></button><button class="era pw algo" aria-expanded="false" data-i="6"><span class="y">2016 to 2022</span><span class="n">Creators &amp; For You</span><span class="t">The algorithm</span></button><button class="era pw algo" aria-expanded="false" data-i="7"><span class="y">2023 to now</span><span class="n">AI ads</span><span class="t">The algorithm</span></button></div>
 <div class="panel pw" id="eraPanel" hidden></div>
-<p class="next">The timeline is reference. Next stop: copy the 5 terms below (step 1).</p>
+<p class="next">The timeline is reference. Next: the notes you'll copy.</p>
 </section>
 <section class="money" aria-label="How modern advertising impacts consumer spending">
 <h2>How Modern Advertising Impacts Consumer Spending</h2>
@@ -186,7 +194,14 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 <p class="copy"><b>Impact on spending:</b> seeing it again and again wears you down until you buy.</p></div>
 </div>
 </section>
+<section class="todo" aria-label="In your notebook today">
+<h2>In your notebook today</h2>
+<ol><li>Copy the header, the Big Idea and the 5 terms, each with its definition and <b>Impact on spending</b> line. Skip the term bank and the pictures.</li>
+<li>Build the Trick Shop table. Fill one row per round.</li>
+<li>Answer the exit. One sentence per question.</li></ol>
+</section>
 <details class="bank" open><summary>Term bank <span>Tap a term to see one. Hide the bank when you test yourself.</span></summary>
+<p class="dp"><b>Dark pattern:</b> a screen built to steer you into a choice you didn't plan to make.</p>
 <ul class="terms">
 <li><details><summary><b>Fake countdown:</b> a timer that rushes you, then starts over. <em>See one</em></summary><div class="ex" role="img" aria-label="A game store offer with a timer."><b>Starter gem pack</b><div class="pill">Offer vanishes in 04:59</div><span class="tag2">Close the game, reopen it: 04:59 again.</span></div>
 </details></li>
@@ -207,6 +222,10 @@ background:conic-gradient(#ffd23f 0 60deg,#ff3d6e 60deg 120deg,#3bceac 120deg 18
 <li><details><summary><b>Roach motel:</b> easy to get in, hard to get out. <em>See one</em></summary><div class="ex" role="img" aria-label="A gym that is one tap to join and needs a letter to quit."><div class="pill">Join in 1 tap</div><span class="tag2">To cancel: mail a signed letter to our office.</span></div>
 </details></li>
 </ul></details>
+<div class="bar">
+<ol><li>One partner tries the screen. You get <b>one tap</b>.</li><li>Say what it made you want to do.</li><li>Guess the move. Then tap <b>Name the move</b>.</li></ol>
+<span class="clock" id="clock">3:00</span><button class="go" id="go">Start round</button>
+</div>
 
 <section class="nb" aria-label="Notebook entry">
 <h2>Notebook: 4.04 Trick Shop</h2>
