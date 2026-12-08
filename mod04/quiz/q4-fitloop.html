@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz screen: FitLoop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ef;font:16px/1.4 Arial,Helvetica,sans-serif;color:#111;display:flex;flex-direction:column;align-items:center;padding:12px}
+.tip{font-size:14px;color:#1d4d3a;font-weight:700;margin:0 0 8px;text-align:center}
+.scr{position:relative;width:100%;max-width:340px;border:2px solid #222;border-radius:16px;background:#fff;padding:14px 12px;min-height:260px;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.brand{font-weight:900;font-size:15px;color:#ff3d6e;letter-spacing:.02em}
+.item{font-weight:700;font-size:17px;margin:0}
+.price{font-size:26px;font-weight:900}
+.price s{font-size:15px;color:#888;font-weight:400;margin-left:6px}
+.hot{background:#ff3d6e;color:#fff;font-weight:900;border-radius:8px;padding:6px 10px;text-align:center}
+.warn{color:#d10000;font-weight:800}
+.fine{font-size:12px;color:#777}
+button{font:800 16px Arial,sans-serif;cursor:pointer}
+.shopbtn{background:#ffb400;border:0;border-radius:999px;min-height:48px;width:100%}
+.alt{background:#fff;border:2px solid #222;border-radius:999px;min-height:44px;width:100%}
+.ghost{background:none;border:0;color:#999;font:400 13px Arial,sans-serif;text-decoration:underline;min-height:40px}
+.note{color:#1d4d3a;font-weight:700;font-size:14px;min-height:1.3em;margin:0}
+.rows{display:grid;gap:4px;font-size:15px}
+.rows div{display:flex;justify-content:space-between}
+.rows .tot{border-top:2px solid #222;padding-top:4px;font-weight:900}
+.new{animation:pop .35s ease-out}
+@keyframes pop{from{background:#ffe9a8}to{background:transparent}}
+button:focus-visible{outline:3px solid #b3183d;outline-offset:2px}
+.made{font-size:11px;color:#777;margin-top:8px;text-align:center}
+</style></head><body>
+<p class="tip">You joined in one tap. Now try to cancel.</p>
+<div class="scr">
+<div class="brand">FITLOOP</div>
+<p class="item">You joined in 1 tap. Welcome!</p>
+<p style="margin:0">Workout videos, <b>$14.99 a month</b></p>
+<button class="shopbtn" type="button" id="keep">Start a workout</button>
+<button class="ghost" type="button" id="c">Cancel membership</button>
+<div id="steps" class="rows" aria-live="polite"></div>
+</div>
+<script>
+const S=['Step 1: Are you sure? Tap again to keep canceling.','Step 2: Chat with a member specialist. Open weekdays, 9 to 10 AM only.','Step 3: Print, sign and mail our cancel form.','Step 4: Allow 30 days for your letter to arrive. You will be charged until then.'];
+let k=0;const box=document.getElementById('steps');
+document.getElementById('c').onclick=()=>{if(k<S.length){const d=document.createElement('div');d.textContent=S[k++];d.className='new';box.appendChild(d)}};
+document.getElementById('keep').onclick=()=>{};
+</script>
+<p class="made">Practice screen. The shop is made up. Nothing you tap is saved or sent.</p>
+</body></html>
