@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4.05 | Product Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+@page{size:letter;margin:0.4in}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Rubik,Arial,sans-serif;color:#000;background:#fff}
+.tip{max-width:7.7in;margin:16px auto;font-size:14px}
+@media print{.tip{display:none}}
+.sheet{width:7.7in;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:2.03in}
+.card{border:1.5px dashed #000;padding:.18in .22in;display:flex;flex-direction:column;position:relative}
+.card .n{position:absolute;top:.12in;right:.16in;font-weight:900;font-size:13px;border:2px solid #000;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.card small{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.card h2{font-weight:900;font-size:27px;line-height:1.02;text-transform:uppercase;margin:.06in 0 .08in;padding-right:.3in}
+.card p{font-size:13px;line-height:1.3}
+.card .by{margin-top:auto;font-size:11px;font-weight:600}
+</style>
+</head>
+<body>
+<p class="tip">Print on letter paper, one side, at 100% scale. Cut on the dashed lines. One card per trio.</p>
+<div class="sheet">
+  <div class="card"><span class="n">1</span><small>Your product</small><h2>Lunchables</h2><p>Crackers, meat and cheese in a plastic tray. Stack it yourself.</p><span class="by">Kraft Heinz</span></div>
+  <div class="card"><span class="n">2</span><small>Your product</small><h2>Takis</h2><p>Rolled tortilla chips, extra spicy, lime flavor. Fingers turn red.</p><span class="by">Barcel</span></div>
+  <div class="card"><span class="n">3</span><small>Your product</small><h2>Liquid Death</h2><p>Plain water in a tall can that looks like a beer.</p><span class="by">Liquid Death</span></div>
+  <div class="card"><span class="n">4</span><small>Your product</small><h2>Crocs Clogs</h2><p>Foam shoes with holes in them. Add charms to the holes.</p><span class="by">Crocs</span></div>
+  <div class="card"><span class="n">5</span><small>Your product</small><h2>Stanley Quencher</h2><p>A huge insulated cup with a handle and a straw. Keeps ice for hours.</p><span class="by">Stanley</span></div>
+  <div class="card"><span class="n">6</span><small>Your product</small><h2>Old Spice Body Wash</h2><p>Soap that smells very strongly of being a man, apparently.</p><span class="by">Procter &amp; Gamble</span></div>
+  <div class="card"><span class="n">7</span><small>Your product</small><h2>Huggies Diapers</h2><p>Disposable diapers for babies. A family goes through thousands.</p><span class="by">Kimberly-Clark</span></div>
+  <div class="card"><span class="n">8</span><small>Your product</small><h2>Ensure Shakes</h2><p>A nutrition drink in a small bottle. Protein and vitamins, no cooking.</p><span class="by">Abbott</span></div>
+  <div class="card"><span class="n">9</span><small>Your product</small><h2>Peloton Bike</h2><p>An exercise bike with a screen. Live classes stream to your living room.</p><span class="by">Peloton</span></div>
+  <div class="card"><span class="n">10</span><small>Your product</small><h2>Purina Dog Chow</h2><p>Dry dog food in a big bag. Feeds one dog for about a month.</p><span class="by">Nestl&eacute; Purina</span></div>
+</div>
+</body>
+</html>
