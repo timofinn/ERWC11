@@ -185,13 +185,14 @@ button:focus-visible,summary:focus-visible{outline:3px solid #2b6cff;outline-off
 <script>
 {
 const P=["Weighted blanket","Video doorbell","Air fryer","Meal kit box","Fitness watch","Scented candle","Electric toothbrush","Ring light","Paper planner","Robot vacuum","Puffer jacket","Photo book"];
-const B=["8th graders starting high school","College freshmen far from home","Night-shift nurses","Little League coaches","Teens with a first job","Grandparents raising grandkids","People new to the city","Small business owners","Long-distance couples","Pet owners who work late"];
+const B=["8th graders starting high school","college freshmen far from home","night-shift nurses","Little League coaches","teens with a first job","grandparents raising grandkids","people new to the city","small business owners","long-distance couples","pet owners who work late"];
+const cap=x=>x[0].toUpperCase()+x.slice(1);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const btn=document.getElementById('drawBtn'),pr=document.getElementById('prod'),bu=document.getElementById('buyer'),say=document.getElementById('say');
 btn.addEventListener('click',()=>{
-  let n=0;const spin=setInterval(()=>{pr.textContent=pick(P);bu.textContent=pick(B);
+  let n=0;const spin=setInterval(()=>{pr.textContent=pick(P);let b=pick(B);bu.textContent=cap(b);bu.dataset.b=b;
     if(++n>12){clearInterval(spin);
-      say.textContent='Locked in: '+pr.textContent+' for '+bu.textContent.toLowerCase()+'. Say it out loud, then write it at the top of a fresh notebook page.';}},70);
+      say.textContent='Locked in: '+pr.textContent+' for '+bu.dataset.b+'. Say it out loud, then write it at the top of a fresh notebook page.';}},70);
   btn.disabled=true;btn.textContent='Locked';
 });
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('flip')));
