@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4.07 | Client Brief Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+@page{size:letter;margin:0.35in}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Rubik,Arial,sans-serif;color:#000;background:#fff}
+.tip{max-width:7.8in;margin:16px auto;font-size:14px;line-height:1.4}
+@media print{.tip{display:none}}
+.page{width:7.8in;height:10.3in;margin:0 auto 24px;display:grid;grid-template-rows:1fr 1fr;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.card{border:1.5px dashed #000;padding:.2in .26in;display:flex;flex-direction:column;gap:.09in;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top small{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.ag{font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:2px solid #000;border-radius:20px;padding:2px 10px}
+h2{font-weight:900;font-size:36px;line-height:1;text-transform:uppercase}
+.prod{font-size:14px;line-height:1.3}
+.facts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:.12in;border-top:1.5px solid #000;border-bottom:1.5px solid #000;padding:.08in 0}
+.facts b,.aud b{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.aud b{display:inline}
+.facts span{font-size:13px;line-height:1.25;font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1.25fr;gap:.2in}
+.aud em{font-size:11px}
+.aud ul{list-style:none;margin-top:4px}
+.aud li{font-size:13.5px;line-height:1.55;display:flex;align-items:center;gap:7px}
+.box{width:12px;height:12px;border:1.5px solid #000;display:inline-block;flex:none}
+.claims{display:flex;flex-direction:column;justify-content:space-around}
+.line{display:flex;gap:5px;align-items:flex-end;font-size:12px}
+.line span{white-space:nowrap}
+.line i{flex:1;border-bottom:1px solid #000;height:1.1em}
+.stem{border:2px solid #000;padding:.1in .14in;font-size:14px;line-height:2;font-weight:600}
+.stem i{display:inline-block;width:1.5in;border-bottom:1px solid #000;height:1em}
+.foot{font-size:11.5px;margin-top:auto}
+</style>
+</head>
+<body>
+<p class="tip"><b>Print:</b> Letter, single-sided, 100% scale. 5 pages, one account per page. Cut each page in half on the dashed line: the top half goes to Agency A, the bottom half to Agency B. Two trios, same card, one account. Print one set per class.</p>
+<div class="page"><section class="card">
+<div class="top"><small>Client brief &middot; Account 1</small><span class="ag">Agency A</span></div>
+<h2>Clipwell</h2>
+<p class="prod">Paperclips. A box of 100 silver ones. They hold paper together.</p>
+<div class="facts">
+<div><b>Goal</b><span>Get people to pick Clipwell over the store brand, which costs less.</span></div>
+<div><b>Channel</b><span>Radio</span></div>
+<div><b>Must include</b><span>Say “Clipwell” three times.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Teachers</li><li><span class="box"></span>College freshmen</li><li><span class="box"></span>Office managers</li><li><span class="box"></span>Grandparents who scrapbook</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section><section class="card">
+<div class="top"><small>Client brief &middot; Account 1</small><span class="ag">Agency B</span></div>
+<h2>Clipwell</h2>
+<p class="prod">Paperclips. A box of 100 silver ones. They hold paper together.</p>
+<div class="facts">
+<div><b>Goal</b><span>Get people to pick Clipwell over the store brand, which costs less.</span></div>
+<div><b>Channel</b><span>Radio</span></div>
+<div><b>Must include</b><span>Say “Clipwell” three times.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Teachers</li><li><span class="box"></span>College freshmen</li><li><span class="box"></span>Office managers</li><li><span class="box"></span>Grandparents who scrapbook</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section></div><div class="page"><section class="card">
+<div class="top"><small>Client brief &middot; Account 2</small><span class="ag">Agency A</span></div>
+<h2>Plainly</h2>
+<p class="prod">Bar soap. White. No scent, no color, no tricks.</p>
+<div class="facts">
+<div><b>Goal</b><span>Win back people who switched to fancy body wash.</span></div>
+<div><b>Channel</b><span>TikTok</span></div>
+<div><b>Must include</b><span>The price: $1 a bar.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Teen athletes</li><li><span class="box"></span>New dads</li><li><span class="box"></span>Nurses</li><li><span class="box"></span>People with itchy skin</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section><section class="card">
+<div class="top"><small>Client brief &middot; Account 2</small><span class="ag">Agency B</span></div>
+<h2>Plainly</h2>
+<p class="prod">Bar soap. White. No scent, no color, no tricks.</p>
+<div class="facts">
+<div><b>Goal</b><span>Win back people who switched to fancy body wash.</span></div>
+<div><b>Channel</b><span>TikTok</span></div>
+<div><b>Must include</b><span>The price: $1 a bar.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Teen athletes</li><li><span class="box"></span>New dads</li><li><span class="box"></span>Nurses</li><li><span class="box"></span>People with itchy skin</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section></div><div class="page"><section class="card">
+<div class="top"><small>Client brief &middot; Account 3</small><span class="ag">Agency A</span></div>
+<h2>Daily Slice</h2>
+<p class="prod">White sandwich bread. One loaf, 20 slices.</p>
+<div class="facts">
+<div><b>Goal</b><span>Sell more loaves in December.</span></div>
+<div><b>Channel</b><span>Spotify ad (between songs)</span></div>
+<div><b>Must include</b><span>The words “baked this week.”</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Busy parents</li><li><span class="box"></span>College roommates</li><li><span class="box"></span>Construction workers</li><li><span class="box"></span>Kids who pack their own lunch</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section><section class="card">
+<div class="top"><small>Client brief &middot; Account 3</small><span class="ag">Agency B</span></div>
+<h2>Daily Slice</h2>
+<p class="prod">White sandwich bread. One loaf, 20 slices.</p>
+<div class="facts">
+<div><b>Goal</b><span>Sell more loaves in December.</span></div>
+<div><b>Channel</b><span>Spotify ad (between songs)</span></div>
+<div><b>Must include</b><span>The words “baked this week.”</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Busy parents</li><li><span class="box"></span>College roommates</li><li><span class="box"></span>Construction workers</li><li><span class="box"></span>Kids who pack their own lunch</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section></div><div class="page"><section class="card">
+<div class="top"><small>Client brief &middot; Account 4</small><span class="ag">Agency A</span></div>
+<h2>Fasten</h2>
+<p class="prod">A gray desk stapler. Staples up to 20 sheets.</p>
+<div class="facts">
+<div><b>Goal</b><span>Get schools to order a Fasten for every classroom.</span></div>
+<div><b>Channel</b><span>Podcast ad, read by the host</span></div>
+<div><b>Must include</b><span>The 10-year warranty.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>School principals</li><li><span class="box"></span>Seniors turning in essays</li><li><span class="box"></span>Real estate agents</li><li><span class="box"></span>People who work from home</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section><section class="card">
+<div class="top"><small>Client brief &middot; Account 4</small><span class="ag">Agency B</span></div>
+<h2>Fasten</h2>
+<p class="prod">A gray desk stapler. Staples up to 20 sheets.</p>
+<div class="facts">
+<div><b>Goal</b><span>Get schools to order a Fasten for every classroom.</span></div>
+<div><b>Channel</b><span>Podcast ad, read by the host</span></div>
+<div><b>Must include</b><span>The 10-year warranty.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>School principals</li><li><span class="box"></span>Seniors turning in essays</li><li><span class="box"></span>Real estate agents</li><li><span class="box"></span>People who work from home</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section></div><div class="page"><section class="card">
+<div class="top"><small>Client brief &middot; Account 5</small><span class="ag">Agency A</span></div>
+<h2>KeepCharge</h2>
+<p class="prod">AA batteries. A 4-pack.</p>
+<div class="facts">
+<div><b>Goal</b><span>Beat the name brand at the checkout line.</span></div>
+<div><b>Channel</b><span>YouTube ad</span></div>
+<div><b>Must include</b><span>The price: $4.99.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Gamers</li><li><span class="box"></span>Parents of toddlers</li><li><span class="box"></span>Campers</li><li><span class="box"></span>Grandparents</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section><section class="card">
+<div class="top"><small>Client brief &middot; Account 5</small><span class="ag">Agency B</span></div>
+<h2>KeepCharge</h2>
+<p class="prod">AA batteries. A 4-pack.</p>
+<div class="facts">
+<div><b>Goal</b><span>Beat the name brand at the checkout line.</span></div>
+<div><b>Channel</b><span>YouTube ad</span></div>
+<div><b>Must include</b><span>The price: $4.99.</span></div>
+</div>
+<div class="row">
+<div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Gamers</li><li><span class="box"></span>Parents of toddlers</li><li><span class="box"></span>Campers</li><li><span class="box"></span>Grandparents</li></ul></div>
+<div class="claims"><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div><div class="line"><span>Copywriter:</span><i></i><span>writes for:</span><i></i></div></div>
+</div>
+<div class="stem">On the surface we&rsquo;re selling <i></i>, but the unspoken promise is that you won&rsquo;t feel <i></i>.</div>
+<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card.</p>
+</section></div>
+</body>
+</html>
