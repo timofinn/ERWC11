@@ -15,15 +15,15 @@ body{font-family:Rubik,Arial,sans-serif}
 @media print{.tip{display:none}}
 .page{width:7.8in;height:10.3in;margin:0 auto 24px;display:grid;grid-template-rows:1fr 1fr;page-break-after:always;break-after:page}
 .page:last-child{page-break-after:auto;break-after:auto}
-.card{border:1.5px dashed #000;padding:.17in .24in;display:flex;flex-direction:column;gap:.07in;overflow:hidden}
+.card{border:1.5px dashed #000;padding:.17in .24in;display:flex;flex-direction:column;gap:.06in;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center}
 .top small{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .ag{font-weight:900;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:2px solid #000;border-radius:20px;padding:2px 10px}
 .head{display:flex;gap:.16in;align-items:center}
-.head svg{width:.78in;height:.78in;flex:none}
+.head svg{width:.66in;height:.66in;flex:none}
 h2{font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;margin-bottom:3px}
-.prod{font-size:13px;line-height:1.3}
-.facts{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:.12in;border-top:1.5px solid #000;border-bottom:1.5px solid #000;padding:.06in 0}
+.prod{font-size:12.5px;line-height:1.3}
+.facts{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:.12in;border-top:1.5px solid #000;border-bottom:1.5px solid #000;padding:.06in 0}
 .facts b,.aud b{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
 .aud b{display:inline}
 .facts span{font-size:12.5px;line-height:1.25;font-weight:600}
@@ -33,10 +33,15 @@ h2{font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;margin-
 .box{width:12px;height:12px;border:1.5px solid #000;display:inline-block;flex:none}
 .stem{border:2px solid #000;padding:.07in .14in .09in}
 .stem p{font-size:13px;font-weight:600;margin-bottom:2px}
-.pr{display:grid;grid-template-columns:1fr 1.5fr;gap:.14in;padding-top:.09in}
+.pr{display:grid;grid-template-columns:1fr 1.5fr;gap:.14in;padding-top:.07in}
 .line{display:flex;gap:5px;align-items:flex-end;font-size:11.5px}
 .line span{white-space:nowrap}
 .line i{flex:1;border-bottom:1px solid #000;height:1.15em}
+.fmt p{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.fmt em{text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
+.fmt ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:3px}
+.fmt li{font-size:11.5px;display:flex;align-items:center;gap:6px}
+.fmt li b{font-weight:900}
 .foot{font-size:11px;margin-top:auto}
 </style>
 </head>
@@ -48,120 +53,160 @@ h2{font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;margin-
 <div class="facts">
 <div><b>Goal</b><span>Get free users to start paying.</span></div>
 <div><b>Rival</b><span>Just sitting through the ads.</span></div>
-<div><b>Channel</b><span>Instagram ad (voiceover read)</span></div>
 <div><b>Must include</b><span>The price: $15.99 a month.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Gamers</li><li><span class="box"></span>Kids who study to music</li><li><span class="box"></span>Parents of toddlers</li><li><span class="box"></span>Bus commuters</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling YouTube Premium, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling YouTube Premium, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section><section class="card">
 <div class="top"><small>Client brief &middot; Account 1</small><span class="ag">Agency B</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="18" y="6" width="28" height="52" rx="5"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M28 24 L40 32 L28 40 Z"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M29 52h6"/></svg><div><h2>YouTube Premium</h2><p class="prod">YouTube with no ads. Download videos to watch offline and keep them playing with your screen off. $15.99 a month.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Get free users to start paying.</span></div>
 <div><b>Rival</b><span>Just sitting through the ads.</span></div>
-<div><b>Channel</b><span>Instagram ad (voiceover read)</span></div>
 <div><b>Must include</b><span>The price: $15.99 a month.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Gamers</li><li><span class="box"></span>Kids who study to music</li><li><span class="box"></span>Parents of toddlers</li><li><span class="box"></span>Bus commuters</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling YouTube Premium, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling YouTube Premium, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section></div><div class="page"><section class="card">
 <div class="top"><small>Client brief &middot; Account 2</small><span class="ag">Agency A</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 44 V35 L15 32 L23 22 H41 L51 32 L58 35 V44 Z"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M25 25 L20 31 H49 L41 25 Z M32 25 V31"/><circle fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff" cx="18" cy="45" r="6"/><circle fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff" cx="46" cy="45" r="6"/></svg><div><h2>Hyundai Elantra</h2><p class="prod">A small four-door sedan. Starts at $22,825 and comes with a 10-year, 100,000-mile powertrain warranty.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Win first-car buyers away from the Corolla.</span></div>
 <div><b>Rival</b><span>Toyota Corolla</span></div>
-<div><b>Channel</b><span>YouTube ad (voiceover read)</span></div>
 <div><b>Must include</b><span>The 10-year warranty.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Teens buying a first car</li><li><span class="box"></span>Parents of new drivers</li><li><span class="box"></span>College grads with a first job</li><li><span class="box"></span>Rideshare drivers</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Hyundai Elantra, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Hyundai Elantra, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section><section class="card">
 <div class="top"><small>Client brief &middot; Account 2</small><span class="ag">Agency B</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 44 V35 L15 32 L23 22 H41 L51 32 L58 35 V44 Z"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M25 25 L20 31 H49 L41 25 Z M32 25 V31"/><circle fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff" cx="18" cy="45" r="6"/><circle fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff" cx="46" cy="45" r="6"/></svg><div><h2>Hyundai Elantra</h2><p class="prod">A small four-door sedan. Starts at $22,825 and comes with a 10-year, 100,000-mile powertrain warranty.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Win first-car buyers away from the Corolla.</span></div>
 <div><b>Rival</b><span>Toyota Corolla</span></div>
-<div><b>Channel</b><span>YouTube ad (voiceover read)</span></div>
 <div><b>Must include</b><span>The 10-year warranty.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Teens buying a first car</li><li><span class="box"></span>Parents of new drivers</li><li><span class="box"></span>College grads with a first job</li><li><span class="box"></span>Rideshare drivers</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Hyundai Elantra, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Hyundai Elantra, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section></div><div class="page"><section class="card">
 <div class="top"><small>Client brief &middot; Account 3</small><span class="ag">Agency A</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 27 L12 9 L25 18 H39 L52 9 L49 27 C54 41 45 53 32 53 C19 53 10 41 15 27 Z"/><circle cx="25" cy="32" r="2.5"/><circle cx="39" cy="32" r="2.5"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M30 40 H34 L32 43 Z M22 42 H10 M22 46 L11 49 M42 42 H54 M42 46 L53 49"/></svg><div><h2>Bayside Humane Society</h2><p class="prod">A local animal shelter. Kittens get adopted in a week, but adult cats wait for months. $25 to adopt, shots included.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Get adult cats adopted, not just kittens.</span></div>
 <div><b>Rival</b><span>Buying a kitten online.</span></div>
-<div><b>Channel</b><span>TikTok (voiceover read)</span></div>
 <div><b>Must include</b><span>One cat’s name and age.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Seniors who live alone</li><li><span class="box"></span>College students</li><li><span class="box"></span>Families with young kids</li><li><span class="box"></span>People who work long hours</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Bayside Humane Society, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Bayside Humane Society, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section><section class="card">
 <div class="top"><small>Client brief &middot; Account 3</small><span class="ag">Agency B</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 27 L12 9 L25 18 H39 L52 9 L49 27 C54 41 45 53 32 53 C19 53 10 41 15 27 Z"/><circle cx="25" cy="32" r="2.5"/><circle cx="39" cy="32" r="2.5"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M30 40 H34 L32 43 Z M22 42 H10 M22 46 L11 49 M42 42 H54 M42 46 L53 49"/></svg><div><h2>Bayside Humane Society</h2><p class="prod">A local animal shelter. Kittens get adopted in a week, but adult cats wait for months. $25 to adopt, shots included.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Get adult cats adopted, not just kittens.</span></div>
 <div><b>Rival</b><span>Buying a kitten online.</span></div>
-<div><b>Channel</b><span>TikTok (voiceover read)</span></div>
 <div><b>Must include</b><span>One cat’s name and age.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Seniors who live alone</li><li><span class="box"></span>College students</li><li><span class="box"></span>Families with young kids</li><li><span class="box"></span>People who work long hours</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Bayside Humane Society, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Bayside Humane Society, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section></div><div class="page"><section class="card">
 <div class="top"><small>Client brief &middot; Account 4</small><span class="ag">Agency A</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 6 V52 H48"/><circle fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="18" cy="55" r="4"/><rect fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="22" y="10" width="22" height="40" rx="2"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 22 H44 M27 14 V18 M27 26 V32"/></svg><div><h2>Heavy Lifting Movers</h2><p class="prod">Two movers, one van, no famous name. They move fridges, washers and stoves without scratching your floors. $120 an hour.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Get booked by people who’d usually call a friend with a truck.</span></div>
 <div><b>Rival</b><span>Your cousin with a pickup.</span></div>
-<div><b>Channel</b><span>Local radio</span></div>
-<div><b>Must include</b><span>A phone number said twice: 555-0142.</span></div>
+<div><b>Must include</b><span>The phone number: 555-0142.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Landlords</li><li><span class="box"></span>New homeowners</li><li><span class="box"></span>Grandparents moving to a smaller place</li><li><span class="box"></span>College students moving out</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Heavy Lifting Movers, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Heavy Lifting Movers, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section><section class="card">
 <div class="top"><small>Client brief &middot; Account 4</small><span class="ag">Agency B</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 6 V52 H48"/><circle fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="18" cy="55" r="4"/><rect fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="22" y="10" width="22" height="40" rx="2"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 22 H44 M27 14 V18 M27 26 V32"/></svg><div><h2>Heavy Lifting Movers</h2><p class="prod">Two movers, one van, no famous name. They move fridges, washers and stoves without scratching your floors. $120 an hour.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Get booked by people who’d usually call a friend with a truck.</span></div>
 <div><b>Rival</b><span>Your cousin with a pickup.</span></div>
-<div><b>Channel</b><span>Local radio</span></div>
-<div><b>Must include</b><span>A phone number said twice: 555-0142.</span></div>
+<div><b>Must include</b><span>The phone number: 555-0142.</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Landlords</li><li><span class="box"></span>New homeowners</li><li><span class="box"></span>Grandparents moving to a smaller place</li><li><span class="box"></span>College students moving out</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Heavy Lifting Movers, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Heavy Lifting Movers, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section></div><div class="page"><section class="card">
 <div class="top"><small>Client brief &middot; Account 5</small><span class="ag">Agency A</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="10" y="12" width="44" height="44" rx="4"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 22 H54 M20 7 V16 M44 7 V16 M17 33 l4 4 l7 -7 M33 34 H47 M17 45 l4 4 l7 -7 M33 46 H47"/></svg><div><h2>Dayline</h2><p class="prod">A homework planner app. Snap a photo of the assignment board and it builds your week, with reminders. Free, or $2.99 a month with no ads.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Get students to quit the Notes app and plan in Dayline.</span></div>
 <div><b>Rival</b><span>Your phone’s Notes app.</span></div>
-<div><b>Channel</b><span>Spotify ad (between songs)</span></div>
 <div><b>Must include</b><span>The word “free.”</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Freshmen</li><li><span class="box"></span>Student athletes</li><li><span class="box"></span>Seniors applying to college</li><li><span class="box"></span>Students with a job</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Dayline, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Dayline, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section><section class="card">
 <div class="top"><small>Client brief &middot; Account 5</small><span class="ag">Agency B</span></div>
 <div class="head"><svg viewBox="0 0 64 64" aria-hidden="true"><rect fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x="10" y="12" width="44" height="44" rx="4"/><path fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 22 H54 M20 7 V16 M44 7 V16 M17 33 l4 4 l7 -7 M33 34 H47 M17 45 l4 4 l7 -7 M33 46 H47"/></svg><div><h2>Dayline</h2><p class="prod">A homework planner app. Snap a photo of the assignment board and it builds your week, with reminders. Free, or $2.99 a month with no ads.</p></div></div>
 <div class="facts">
 <div><b>Goal</b><span>Get students to quit the Notes app and plan in Dayline.</span></div>
 <div><b>Rival</b><span>Your phone’s Notes app.</span></div>
-<div><b>Channel</b><span>Spotify ad (between songs)</span></div>
 <div><b>Must include</b><span>The word “free.”</span></div>
 </div>
 <div class="aud"><b>Audiences</b> <em>one each, no repeats</em><ul><li><span class="box"></span>Freshmen</li><li><span class="box"></span>Student athletes</li><li><span class="box"></span>Seniors applying to college</li><li><span class="box"></span>Students with a job</li></ul></div>
-<div class="stem"><p>On the surface we&rsquo;re selling Dayline, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i class="w1"></i><span>writes for</span><i class="w1"></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
-<p class="foot">Your spot: 30 seconds, about 70 words, said out loud. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
+<div class="fmt"><p><b>Formats</b> <em>pick 3 of 4, one each, no repeats</em></p><ul>
+<li><span class="box"></span><b>TV:</b> 4-frame storyboard + 30-sec script (~70 words)</li>
+<li><span class="box"></span><b>Phone social:</b> 3 vertical frames + 15-sec voiceover</li>
+<li><span class="box"></span><b>Print / billboard:</b> 1 finished image + 3 to 7 word slogan</li>
+<li><span class="box"></span><b>Radio:</b> 30-sec script, sound cues in [brackets]</li></ul></div>
+<div class="stem"><p>On the surface we&rsquo;re selling Dayline, but the unspoken promise is&hellip;</p><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div><div class="pr"><div class="line"><i></i><span>for</span><i></i><span>in</span><i></i></div><div class="line"><span>You won’t feel</span><i></i><span>/ you’ll finally be</span><i></i></div></div></div>
+<p class="foot">Each of you pitches your own piece out loud, about 30 seconds. Another agency has this same card. Don’t reuse the brand’s real slogan or mascot.</p>
 </section></div>
 </body>
 </html>
