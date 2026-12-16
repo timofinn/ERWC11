@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX Vocab Demo | Lesson page effects, named</title>
+<meta name="claude:search" content="A demo lesson page on holiday ad rhetoric that labels each web design effect it uses: a sticky bar with a scroll progress bar, a hero section with the Pepsi polar bear ad, fade-up scroll reveals, hover and tap popovers on rhetoric terms, a parallax band of vintage ads, microinteractions (animated checklist, confirm button, copy button, label toggle), and an accordion. Green and cream page with dashed technique tags.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#c99a2e;--tag:#6b3fd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;line-height:1.1}
+h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 8px}
+.wrap{max-width:980px;margin:auto;padding:0 max(4vw,16px)}
+section{padding:36px 0}
+button{font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- technique tags ---------- */
+.tag{display:block;border:2px dashed var(--tag);border-radius:10px;padding:6px 10px;margin:0 0 14px;background:#f3eefe;color:#2a1a5e;font-size:14px;line-height:1.35;max-width:640px}
+.tag b{font:800 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tag);display:block}
+.hero .tag{background:rgba(243,238,254,.95)}
+body.notags .tag{display:none}
+
+/* ---------- STICKY bar + progress ---------- */
+.sticky{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;gap:12px;min-height:54px}
+.sticky .t{font:800 15px Archivo,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:5px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--cr);transition:width .1s linear}
+/* toggle switch (microinteraction) */
+.switch{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;min-height:44px;color:var(--ink);font-size:14px}
+.switch .track{width:42px;height:24px;border-radius:99px;background:var(--tag);position:relative;transition:background .25s}
+.switch .knob{position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.3,1.5,.6,1)}
+.switch[aria-checked="false"] .track{background:#b9b3a6}
+.switch[aria-checked="false"] .knob{left:3px}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--ev);color:#fff;padding:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding-top:36px;padding-bottom:40px}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0}
+.hero h1{font-size:clamp(30px,5vw,50px);margin:6px 0 12px}
+.hero p.sub{font-size:19px;margin:0;opacity:.92}
+.hero figure{margin:0;position:relative}
+.hero img{display:block;width:100%;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.hero figcaption{font-size:13px;opacity:.75;margin-top:10px;text-align:right}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero img{transform:none}}
+
+/* ---------- SCROLL REVEAL ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .n{font:800 13px Archivo,sans-serif;color:var(--cr);letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-size:19px;margin:4px 0 6px}
+.card p{margin:0;color:var(--mute)}
+.target{background:var(--soft);border-left:6px solid var(--ev);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:19px}
+/* hidden state only when JS says it can bring things back */
+.can-reveal .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.can-reveal .reveal.in{opacity:1;transform:none}
+
+/* ---------- HOVER popovers ---------- */
+.read{position:relative;font-size:20px;line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.term{font:inherit;color:var(--ev);background:linear-gradient(transparent 62%,#f4e3b5 62%);border:0;border-bottom:2px dotted var(--ev);padding:0 1px;cursor:help;transition:background-size .2s,color .2s}
+.term:hover,.term[aria-expanded="true"]{color:var(--cr);background:#f4e3b5}
+.pop{position:absolute;z-index:10;width:min(290px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.pop.show{opacity:1;transform:none;pointer-events:auto}
+.pop b{font:800 16px Archivo,sans-serif;color:#f4c95d;display:block;margin-bottom:2px}
+.pop em{display:block;margin-top:6px;color:#cfd8d3}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+
+/* ---------- PARALLAX ---------- */
+.para{position:relative;height:420px;overflow:hidden;background:#20140c;margin:20px 0}
+.para .layer{position:absolute;will-change:transform}
+.para img{display:block;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.l1{left:4%;top:40px}.l1 img{width:min(190px,30vw);filter:sepia(.3)}
+.l2{right:5%;top:120px}.l2 img{width:min(170px,28vw);filter:sepia(.3)}
+.l3{left:38%;top:-10px}.l3 img{width:min(150px,26vw);opacity:.55;filter:sepia(.6) blur(1px)}
+.para .words{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 16px;z-index:3}
+.para .words p{font:800 clamp(24px,4.5vw,42px)/1.1 Archivo,sans-serif;color:#fff;margin:0;text-shadow:0 3px 18px rgba(0,0,0,.8);max-width:16ch}
+.para .tagwrap{position:absolute;left:max(4vw,16px);bottom:10px;z-index:4;right:max(4vw,16px)}
+
+/* ---------- MICROINTERACTIONS ---------- */
+.micro{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.check input{position:absolute;opacity:0}
+.box{flex:none;width:26px;height:26px;border:2px solid var(--ev);border-radius:7px;display:grid;place-items:center;transition:background .2s,transform .15s}
+.box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s ease .05s}
+.check input:checked+.box{background:var(--ev);transform:scale(1.12)}
+.check input:checked+.box svg{stroke-dashoffset:0}
+.check input:checked~span{color:var(--mute);text-decoration:line-through}
+.check input:focus-visible+.box{outline:3px solid var(--gold);outline-offset:2px}
+.count{font:800 14px Archivo,sans-serif;color:var(--ev);margin-top:8px}
+.count.done{color:var(--cr);animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--ev);color:#fff;transition:transform .1s,background .3s}
+.btn:active{transform:scale(.95)}
+.btn.ok{background:var(--cr)}
+.stem{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-style:italic}
+.ghost{background:none;color:var(--ev);border:2px solid var(--ev)}
+.ghost.ok{background:var(--ev);color:#fff}
+
+/* ---------- ACCORDION ---------- */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font:800 17px Archivo,sans-serif;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--cr);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 16px 14px;color:var(--mute)}
+details[open] .body{animation:drop .25s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+/* ---------- cheat sheet ---------- */
+.sheet{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sheet dt{font:800 15px Archivo,sans-serif;color:var(--ev)}
+.sheet dd{margin:0}
+@media(max-width:520px){.sheet{grid-template-columns:1fr}.sheet dd{margin-bottom:8px}}
+footer{padding:20px 0 50px;color:var(--mute);font-size:14px}
+
+/* ---------- reduced motion: everything just shows up ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .can-reveal .reveal{opacity:1;transform:none}
+}
+</style></head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky" id="top">
+  <div class="wrap">
+    <span class="t">4.00 | Selling a Feeling · UX demo</span>
+    <button class="switch" role="switch" aria-checked="true" id="tagSwitch"><span class="track"><span class="knob"></span></span>Labels</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><b>Hero section</b>The big opening band: one image, one title, one line. Sets the mood before a single instruction. Use at the top of every lesson.</span>
+      <p class="kick">4.00 | Selling a Feeling</p>
+      <h1>Every ad makes a promise it never says out loud.</h1>
+      <p class="sub">Today you name it, and catch how it gets delivered.</p>
+    </div>
+    <figure>
+      <img src="../mod04/img/pepsi-zero-polar-bear-2026.jpg" alt="A blindfolded polar bear at a white table with a Pepsi Zero can and a Coke Zero can, mid taste test." width="700" height="467">
+      <figcaption>Pepsi Zero Sugar, 2026: Coke's own mascot, blindfolded.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- STICKY note sits right under the hero so it's seen early -->
+<div class="wrap" style="padding-top:18px">
+  <span class="tag"><b>Sticky element + progress bar</b>That top bar stays pinned while you scroll, and the red line fills as you read. Use for a lesson title, a timer, or "Day 2 of 4."</span>
+</div>
+
+<!-- SCROLL REVEAL -->
+<section>
+  <div class="wrap">
+    <span class="tag"><b>Scroll reveal (fade-up)</b>Blocks slide up and fade in as they enter the screen, one after another (a "stagger"). Use to pace a page so kids meet one step at a time.</span>
+    <h2>The plan</h2>
+    <div class="target reveal"><strong>Target:</strong> naming the unspoken promise and how it's delivered.</div>
+    <div class="steps">
+      <div class="card reveal"><div class="n">I do · 7 min</div><h3>Watch me crack the bear</h3><p>I name the promise out loud, then point to the move that sells it.</p></div>
+      <div class="card reveal"><div class="n">We do · 10 min</div><h3>One ad, whole room</h3><p>Everybody writes the promise on a whiteboard. Boards up on three.</p></div>
+      <div class="card reveal"><div class="n">You do · 20 min</div><h3>Partners pick an ad</h3><p>Promise, move, proof. Trade with the next pair and poke holes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOVER STATES -->
+<section>
+  <div class="wrap">
+    <span class="tag"><b>Hover state (popover / tooltip)</b>Something changes when your mouse sits on it: here, a definition pops up. On a phone or iPad, a tap does the same job. Use for vocab inside a reading.</span>
+    <h2>Read it, then poke the words</h2>
+    <div class="read" id="read">
+      Pepsi stages a <button class="term" data-t="Blind taste test" data-d="A comparison where the taster can't see the brands, so the result looks fair." data-e="The blindfold says: no bias here, folks.">blind taste test</button> starring Coke's own <button class="term" data-t="Mascot" data-d="A character a brand owns so you feel something every time you see it." data-e="Coke spent decades making you love this bear.">mascot</button>. It borrows a rival's <button class="term" data-t="Ethos" data-d="Trust or credibility. Why should you believe this speaker?" data-e="If Coke's bear picks Pepsi, who are you to argue?">ethos</button> and turns it into a joke. The <button class="term" data-t="Unspoken promise" data-d="The feeling an ad offers that it never states in words." data-e="Pick Pepsi and you're the one who's in on it.">unspoken promise</button>: you're smarter than the people still drinking Coke.
+      <div class="pop" id="pop" role="tooltip"></div>
+    </div>
+    <p class="hint">Hover or tap any underlined word. Tap again, or press Esc, to close.</p>
+  </div>
+</section>
+
+<!-- PARALLAX -->
+<div class="para" id="para">
+  <span class="tag" style="position:absolute;left:max(4vw,16px);top:10px;z-index:4;max-width:min(560px,90vw)"><b>Parallax</b>Layers scroll at different speeds, so the band feels deep, like a window. Use sparingly: one band per page, between big sections.</span>
+  <div class="layer l3" data-speed="-0.15"><img src="../mod04/img/ayers-sarsaparilla-c1890s.jpg" alt=""></div>
+  <div class="layer l1" data-speed="0.25"><img src="../mod04/img/coffee-1920.jpg" alt=""></div>
+  <div class="layer l2" data-speed="0.45"><img src="../mod04/img/budweiser-hostess-1950s.jpg" alt=""></div>
+  <div class="words" data-speed="0"><p>Ads have been selling feelings for 140 years.</p></div>
+</div>
+
+<!-- MICROINTERACTIONS -->
+<section>
+  <div class="wrap">
+    <span class="tag"><b>Microinteractions</b>Tiny animated replies to one action: a check draws itself, a button says "got it." They tell kids the click worked. The Labels switch up top is one too.</span>
+    <h2>Before you leave</h2>
+    <div class="micro">
+      <div class="card">
+        <ul class="check" id="check">
+          <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></span><span>I named the promise in one sentence</span></label></li>
+          <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></span><span>I pointed to the move that sells it</span></label></li>
+          <li><label><input type="checkbox"><span class="box"><svg viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9"/></svg></span><span>I traded with a partner</span></label></li>
+        </ul>
+        <div class="count" id="count" aria-live="polite">0 of 3 done</div>
+      </div>
+      <div class="card">
+        <p class="stem">"The ad never says it, but it promises ___, and it delivers that through ___."</p>
+        <button class="btn ghost" id="copyBtn">Copy the stem</button>
+        <p style="margin:14px 0 8px;color:var(--mute)">Done with your exit ticket?</p>
+        <button class="btn" id="sendBtn">Turn it in</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCORDION -->
+<section>
+  <div class="wrap">
+    <span class="tag"><b>Accordion</b>Click a bar, it opens; click again, it folds away. Keeps extras off the page until somebody wants them.</span>
+    <h2>Need more?</h2>
+    <details><summary>Stuck on the promise?</summary><div class="body">Ask: how is the person in this ad supposed to feel? Now say that feeling as a promise. "You'll be ___."</div></details>
+    <details><summary>Why does Pepsi use Coke's bear?</summary><div class="body">Because you already love that bear. Pepsi gets the feeling for free, then steals it.</div></details>
+    <details><summary>Early finisher</summary><div class="body">Find a holiday ad from this week. Name its promise in under ten words.</div></details>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section>
+  <div class="wrap">
+    <h2>Words to ask for</h2>
+    <dl class="sheet">
+      <dt>Hero section</dt><dd>Big opening band with an image and the title.</dd>
+      <dt>Sticky</dt><dd>Stays pinned to the top while the page scrolls.</dd>
+      <dt>Progress bar</dt><dd>A line that fills as you read down the page.</dd>
+      <dt>Scroll reveal</dt><dd>Content fades or slides in as it enters the screen. "Fade-up" is one style.</dd>
+      <dt>Stagger</dt><dd>Items in a group arrive one after another, not all at once.</dd>
+      <dt>Hover state</dt><dd>How something changes when the mouse sits on it.</dd>
+      <dt>Popover / tooltip</dt><dd>A small box that pops up with extra info. Tooltip = tiny, hover only.</dd>
+      <dt>Parallax</dt><dd>Layers moving at different speeds to fake depth.</dd>
+      <dt>Microinteraction</dt><dd>A small animated response to one action.</dd>
+      <dt>Toggle / switch</dt><dd>An on/off control, like the Labels switch.</dd>
+      <dt>Accordion</dt><dd>Stacked bars that open and close.</dd>
+      <dt>Reduced motion</dt><dd>A device setting. This page turns its animations off when it's on.</dd>
+    </dl>
+  </div>
+</section>
+<footer><div class="wrap">Demo page only. Hero image: Pepsi Zero Sugar ad (2026); band images: vintage ads from the 4.04 timeline.</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Labels switch */
+  var sw = document.getElementById('tagSwitch');
+  sw.addEventListener('click', function(){
+    var on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', on);
+    document.body.classList.toggle('notags', !on);
+  });
+
+  /* Progress bar + parallax share one scroll loop */
+  var bar = document.getElementById('bar');
+  var para = document.getElementById('para');
+  var layers = para.querySelectorAll('[data-speed]');
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    if (reduce) return;
+    var r = para.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var offset = r.top + r.height / 2 - window.innerHeight / 2; // 0 when band is centered
+    layers.forEach(function(l){
+      l.style.transform = 'translate3d(0,' + (offset * parseFloat(l.dataset.speed)).toFixed(1) + 'px,0)';
+    });
+  }
+  function onScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  frame();
+
+  /* Scroll reveal: only hide things if we know we can bring them back */
+  if ('IntersectionObserver' in window && !reduce){
+    document.documentElement.classList.add('can-reveal');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var sibs = Array.prototype.filter.call(el.parentNode.children, function(c){return c.classList.contains('reveal');});
+        el.style.transitionDelay = (sibs.indexOf(el) * 120) + 'ms'; // stagger
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    }, {threshold: 0.2, rootMargin: '0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }
+
+  /* Hover / tap popovers */
+  var read = document.getElementById('read');
+  var pop = document.getElementById('pop');
+  var current = null, pinned = false;
+  var canHover = window.matchMedia('(hover: hover)').matches;
+  function show(t){
+    current = t;
+    document.querySelectorAll('.term').forEach(function(x){ x.setAttribute('aria-expanded', x === t); });
+    pop.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = t.dataset.t;
+    var d = document.createElement('span'); d.textContent = t.dataset.d;
+    var e = document.createElement('em'); e.textContent = 'Here: ' + t.dataset.e;
+    pop.append(b, d, e);
+    var rr = read.getBoundingClientRect(), tr = t.getBoundingClientRect();
+    var w = pop.offsetWidth;
+    var left = Math.max(12, Math.min(tr.left - rr.left, rr.width - w - 12));
+    pop.style.left = left + 'px';
+    pop.style.top = (tr.bottom - rr.top + 8) + 'px';
+    pop.classList.add('show');
+  }
+  function hide(){
+    pop.classList.remove('show'); pinned = false; current = null;
+    document.querySelectorAll('.term').forEach(function(x){ x.setAttribute('aria-expanded', 'false'); });
+  }
+  document.querySelectorAll('.term').forEach(function(t){
+    t.setAttribute('aria-expanded', 'false');
+    if (canHover){
+      t.addEventListener('mouseenter', function(){ if (!pinned) show(t); });
+      t.addEventListener('mouseleave', function(){ if (!pinned) hide(); });
+    }
+    t.addEventListener('click', function(){
+      if (pinned && current === t){ hide(); return; }
+      show(t); pinned = true;
+    });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hide(); });
+  document.addEventListener('click', function(e){ if (pinned && !e.target.closest('.term')) hide(); });
+
+  /* Checklist counter */
+  var boxes = document.querySelectorAll('#check input');
+  var count = document.getElementById('count');
+  boxes.forEach(function(b){ b.addEventListener('change', function(){
+    var n = Array.prototype.filter.call(boxes, function(x){return x.checked;}).length;
+    count.textContent = n === boxes.length ? 'All 3 done. Nice.' : n + ' of 3 done';
+    count.classList.remove('done'); void count.offsetWidth;
+    if (n === boxes.length) count.classList.add('done');
+  }); });
+
+  /* Copy button */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var text = document.querySelector('.stem').textContent;
+    function ok(){ copyBtn.textContent = 'Copied ✓'; copyBtn.classList.add('ok');
+      setTimeout(function(){ copyBtn.textContent = 'Copy the stem'; copyBtn.classList.remove('ok'); }, 1800); }
+    if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(ok, ok); } else { ok(); }
+  });
+
+  /* Confirm button */
+  var sendBtn = document.getElementById('sendBtn');
+  sendBtn.addEventListener('click', function(){
+    if (sendBtn.classList.contains('ok')) return;
+    sendBtn.textContent = 'Sending…';
+    setTimeout(function(){ sendBtn.textContent = 'Turned in ✓'; sendBtn.classList.add('ok'); }, 600);
+  });
+})();
+</script>
+</body></html>
