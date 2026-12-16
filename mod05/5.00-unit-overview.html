@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.00 | How a Film Gets You: Unit Overview</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#c99a2e;--note:#6b3fd6;
+--w:#c99a2e;--c:#1d4d3a;--s:#6b3fd6;--e:#b3183d;--f:#16201c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;line-height:1.1}
+h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 10px}
+.wrap{max-width:980px;margin:auto;padding:0 max(4vw,16px)}
+section{padding:30px 0}
+button{font:600 16px "Source Sans 3",sans-serif;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* notes for Mr. F (toggle) */
+.note{display:block;border:2px dashed var(--note);border-radius:10px;padding:6px 10px;margin:0 0 14px;background:#f3eefe;color:#2a1a5e;font-size:14px;line-height:1.35;max-width:680px}
+.note b{font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--note);display:block}
+body.nonotes .note{display:none}
+
+/* sticky bar + progress */
+.sticky{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;gap:12px;min-height:54px}
+.sticky .t{font:800 15px Archivo,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky a{font:600 14px "Source Sans 3",sans-serif;color:var(--ev);white-space:nowrap}
+.progress{height:5px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--cr)}
+.switch{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;min-height:44px;font-size:14px}
+.switch .track{width:42px;height:24px;border-radius:99px;background:var(--note);position:relative;transition:background .25s}
+.switch .knob{position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.3,1.5,.6,1)}
+.switch[aria-checked="false"] .track{background:#b9b3a6}
+.switch[aria-checked="false"] .knob{left:3px}
+
+/* hero */
+.hero{background:#121815;color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding-top:34px;padding-bottom:38px}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 12px}
+.hero .sub{font-size:19px;margin:0;opacity:.9}
+.hero figure{margin:0}
+.hero svg{display:block;width:100%;height:auto}
+.hero figcaption{font-size:13px;opacity:.7;margin-top:8px;text-align:right}
+.strip .fr{transition:transform .3s}
+.strip g:hover .fr{transform:translateY(-4px)}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}}
+
+/* context paragraph */
+.lede{font-size:20px;line-height:1.65;max-width:68ch;margin:0}
+.term{font:inherit;color:var(--ev);background:linear-gradient(transparent 62%,#f4e3b5 62%);border:0;border-bottom:2px dotted var(--ev);padding:0 1px;cursor:help;position:relative}
+.term::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);width:min(270px,70vw);background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font:15px/1.4 "Source Sans 3",sans-serif;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
+.term:hover::after,.term:focus::after,.term.open::after{opacity:1;transform:none}
+.q{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cr);border-radius:12px;padding:14px 18px;font:800 clamp(19px,2.6vw,23px)/1.3 Archivo,sans-serif}
+.q small{display:block;font:600 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cr);margin-bottom:4px}
+
+/* lens flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{perspective:900px;background:none;border:0;padding:0;height:190px;text-align:left}
+.flip .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.flip .f{background:var(--lc);color:#fff}
+.flip .f strong{font:800 24px Archivo,sans-serif}
+.flip .f span{font-size:16px;opacity:.92}
+.flip .f small{font-size:12px;opacity:.7;margin-top:auto}
+.flip .b{background:#fff;border:3px solid var(--lc);transform:rotateY(180deg);font-size:15px;line-height:1.35}
+.flip .b b{font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lc)}
+.rhythm{margin:14px 0 0;color:var(--mute)}
+
+/* calendar */
+.cal{display:grid;gap:18px}
+@media(min-width:900px){.cal{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}#detail{position:sticky;top:74px}}
+.hint{margin:0 0 4px;color:var(--mute);font-size:15px}
+.wk{font:500 13px Archivo,sans-serif;color:var(--mute);margin:14px 0 6px}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.d{min-height:92px;border:1px solid var(--line);border-left:5px solid var(--lc);background:var(--card);border-radius:10px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:transform .12s,box-shadow .12s}
+.d:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.d .dt{font:500 12px Archivo,sans-serif;color:var(--mute)}
+.d .t{font-weight:600;font-size:14px;line-height:1.2}
+.d .tag{margin-top:auto;font-size:12px;color:var(--lc);font-weight:700}
+.d.big{background:var(--ink);color:#fff;border-color:var(--ink)}.d.big .dt,.d.big .tag{color:#f4c95d}
+.d.sel{box-shadow:0 0 0 3px var(--cr) inset}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lc);margin-right:6px}
+#detail{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--lc,var(--ev));border-radius:14px;padding:18px 20px}
+#detail .meta{color:var(--lc);font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0}
+#detail h3{font-size:clamp(21px,2.8vw,26px);margin:4px 0 12px}
+#detail dl{margin:0;display:grid;gap:12px}
+#detail dt{font:500 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#detail dd{margin:2px 0 0}
+.target{background:var(--soft);border-radius:10px;padding:10px 12px}
+.chips span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin:3px 4px 0 0;font-size:15px}
+.phone{display:inline-block;background:#fdf3dc;border:1px solid var(--gold);color:#7a5a12;border-radius:99px;padding:2px 10px;font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:560px){.d{min-height:74px;padding:6px}.d .t{font-size:12px}.d .tag{display:none}}
+
+/* accordion */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font:800 17px Archivo,sans-serif;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--cr);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 16px 14px;color:var(--mute)}
+details .body p{margin:0 0 8px}
+details[open] .body{animation:drop .25s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+.next{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:14px;padding:18px 20px}
+.next p{margin:0;font:800 20px Archivo,sans-serif}
+.next a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:12px;background:var(--cr);color:#fff;text-decoration:none;font-weight:700;transition:transform .1s}
+.next a:active{transform:scale(.95)}
+footer{padding:16px 0 50px;color:var(--mute);font-size:14px}
+
+/* scroll reveal */
+.can-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.can-reveal .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.can-reveal .reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+
+<div class="sticky">
+  <div class="wrap">
+    <span class="t">5.00 | How a Film Gets You</span>
+    <a href="5.00-final-short-film.html">The final</a>
+    <button class="switch" role="switch" aria-checked="true" id="noteSwitch"><span class="track"><span class="knob"></span></span>Notes</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kick">ERWC 11 · Unit 5</p>
+      <h1>Every movie is trying to make you feel something.</h1>
+      <p class="sub">Your job: catch how. Then do it yourself.</p>
+    </div>
+    <figure>
+      <svg class="strip" viewBox="0 0 520 230" role="img" aria-labelledby="stripT">
+        <title id="stripT">A strip of film with four frames: a pencil for the writing, a camera, a speaker for the sound, and scissors for the edit.</title>
+        <rect x="0" y="10" width="520" height="210" rx="10" fill="#2a2f2c"/>
+        <g fill="#121815">
+          <rect x="14" y="20" width="16" height="12" rx="3"/><rect x="58" y="20" width="16" height="12" rx="3"/><rect x="102" y="20" width="16" height="12" rx="3"/><rect x="146" y="20" width="16" height="12" rx="3"/><rect x="190" y="20" width="16" height="12" rx="3"/><rect x="234" y="20" width="16" height="12" rx="3"/><rect x="278" y="20" width="16" height="12" rx="3"/><rect x="322" y="20" width="16" height="12" rx="3"/><rect x="366" y="20" width="16" height="12" rx="3"/><rect x="410" y="20" width="16" height="12" rx="3"/><rect x="454" y="20" width="16" height="12" rx="3"/><rect x="498" y="20" width="16" height="12" rx="3"/>
+          <rect x="14" y="198" width="16" height="12" rx="3"/><rect x="58" y="198" width="16" height="12" rx="3"/><rect x="102" y="198" width="16" height="12" rx="3"/><rect x="146" y="198" width="16" height="12" rx="3"/><rect x="190" y="198" width="16" height="12" rx="3"/><rect x="234" y="198" width="16" height="12" rx="3"/><rect x="278" y="198" width="16" height="12" rx="3"/><rect x="322" y="198" width="16" height="12" rx="3"/><rect x="366" y="198" width="16" height="12" rx="3"/><rect x="410" y="198" width="16" height="12" rx="3"/><rect x="454" y="198" width="16" height="12" rx="3"/><rect x="498" y="198" width="16" height="12" rx="3"/>
+        </g>
+        <!-- writing -->
+        <g><g class="fr"><rect x="14" y="44" width="114" height="142" rx="6" fill="#f6f4ef"/>
+          <g transform="rotate(-35 71 106)"><rect x="40" y="98" width="56" height="16" rx="2" fill="#c99a2e"/><polygon points="96,98 112,106 96,114" fill="#16201c"/><rect x="34" y="98" width="8" height="16" fill="#b3183d"/></g>
+          <text x="71" y="174" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#16201c">WRITING</text></g></g>
+        <!-- camera -->
+        <g><g class="fr"><rect x="140" y="44" width="114" height="142" rx="6" fill="#f6f4ef"/>
+          <rect x="164" y="88" width="56" height="38" rx="6" fill="#1d4d3a"/><polygon points="220,98 238,88 238,126 220,116" fill="#1d4d3a"/><circle cx="182" cy="80" r="10" fill="none" stroke="#1d4d3a" stroke-width="5"/><circle cx="204" cy="80" r="10" fill="none" stroke="#1d4d3a" stroke-width="5"/>
+          <text x="197" y="174" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#16201c">CAMERA</text></g></g>
+        <!-- sound -->
+        <g><g class="fr"><rect x="266" y="44" width="114" height="142" rx="6" fill="#f6f4ef"/>
+          <polygon points="294,96 308,96 324,82 324,130 308,116 294,116" fill="#6b3fd6"/><path d="M334 94 q10 12 0 24" fill="none" stroke="#6b3fd6" stroke-width="5" stroke-linecap="round"/><path d="M344 86 q18 20 0 40" fill="none" stroke="#6b3fd6" stroke-width="5" stroke-linecap="round"/>
+          <text x="323" y="174" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#16201c">SOUND</text></g></g>
+        <!-- edit -->
+        <g><g class="fr"><rect x="392" y="44" width="114" height="142" rx="6" fill="#f6f4ef"/>
+          <line x1="430" y1="76" x2="476" y2="128" stroke="#b3183d" stroke-width="6" stroke-linecap="round"/><line x1="476" y1="76" x2="430" y2="128" stroke="#b3183d" stroke-width="6" stroke-linecap="round"/><circle cx="426" cy="134" r="10" fill="#f6f4ef" stroke="#b3183d" stroke-width="5"/><circle cx="480" cy="134" r="10" fill="#f6f4ef" stroke="#b3183d" stroke-width="5"/>
+          <text x="449" y="174" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#16201c">EDIT</text></g></g>
+      </svg>
+      <figcaption>Four lenses, one strip of film.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="note"><b>For Mr. F</b>Hero is a drawn graphic because I couldn't pull a free-to-use film still from here. Swap in a still (a frame from The Singers would be ideal) if you'd rather. Title "How a Film Gets You" is my placeholder too.</span>
+    <p class="lede">You just spent two weeks catching ads selling you a feeling in thirty seconds flat. Movies run the same play, only longer and with better lighting. A film is a text: somebody chose every word, every angle, every sound, and every <button class="term" type="button" data-tip="Cut: the instant one shot jumps to the next. Where it happens, and how fast, changes what you feel.">cut</button> so you'd feel one thing and not another. For the next few weeks we look at scenes through four <button class="term" type="button" data-tip="Lens: one part of how a film is made. Look through one at a time so you notice more than the plot.">lenses</button>: the writing, the camera, the sound, and the edit. Each time, you name the move in a real scene, then grab a phone and try it. By the end your crew makes a short film of its own, and you'll be able to say exactly what you wanted the audience to feel and how you pulled it off.</p>
+    <p class="q reveal"><small>The question for the whole unit</small>What's this film trying to make me feel, and how does it pull that off?</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Four lenses</h2>
+    <div class="flips">
+      <button class="flip reveal" type="button" aria-pressed="false" style="--lc:var(--w)"><span class="in">
+        <span class="f"><strong>Writing</strong><span>Who wants what, and what gets in the way?</span><small>Tap to flip</small></span>
+        <span class="b"><b>Look for</b>The character, the problem, and the moment it turns.<b>Try it</b>Write a 5-line movie and shoot one line.</span></span></button>
+      <button class="flip reveal" type="button" aria-pressed="false" style="--lc:var(--c)"><span class="in">
+        <span class="f"><strong>Camera</strong><span>Why put the camera right there?</span><small>Tap to flip</small></span>
+        <span class="b"><b>Look for</b>How close we are, and whether we look up or down.<b>Try it</b>Film one moment three ways.</span></span></button>
+      <button class="flip reveal" type="button" aria-pressed="false" style="--lc:var(--s)"><span class="in">
+        <span class="f"><strong>Sound</strong><span>What are your ears being told to feel?</span><small>Tap to flip</small></span>
+        <span class="b"><b>Look for</b>The music, the noises, and the silence.<b>Try it</b>Put two different songs under the same clip.</span></span></button>
+      <button class="flip reveal" type="button" aria-pressed="false" style="--lc:var(--e)"><span class="in">
+        <span class="f"><strong>Edit</strong><span>What happens when two shots touch?</span><small>Tap to flip</small></span>
+        <span class="b"><b>Look for</b>What comes next, and how fast.<b>Try it</b>Cut the same clips slow, then fast.</span></span></button>
+    </div>
+    <p class="rhythm">Every lens gets two days. Day one: catch it in a real scene. Day two: shoot it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The calendar</h2>
+    <span class="note"><b>For Mr. F</b>Day numbers, not dates: last spring's doc didn't pin down how long this ran, so 16 days is my guess. Scenes for the analyze days are yours to pick. The Singers is from your Drive lesson. The Day 10 lens check is a guess at a quiz.</span>
+    <div class="cal">
+      <div><p class="hint">Tap a day to see what's happening.</p><div id="grid"></div>
+        <div class="legend"><span style="--lc:var(--w)">Writing</span><span style="--lc:var(--c)">Camera</span><span style="--lc:var(--s)">Sound</span><span style="--lc:var(--e)">Edit</span><span style="--lc:var(--f)">Your film</span></div></div>
+      <div id="detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Before you ask</h2>
+    <details><summary>Do I need my own phone?</summary><div class="body"><p>No. One phone per crew is plenty. If nobody in your crew has one that day, tell me before class, not during.</p></div></details>
+    <details><summary>Why are we doing film in English class?</summary><div class="body"><p>Film is storytelling. The writer picks words, the director picks shots. Same question either way: what did they want you to feel, and how did they get you there?</p></div></details>
+    <details><summary>Phone rules on shoot days</summary><div class="body"><p>Shoot where I can see you. Ask before you film anyone outside your crew. Recording a stranger is not a shot, it's a problem.</p></div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="next reveal"><p>Where this is headed: your crew's film.</p><a href="5.00-final-short-film.html">See the final</a></div>
+  </div>
+</section>
+<footer><div class="wrap">ERWC 11 · Mr. Finnigan · Prototype, not linked in Canvas yet.</div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sw=document.getElementById('noteSwitch');
+  sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',on);document.body.classList.toggle('nonotes',!on);});
+  var bar=document.getElementById('bar');
+  function prog(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.width=(m>0?scrollY/m*100:0)+'%';}
+  addEventListener('scroll',prog,{passive:true});prog();
+  if('IntersectionObserver' in window&&!reduce){
+    document.documentElement.classList.add('can-reveal');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;var sib=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('reveal');});el.style.transitionDelay=(sib.indexOf(el)*110)+'ms';el.classList.add('in');io.unobserve(el);});},{threshold:.2});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }
+  document.querySelectorAll('.term').forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('open');});});
+  document.querySelectorAll('.flip').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});});
+
+  var L={w:['Writing','var(--w)'],c:['Camera','var(--c)'],s:['Sound','var(--s)'],e:['Edit','var(--e)'],f:['Your film','var(--f)']};
+  var D=[
+   {l:'f',t:'The Singers',tg:'Name what a film wants you to feel.',d:'Watch The Singers (17 min). Jot the exact moment your feeling about the bar changed. Compare with a partner.',k:['short film','turning point']},
+   {l:'w',t:'Who Wants What?',tg:'Name the character, the problem, and the turn.',d:'Back to The Singers. Map it in five beats: setup, spark, rising, turn, ending.',k:['catalyst','turning point']},
+   {l:'w',t:'The 5-Line Movie',ph:1,tg:'Build a story small enough to film.',d:'"A character who ___ wants ___ but ___..." Write two. Film your best line in one 20-second take.',k:['setup','payoff']},
+   {l:'c',t:'Every Shot Is a Choice',tg:'Explain why the director put the camera there.',d:'Freeze one scene on three frames. For each: how close, what angle, what feeling. "The director uses ___ to make us feel ___."',k:['close-up','wide shot','low angle']},
+   {l:'c',t:'One Moment, Three Ways',ph:1,tg:'Change the feeling by moving the camera.',d:'Film the same 5-second moment as a wide, a close-up, and a low angle. Show a partner. Which one feels most tense?',k:['high angle','POV']},
+   {l:'s',t:'The Mute Test',tg:'Explain what the sound is telling you to feel.',d:'Watch a scene with the sound off and guess the feeling. Watch again with sound. Name what changed.',k:['score','sound effect','silence']},
+   {l:'s',t:'Re-Score It',ph:1,tg:'Change the feeling with sound alone.',d:'Put two different songs under your Day 5 clip. Same picture, two feelings. Partner guesses which is which.',k:['score','mood']},
+   {l:'e',t:'Cut to the Feeling',tg:'Explain how two shots side by side make a feeling.',d:'One blank face, three different next shots. What does the face seem to feel each time? Same face. Your brain did that.',k:['cut','Kuleshov effect']},
+   {l:'e',t:'Cut It Two Ways',ph:1,tg:'Control the feeling with pacing.',d:'Cut your clips once slow, once fast. Partner tells you which is the nervous version, and why.',k:['pacing','cut']},
+   {l:'f',t:'Lens Check + Three Ideas',big:1,tg:'Name a move from each lens.',d:'Short lens check. Then write three 5-line movies for your final.',k:[]},
+   {l:'f',t:'Pitch Day',big:1,tg:'Sell an idea in 45 seconds.',d:'Pitch your best idea: character, problem, turn, place. Class votes Most Filmable. Crews form.',k:['pitch']},
+   {l:'f',t:'The Plan',tg:'Pick one feeling and plan the moves.',d:'Five beats, plus one sentence: "We want you to feel ___." Then pick a move from each lens.',k:['intent']},
+   {l:'f',t:'Storyboard',big:1,tg:'Show the film before you shoot it.',d:'6 to 8 panels. Every panel names a shot. No storyboard, no camera.',k:['storyboard','shot list']},
+   {l:'f',t:'Shoot Day',ph:1,tg:'Get the shots on your board.',d:'Follow your storyboard. Shoot every shot twice.',k:['take','B-roll']},
+   {l:'f',t:'Cut + Statement',ph:1,tg:'Cut to the feeling, then say how.',d:'Finish the edit. Write your director\'s statement.',k:['director\'s statement']},
+   {l:'f',t:'Film Festival',big:1,tg:'Make an audience feel it.',d:'Read your statement, roll your film, watch everyone else\'s. Lights down.',k:[]}
+  ];
+  var weeks=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15]];
+  var g=document.getElementById('grid'),det=document.getElementById('detail');
+  g.innerHTML=weeks.map(function(ix,w){return '<div class="wk">Week '+(w+1)+'</div><div class="row">'+ix.map(function(i){var y=D[i];
+    return '<button type="button" class="d'+(y.big?' big':'')+'" style="--lc:'+L[y.l][1]+'" data-i="'+i+'"><span class="dt">Day '+(i+1)+'</span><span class="t">'+y.t+'</span><span class="tag">'+(y.ph?'Phone day':L[y.l][0])+'</span></button>';}).join('')+'</div>';}).join('');
+  function show(i){var y=D[i];
+    g.querySelectorAll('.sel').forEach(function(b){b.classList.remove('sel');});g.querySelector('[data-i="'+i+'"]').classList.add('sel');
+    det.style.setProperty('--lc',L[y.l][1]);
+    det.innerHTML='<p class="meta">Day '+(i+1)+' · '+L[y.l][0]+'</p><h3>'+y.t+'</h3><dl><div class="target"><dt>Target</dt><dd>'+y.tg+'</dd></div><div><dt>What you\'ll do</dt><dd>'+y.d+'</dd></div>'+
+      (y.ph?'<div><span class="phone">Phones out today</span></div>':'')+
+      (y.k.length?'<div class="chips"><dt>Key terms</dt><dd>'+y.k.map(function(k){return '<span>'+k+'</span>';}).join('')+'</dd></div>':'')+'</dl>';}
+  g.addEventListener('click',function(e){var b=e.target.closest('button.d');if(b)show(+b.dataset.i);});
+  show(0);
+})();
+</script>
+</body></html>

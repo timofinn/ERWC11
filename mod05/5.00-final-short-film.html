@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.00 Final | Make Us Feel Something</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#c99a2e;--note:#6b3fd6;
+--w:#c99a2e;--c:#1d4d3a;--s:#6b3fd6;--e:#b3183d;--f:#16201c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;line-height:1.1}
+h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 10px}
+.wrap{max-width:980px;margin:auto;padding:0 max(4vw,16px)}
+section{padding:30px 0}
+button{font:600 16px "Source Sans 3",sans-serif;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* notes for Mr. F (toggle) */
+.note{display:block;border:2px dashed var(--note);border-radius:10px;padding:6px 10px;margin:0 0 14px;background:#f3eefe;color:#2a1a5e;font-size:14px;line-height:1.35;max-width:680px}
+.note b{font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--note);display:block}
+body.nonotes .note{display:none}
+
+/* sticky bar + progress */
+.sticky{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;gap:12px;min-height:54px}
+.sticky .t{font:800 15px Archivo,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky a{font:600 14px "Source Sans 3",sans-serif;color:var(--ev);white-space:nowrap}
+.progress{height:5px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--cr)}
+.switch{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;min-height:44px;font-size:14px}
+.switch .track{width:42px;height:24px;border-radius:99px;background:var(--note);position:relative;transition:background .25s}
+.switch .knob{position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.3,1.5,.6,1)}
+.switch[aria-checked="false"] .track{background:#b9b3a6}
+.switch[aria-checked="false"] .knob{left:3px}
+
+/* hero */
+.hero{background:#121815;color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding-top:34px;padding-bottom:38px}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0}
+.hero h1{font-size:clamp(28px,4.4vw,44px);margin:6px 0 12px}
+.hero .sub{font-size:19px;margin:0;opacity:.9}
+.hero figure{margin:0}
+.hero svg{display:block;width:100%;height:auto}
+.hero figcaption{font-size:13px;opacity:.7;margin-top:8px;text-align:right}
+.strip .fr{transition:transform .3s}
+.strip g:hover .fr{transform:translateY(-4px)}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}}
+
+/* context paragraph */
+.lede{font-size:20px;line-height:1.65;max-width:68ch;margin:0}
+.term{font:inherit;color:var(--ev);background:linear-gradient(transparent 62%,#f4e3b5 62%);border:0;border-bottom:2px dotted var(--ev);padding:0 1px;cursor:help;position:relative}
+.term::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);width:min(270px,70vw);background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font:15px/1.4 "Source Sans 3",sans-serif;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
+.term:hover::after,.term:focus::after,.term.open::after{opacity:1;transform:none}
+.q{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cr);border-radius:12px;padding:14px 18px;font:800 clamp(19px,2.6vw,23px)/1.3 Archivo,sans-serif}
+.q small{display:block;font:600 13px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cr);margin-bottom:4px}
+
+/* lens flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{perspective:900px;background:none;border:0;padding:0;height:190px;text-align:left}
+.flip .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.flip .f{background:var(--lc);color:#fff}
+.flip .f strong{font:800 24px Archivo,sans-serif}
+.flip .f span{font-size:16px;opacity:.92}
+.flip .f small{font-size:12px;opacity:.7;margin-top:auto}
+.flip .b{background:#fff;border:3px solid var(--lc);transform:rotateY(180deg);font-size:15px;line-height:1.35}
+.flip .b b{font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lc)}
+.rhythm{margin:14px 0 0;color:var(--mute)}
+
+/* calendar */
+.cal{display:grid;gap:18px}
+@media(min-width:900px){.cal{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}#detail{position:sticky;top:74px}}
+.hint{margin:0 0 4px;color:var(--mute);font-size:15px}
+.wk{font:500 13px Archivo,sans-serif;color:var(--mute);margin:14px 0 6px}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.d{min-height:92px;border:1px solid var(--line);border-left:5px solid var(--lc);background:var(--card);border-radius:10px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:transform .12s,box-shadow .12s}
+.d:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.d .dt{font:500 12px Archivo,sans-serif;color:var(--mute)}
+.d .t{font-weight:600;font-size:14px;line-height:1.2}
+.d .tag{margin-top:auto;font-size:12px;color:var(--lc);font-weight:700}
+.d.big{background:var(--ink);color:#fff;border-color:var(--ink)}.d.big .dt,.d.big .tag{color:#f4c95d}
+.d.sel{box-shadow:0 0 0 3px var(--cr) inset}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--lc);margin-right:6px}
+#detail{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--lc,var(--ev));border-radius:14px;padding:18px 20px}
+#detail .meta{color:var(--lc);font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0}
+#detail h3{font-size:clamp(21px,2.8vw,26px);margin:4px 0 12px}
+#detail dl{margin:0;display:grid;gap:12px}
+#detail dt{font:500 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+#detail dd{margin:2px 0 0}
+.target{background:var(--soft);border-radius:10px;padding:10px 12px}
+.chips span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin:3px 4px 0 0;font-size:15px}
+.phone{display:inline-block;background:#fdf3dc;border:1px solid var(--gold);color:#7a5a12;border-radius:99px;padding:2px 10px;font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+@media(max-width:560px){.d{min-height:74px;padding:6px}.d .t{font-size:12px}.d .tag{display:none}}
+
+/* accordion */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font:800 17px Archivo,sans-serif;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--cr);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 16px 14px;color:var(--mute)}
+details .body p{margin:0 0 8px}
+details[open] .body{animation:drop .25s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+.next{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:14px;padding:18px 20px}
+.next p{margin:0;font:800 20px Archivo,sans-serif}
+.next a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:12px;background:var(--cr);color:#fff;text-decoration:none;font-weight:700;transition:transform .1s}
+.next a:active{transform:scale(.95)}
+footer{padding:16px 0 50px;color:var(--mute);font-size:14px}
+
+/* scroll reveal */
+.can-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.can-reveal .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.can-reveal .reveal{opacity:1;transform:none}}
+/* ---- final page extras ---- */
+.must{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .n{font:800 13px Archivo,sans-serif;color:var(--cr);letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-size:19px;margin:4px 0 6px}
+.card p{margin:0;color:var(--mute)}
+.lenses{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--lc)}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.rule div{background:var(--ink);color:#fff;border-radius:12px;padding:14px;text-align:center;font:800 clamp(16px,2.4vw,22px)/1.15 Archivo,sans-serif}
+.rule div small{display:block;font:400 14px "Source Sans 3",sans-serif;opacity:.75;margin-top:4px}
+@media(max-width:520px){.rule{grid-template-columns:1fr}}
+/* stepper */
+.steps6{display:flex;list-style:none;margin:0 0 14px;padding:0}
+.steps6 li{flex:1;position:relative}
+.steps6 button{width:100%;background:none;border:0;padding:0 2px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;font-size:13px;color:var(--mute)}
+.steps6 .dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font:800 14px Archivo,sans-serif;position:relative;z-index:1;transition:background .2s,transform .2s,border-color .2s}
+.steps6 li+li::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:2px;background:var(--line)}
+.steps6 li.done::before,.steps6 li.now::before{background:var(--ev)}
+.steps6 li.done .dot,.steps6 li.now .dot{background:var(--ev);border-color:var(--ev);color:#fff}
+.steps6 li.now .dot{transform:scale(1.15);background:var(--cr);border-color:var(--cr)}
+.steps6 li.now button{color:var(--ink);font-weight:700}
+.stepbody{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cr);border-radius:12px;padding:14px 16px}
+.stepbody h3{margin:0 0 6px;font-size:20px}
+.stepbody p{margin:0 0 8px}
+.badge{display:inline-block;font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:3px 10px;margin-right:6px}
+.b-pts{background:var(--ink);color:#fff}.b-day{background:#fdf3dc;color:#7a5a12;border:1px solid var(--gold)}.b-stamp{background:var(--soft);color:var(--ev);border:1px solid var(--ev)}
+/* tabs */
+.tabs [role=tablist]{display:flex;gap:4px;box-shadow:inset 0 -2px 0 var(--line)}
+.tabs [role=tab]{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:48px;color:var(--mute)}
+.tabs [role=tab][aria-selected=true]{color:var(--ev);border-bottom-color:var(--cr)}
+.tabs [role=tabpanel]{padding:14px 0 0}
+.tabs [role=tabpanel][hidden]{display:none}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lines li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.lines .pill{text-align:center;margin-top:2px}
+.blank{display:inline-block;min-width:7ch;border-bottom:2px solid var(--mute)}
+.cap{color:var(--mute);font-size:15px;margin:10px 0 0}
+@media(max-width:520px){.lines li{grid-template-columns:1fr}.lines .pill{justify-self:start}}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+th{font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+td.p{white-space:nowrap;font-weight:700}
+</style></head>
+<body>
+
+<div class="sticky">
+  <div class="wrap">
+    <span class="t">5.00 Final | Make Us Feel Something</span>
+    <a href="5.00-unit-overview.html">Unit calendar</a>
+    <button class="switch" role="switch" aria-checked="true" id="noteSwitch"><span class="track"><span class="knob"></span></span>Notes</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kick">ERWC 11 · Unit 5 Final</p>
+      <h1>Make us feel one thing, on purpose.</h1>
+      <p class="sub">A 2 to 3 minute film. Four lenses. One director's statement.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 480 300" role="img" aria-labelledby="clapT">
+        <title id="clapT">A film clapperboard reading Scene 1, Take 1, Feeling: blank.</title>
+        <g class="arm" transform-origin="40 96">
+          <rect x="40" y="62" width="400" height="34" rx="4" fill="#f6f4ef" transform="rotate(-9 40 96)"/>
+          <g transform="rotate(-9 40 96)" fill="#121815"><polygon points="70,62 110,62 90,96 50,96"/><polygon points="150,62 190,62 170,96 130,96"/><polygon points="230,62 270,62 250,96 210,96"/><polygon points="310,62 350,62 330,96 290,96"/><polygon points="390,62 430,62 410,96 370,96"/></g>
+        </g>
+        <rect x="40" y="104" width="400" height="34" rx="4" fill="#f6f4ef"/>
+        <g fill="#121815"><polygon points="50,104 90,104 70,138 40,138 40,120"/><polygon points="130,104 170,104 150,138 110,138"/><polygon points="210,104 250,104 230,138 190,138"/><polygon points="290,104 330,104 310,138 270,138"/><polygon points="370,104 410,104 390,138 350,138"/></g>
+        <rect x="40" y="142" width="400" height="150" rx="6" fill="#2a2f2c"/>
+        <g font-family="Archivo,sans-serif" font-weight="800" fill="#f6f4ef">
+          <text x="60" y="178" font-size="13" letter-spacing="2" opacity=".7">SCENE</text><text x="60" y="210" font-size="30">1</text>
+          <text x="250" y="178" font-size="13" letter-spacing="2" opacity=".7">TAKE</text><text x="250" y="210" font-size="30">1</text>
+          <line x1="40" y1="224" x2="440" y2="224" stroke="#f6f4ef" stroke-opacity=".3" stroke-width="2"/>
+          <line x1="230" y1="142" x2="230" y2="224" stroke="#f6f4ef" stroke-opacity=".3" stroke-width="2"/>
+          <text x="60" y="256" font-size="13" letter-spacing="2" opacity=".7">FEELING</text>
+          <text x="60" y="280" font-size="22" fill="#f4c95d">_______________</text>
+        </g>
+      </svg>
+      <figcaption>Fill in the feeling before you roll.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="lede">For three weeks you've sat in the critic's chair, naming how other people's films get to you. Now you switch seats. Your crew makes a short film that aims at one feeling and uses a move from every lens to land it. Short is on purpose: anybody can ramble for ten minutes, but making a room full of strangers feel something in two takes real control. Then you write a <button class="term" type="button" data-tip="Director's statement: 4 or 5 sentences you read before your film rolls. Not a summary. It says what you wanted us to feel and which moves you used to get there.">director's statement</button>, because this is still English class. If you can say what you wanted us to feel and point to the moves that did it, you've proved you can read a film from the inside.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The deal</h2>
+    <span class="note"><b>For Mr. F</b>2 to 3 minutes and crews of three are my guesses. Last spring was 5 to 7 minutes in groups; I cut it because shoot time is one day. Your call.</span>
+    <div class="must">
+      <div class="card reveal"><div class="n">Must have 1</div><h3>One feeling</h3><p>Pick it before you write a word. Dread, relief, embarrassment, hope. One.</p></div>
+      <div class="card reveal"><div class="n">Must have 2</div><h3>A move from every lens</h3><p>At least one on purpose from each.</p>
+        <div class="lenses"><span class="pill" style="--lc:var(--w)">Writing</span><span class="pill" style="--lc:var(--c)">Camera</span><span class="pill" style="--lc:var(--s)">Sound</span><span class="pill" style="--lc:var(--e)">Edit</span></div></div>
+      <div class="card reveal"><div class="n">Must have 3</div><h3>A director's statement</h3><p>4 or 5 sentences. The feeling, then the four moves.</p></div>
+    </div>
+    <div class="rule">
+      <div>One character<small>Maybe two. Not five.</small></div>
+      <div>One problem<small>Small is fine. Small is better.</small></div>
+      <div>One place<small>Somewhere you can actually film.</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Idea to festival</h2>
+    <span class="note"><b>For Mr. F</b>Points are a guess that copies the seniors' split: 15 for prep, 15 for the final. Day numbers match the unit calendar.</span>
+    <ol class="steps6" id="steps"></ol>
+    <div class="stepbody" id="stepbody" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The director's statement</h2>
+    <div class="tabs">
+      <div role="tablist" aria-label="Director's statement">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">The model</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Your frame</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1">
+        <ul class="lines">
+          <li><span class="pill" style="--lc:var(--cr)">Feeling</span><span>We want you to feel the panic of losing something small that suddenly matters a lot.</span></li>
+          <li><span class="pill" style="--lc:var(--w)">Writing</span><span>The story is one problem: Jayla's phone is gone, and the test starts in five minutes.</span></li>
+          <li><span class="pill" style="--lc:var(--c)">Camera</span><span>The camera stays close and shaky, so you're stuck in her head with her.</span></li>
+          <li><span class="pill" style="--lc:var(--s)">Sound</span><span>A clock ticks louder every time she checks another pocket.</span></li>
+          <li><span class="pill" style="--lc:var(--e)">Edit</span><span>We cut faster as time runs out, then hold one long, quiet shot when she finds it in her own hand.</span></li>
+        </ul>
+        <p class="cap">Five sentences. No plot summary. The feeling first, then one move per lens.</p>
+      </div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <ul class="lines">
+          <li><span class="pill" style="--lc:var(--cr)">Feeling</span><span>We want you to feel <span class="blank"></span> .</span></li>
+          <li><span class="pill" style="--lc:var(--w)">Writing</span><span>The story is <span class="blank"></span> .</span></li>
+          <li><span class="pill" style="--lc:var(--c)">Camera</span><span>The camera <span class="blank"></span> , so you <span class="blank"></span> .</span></li>
+          <li><span class="pill" style="--lc:var(--s)">Sound</span><span>You hear <span class="blank"></span> when <span class="blank"></span> .</span></li>
+          <li><span class="pill" style="--lc:var(--e)">Edit</span><span>We cut <span class="blank"></span> to make you <span class="blank"></span> .</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Extras</h2>
+    <details><summary>Who does what in a crew of three</summary><div class="body">
+      <p><b>Writer:</b> owns the story and drafts the statement.</p>
+      <p><b>Shooter:</b> owns the camera and the storyboard.</p>
+      <p><b>Cutter:</b> owns the sound and the edit.</p>
+      <p>Everybody acts, or finds someone who will.</p>
+      <span class="note"><b>For Mr. F</b>Three fixed jobs to keep roles from getting fuzzy. Cutter carries two lenses; swap if that's lopsided.</span></div></details>
+    <details><summary>What wrecks student films</summary><div class="body">
+      <p>Shooting before the storyboard is done. Five locations. Dialogue nobody can hear. Pick none of these.</p></div></details>
+    <details><summary>Bonus: the secret prop</summary><div class="body">
+      <p>Show one object early that matters later. A key, a note, a coffee cup. Plant it, pay it off.</p></div></details>
+    <details><summary>How the final is scored (15 points)</summary><div class="body">
+      <table><thead><tr><th>What we look for</th><th>Pts</th></tr></thead><tbody>
+        <tr><td>One feeling comes through clearly.</td><td class="p">4</td></tr>
+        <tr><td>A move from each lens, used on purpose.</td><td class="p">4</td></tr>
+        <tr><td>The statement names the feeling and all four moves.</td><td class="p">4</td></tr>
+        <tr><td>Finished: 2 to 3 minutes, plays start to end, words are audible.</td><td class="p">3</td></tr>
+      </tbody></table>
+      <span class="note" style="margin-top:10px"><b>For Mr. F</b>Draft scoring, built off last spring's script rubric. Tell me what to change.</span></div></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="next reveal"><p>Need the day-by-day?</p><a href="5.00-unit-overview.html">Unit calendar</a></div>
+  </div>
+</section>
+<footer><div class="wrap">ERWC 11 · Mr. Finnigan · Prototype, not linked in Canvas yet.</div></footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sw=document.getElementById('noteSwitch');
+  sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',on);document.body.classList.toggle('nonotes',!on);});
+  var bar=document.getElementById('bar');
+  function prog(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.width=(m>0?scrollY/m*100:0)+'%';}
+  addEventListener('scroll',prog,{passive:true});prog();
+  if('IntersectionObserver' in window&&!reduce){
+    document.documentElement.classList.add('can-reveal');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;var sib=[].filter.call(el.parentNode.children,function(c){return c.classList.contains('reveal');});el.style.transitionDelay=(sib.indexOf(el)*110)+'ms';el.classList.add('in');io.unobserve(el);});},{threshold:.2});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }
+  document.querySelectorAll('.term').forEach(function(t){t.addEventListener('click',function(){t.classList.toggle('open');});});
+
+  var S=[
+   {n:'Idea',day:'Day 10',pts:'',h:'Three ideas',p:'Write three 5-line movies. Circle the one you could actually film.'},
+   {n:'Pitch',day:'Day 11',pts:'5 pts',h:'Pitch it in 45 seconds',p:'Character, problem, turn, place. The class votes Most Filmable. Crews form around the winners.'},
+   {n:'Plan',day:'Day 12',pts:'5 pts',h:'Pick the feeling, plan the moves',p:'Five beats, one feeling, and the move you\'ll use from each lens.'},
+   {n:'Board',day:'Day 13',pts:'5 pts',stamp:1,h:'Storyboard',p:'6 to 8 panels, each with a shot named. I stamp it. No stamp, no camera.'},
+   {n:'Shoot',day:'Day 14',pts:'',h:'Shoot day',p:'Follow the board. Shoot every shot twice. Quiet on set means quiet.'},
+   {n:'Cut',day:'Day 15',pts:'',h:'Edit and write',p:'Cut to your feeling. Lay in the sound. Write the director\'s statement.'},
+   {n:'Screen',day:'Day 16',pts:'15 pts',h:'Film festival',p:'Read your statement. Roll the film. Then watch everyone else\'s.'}
+  ];
+  var ol=document.getElementById('steps'),body=document.getElementById('stepbody');
+  ol.innerHTML=S.map(function(s,i){return '<li><button type="button" data-i="'+i+'"><span class="dot">'+(i+1)+'</span>'+s.n+'</button></li>';}).join('');
+  function go(i){var s=S[i];
+    ol.querySelectorAll('li').forEach(function(li,j){li.className=j<i?'done':j===i?'now':'';});
+    body.innerHTML='<h3>'+s.h+'</h3><p>'+s.p+'</p><span class="badge b-day">'+s.day+'</span>'+(s.pts?'<span class="badge b-pts">'+s.pts+'</span>':'')+(s.stamp?'<span class="badge b-stamp">Stamp</span>':'');}
+  ol.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i);});
+  go(0);
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});t.focus();}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t);});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')pick(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')pick(tabs[(i-1+tabs.length)%tabs.length]);});});
+})();
+</script>
+</body></html>
