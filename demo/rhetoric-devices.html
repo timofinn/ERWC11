@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhetoric Demo | 50 devices, each with its own UI move</title>
+<meta name="claude:search" content="Demo page pairing 50 classic rhetorical devices from the Reedsy list (accismus to zeugma, including simile, metaphor, hypocatastasis, rhetorical question, hypophora, anacoenosis, synecdoche and metonymy) with interactive UI patterns: toggles, sliders, hover popovers, tabs, flip cards, stack-on-click, typewriter, strike-through, compare slider, drag-to-sort, tile builder, pair-up matching, tap-to-highlight, build-and-check, modal model answers, multiple choice with instant feedback, read-aloud. Green and cream page in the UX vocab style with dashed technique tags and a cracked counter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#16201c;--mute:#5b6661;--ev:#1d4d3a;--cr:#b3183d;--line:#dcd8cf;--soft:#eaf2ed;--gold:#c99a2e;--tag:#6b3fd6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;line-height:1.1}
+.wrap{max-width:820px;margin:auto;padding:0 max(4vw,16px)}
+button{font:600 16px "Source Sans 3",sans-serif;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* technique tags */
+.tag{display:block;border:2px dashed var(--tag);border-radius:10px;padding:6px 10px;margin:0 0 12px;background:#f3eefe;color:#2a1a5e;font-size:14px;line-height:1.35}
+.tag b{font:800 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tag);display:block}
+body.notags .tag{display:none}
+
+/* sticky bar */
+.sticky{position:sticky;top:0;z-index:30;background:rgba(246,244,239,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.sticky .wrap{display:flex;align-items:center;gap:12px;min-height:54px}
+.sticky .t{font:800 15px Archivo,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.counter{font:800 13px Archivo,sans-serif;background:var(--ev);color:#fff;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.counter.bump{animation:pulse .45s}
+.progress{height:5px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:var(--cr)}
+.switch{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;min-height:44px;font-size:14px}
+.switch .track{width:42px;height:24px;border-radius:99px;background:var(--tag);position:relative;transition:background .25s;flex:none}
+.switch .knob{position:absolute;top:3px;left:21px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s cubic-bezier(.3,1.5,.6,1)}
+.switch[aria-checked="false"] .track{background:#b9b3a6}
+.switch[aria-checked="false"] .knob{left:3px}
+@keyframes pulse{50%{transform:scale(1.18)}}
+
+/* hero */
+.hero{background:var(--ev);color:#fff;overflow:hidden}
+.hero .wrap{max-width:980px;display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;padding-top:34px;padding-bottom:38px}
+.hero .tag{background:rgba(243,238,254,.95)}
+.kick{font:500 12px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:0}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:6px 0 12px}
+.hero .sub{font-size:19px;margin:0;opacity:.92}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}}
+
+.intro{font-size:19px;margin:26px 0 8px}
+/* jump chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.chips a{display:inline-block;padding:7px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--ev);text-decoration:none;font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.chips a:hover{background:var(--ev);color:#fff}
+
+/* groups + device cards */
+.group{padding:34px 0 4px}
+.group h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 4px}
+.group .gk{font:800 13px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cr);margin:0}
+.group .gs{color:var(--mute);margin:0 0 6px}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:16px 0;position:relative;transition:border-color .3s,box-shadow .3s}
+.dev.cracked{border-color:var(--ev);box-shadow:0 0 0 2px var(--soft)}
+.dev .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.dev h3{font-size:24px;margin:0}
+.dev .num{font:800 12px Archivo,sans-serif;color:var(--mute)}
+.dev .got{margin-left:auto;font:800 12px Archivo,sans-serif;letter-spacing:.05em;text-transform:uppercase;background:var(--ev);color:#fff;border-radius:99px;padding:4px 10px;opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.6,1)}
+.dev.cracked .got{opacity:1;transform:none}
+.def{font-size:19px;margin:0 0 12px}
+.ex{background:var(--soft);border-left:5px solid var(--ev);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:18px}
+.ex cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:4px}
+.try{border-top:2px dotted var(--line);padding-top:12px;margin-top:4px}
+.tq{margin:0 0 10px}
+.tq b{font:800 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cr);margin-right:6px}
+.fb{font-weight:700;min-height:1.4em;margin:10px 0 0}
+.fb.ok{color:var(--ev)}.fb.no{color:var(--cr)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:9px 16px;border-radius:12px;border:0;background:var(--ev);color:#fff;transition:transform .1s,background .3s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:none;color:var(--ev);border:2px solid var(--ev)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+details{border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:10px 14px;font:800 15px Archivo,sans-serif;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--cr);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 14px 12px;color:var(--mute)}
+details[open] .body{animation:drop .25s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+/* mc */
+.mc{display:grid;gap:8px}
+.mc button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 14px;min-height:48px;transition:border-color .2s,background .2s}
+.mc button:hover{border-color:var(--ev)}
+.right{border-color:var(--ev)!important;background:#eaf2ed!important}
+.wrong{border-color:var(--cr)!important;background:#fbe6ea!important;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* tap-to-highlight */
+.spot{font-size:20px;line-height:2;margin:0 0 10px}
+.tok{background:none;border:0;border-radius:6px;padding:0 3px;font:inherit;transition:background .15s,color .15s}
+.tok:hover{background:#f4e3b5}
+.tok[aria-pressed=true]{background:var(--gold);color:#fff}
+.tok.miss{outline:2px dashed var(--cr)}
+
+/* toggle demo */
+.tg .switch{font-weight:700;font-size:15px}
+.tg .out{font-size:20px;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:6px;min-height:2.2em;transition:opacity .2s}
+.tg .out.fade{opacity:0}
+.out del{color:var(--cr)}.out ins{text-decoration:none;background:#f4e3b5;border-radius:4px;padding:0 3px}
+
+/* slider */
+.slide{width:100%;accent-color:var(--cr);height:32px}
+.sl .lab{font:800 14px Archivo,sans-serif;color:var(--cr);text-transform:uppercase;letter-spacing:.06em}
+.sl .out{font-size:21px;background:var(--soft);border-radius:10px;padding:10px 14px;margin:4px 0 6px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+
+/* hover pop */
+.hov{position:relative;font-size:20px;line-height:1.8;background:var(--soft);border-radius:10px;padding:10px 14px}
+.term{font:inherit;color:var(--ev);background:linear-gradient(transparent 62%,#f4e3b5 62%);border:0;border-bottom:2px dotted var(--ev);padding:0 1px;cursor:help}
+.term:hover,.term[aria-expanded="true"]{color:var(--cr);background:#f4e3b5}
+.pop{position:absolute;z-index:10;width:min(280px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:12px;padding:10px 13px;font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.pop.show{opacity:1;transform:none;pointer-events:auto}
+
+/* tabs */
+.tabs [role=tablist]{display:flex;gap:4px;box-shadow:inset 0 -2px 0 var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs [role=tab]{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;min-height:46px;color:var(--mute);white-space:nowrap}
+.tabs [role=tab][aria-selected=true]{color:var(--ev);border-bottom-color:var(--cr)}
+.tabs [role=tabpanel]{padding:12px 2px 2px}
+.tabs [role=tabpanel] p{margin:0 0 8px}
+
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:6px}
+.flip{perspective:900px;background:none;border:0;padding:0;height:140px;text-align:left}
+.flip .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;padding:12px 14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:var(--ev);color:#fff;font:700 18px/1.3 "Source Sans 3",sans-serif}
+.flip .f small{font:400 12px "Source Sans 3",sans-serif;opacity:.8;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.flip .b{background:#fff;border:2px solid var(--ev);transform:rotateY(180deg);font-size:16px;line-height:1.35}
+.flip .b small{color:var(--cr);font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+
+/* stack + stepper */
+.stack{list-style:none;margin:0 0 10px;padding:0;font-size:20px}
+.stack li{background:var(--soft);border-radius:10px;padding:8px 12px;margin-bottom:6px;animation:rise .4s ease-out}
+.stack li b{color:var(--cr)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.dots{display:flex;gap:8px;margin:0 0 8px}
+.dots span{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:800 13px Archivo,sans-serif;transition:background .3s,border-color .3s,color .3s}
+.dots span.on{background:var(--ev);border-color:var(--ev);color:#fff}
+
+/* typewriter + strike */
+.typer{font-size:21px;background:var(--soft);border-radius:10px;padding:10px 14px;min-height:2.4em;margin-bottom:8px}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.typer s{color:var(--mute);text-decoration-color:var(--cr);text-decoration-thickness:3px}
+
+/* compare */
+.cmp{position:relative;border-radius:12px;overflow:hidden;height:150px;margin-bottom:6px;user-select:none}
+.cmp .side{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:14px 18px;font-size:19px}
+.cmp .side small{font:800 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.cmp .l{background:#2b3a34;color:#fff}
+.cmp .r{background:#f4e3b5;color:var(--ink);text-align:right;align-items:flex-end}
+.cmp .bar{position:absolute;top:0;bottom:0;width:4px;background:var(--cr);transform:translateX(-2px)}
+
+/* sort */
+.sort{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.sort li{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:48px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .2s,background .2s}
+.sort li .grip{color:var(--mute);letter-spacing:-2px}
+.sort li.drag{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.18);border-color:var(--ev);position:relative;z-index:2;transition:none}
+
+/* tiles */
+.slots{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:18px}
+.slots .fixed{padding:0 4px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tile{background:#fff;border:2px solid var(--ev);border-radius:10px;padding:6px 12px;min-height:42px;font-size:17px;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.slots .tile{background:var(--ev);color:#fff}
+
+/* pairs */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pairs button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:46px;text-align:left;transition:border-color .2s,background .2s}
+.pairs button[aria-pressed=true]{border-color:var(--gold);background:#fdf3dc}
+.pairs button.matched{border-color:var(--ev);background:#eaf2ed;color:var(--ev);cursor:default}
+
+/* build */
+textarea,input[type=text]{width:100%;font:18px "Source Sans 3",sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fffdf8}
+textarea:focus,input[type=text]:focus{border-color:var(--ev);outline:none}
+
+/* speak */
+.say{background:none;border:2px solid var(--ev);color:var(--ev);border-radius:99px;padding:4px 12px;min-height:38px;font-size:14px;margin:0 0 12px}
+.say.on{background:var(--ev);color:#fff}
+
+/* modal */
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(22,32,28,.6)}
+dialog[open]{animation:drop .25s ease-out}
+dialog h3{margin:0 0 8px}
+.model{background:var(--soft);border-left:5px solid var(--ev);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:18px}
+
+/* scroll reveal */
+.can-reveal .reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.can-reveal .reveal.in{opacity:1;transform:none}
+
+.sheet{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sheet dt{font:800 15px Archivo,sans-serif;color:var(--ev)}
+.sheet dd{margin:0}
+@media(max-width:560px){.sheet{grid-template-columns:1fr}.sheet dd{margin-bottom:8px}.pairs{gap:8px}}
+footer{padding:24px 0 60px;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .can-reveal .reveal{opacity:1;transform:none}
+}
+</style></head>
+<body>
+
+<div class="sticky" id="top">
+  <div class="wrap">
+    <span class="t">Rhetoric demo · 50 devices</span>
+    <span class="counter" id="counter" aria-live="polite">0 / 45 cracked</span>
+    <button class="switch" role="switch" aria-checked="true" id="tagSwitch"><span class="track"><span class="knob"></span></span>Labels</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><b>Hero section</b>One image, one title, one line. Same move as every lesson page.</span>
+      <p class="kick">Demo · Rhetorical devices</p>
+      <h1>These tricks have had Greek names for 2,000 years.</h1>
+      <p class="sub">You already use most of them. Today you catch yourself doing it.</p>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="A speaker at a podium with speech bubbles naming devices: anaphora, chiasmus, litotes, zeugma.">
+      <rect x="0" y="0" width="400" height="300" rx="16" fill="#163d2e"/>
+      <g fill="#f6f4ef" opacity=".12"><rect x="30" y="40" width="26" height="230"/><rect x="344" y="40" width="26" height="230"/><rect x="20" y="28" width="46" height="14"/><rect x="334" y="28" width="46" height="14"/></g>
+      <circle cx="200" cy="150" r="22" fill="#f4e3b5"/>
+      <path d="M160 270 L172 190 Q200 172 228 190 L240 270Z" fill="#b3183d"/>
+      <path d="M150 220 L250 220 L238 280 L162 280Z" fill="#c99a2e"/>
+      <rect x="146" y="214" width="108" height="10" rx="3" fill="#e6c068"/>
+      <g font-family="Archivo,sans-serif" font-weight="800" font-size="15">
+        <g transform="rotate(-6 95 70)"><rect x="40" y="52" width="112" height="34" rx="17" fill="#f6f4ef"/><path d="M120 84 l14 16 l-2 -18z" fill="#f6f4ef"/><text x="96" y="74" text-anchor="middle" fill="#1d4d3a">Anaphora</text></g>
+        <g transform="rotate(5 300 64)"><rect x="248" y="46" width="112" height="34" rx="17" fill="#f6f4ef"/><path d="M268 78 l-12 18 l20 -16z" fill="#f6f4ef"/><text x="304" y="68" text-anchor="middle" fill="#b3183d">Chiasmus</text></g>
+        <g transform="rotate(-4 300 130)"><rect x="262" y="114" width="96" height="32" rx="16" fill="#f4e3b5"/><text x="310" y="135" text-anchor="middle" fill="#16201c">Litotes</text></g>
+        <g transform="rotate(4 90 136)"><rect x="44" y="120" width="92" height="32" rx="16" fill="#f4e3b5"/><text x="90" y="141" text-anchor="middle" fill="#16201c">Zeugma</text></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Politicians, poets, ad writers, and your little brother arguing for more screen time all run the same plays. The plays are old, and somebody gave each one a Greek name that sounds like a skin condition. Ignore the names for a second. Each card below shows one move, lets you poke at it, then asks you to spot it or make it yourself. Crack all 45 cards and the counter up top lights up.</p>
+  <span class="tag"><b>Jump links (anchor nav)</b>Chips that scroll you to a section. Use them when a page is long enough that kids get lost.</span>
+  <ul class="chips" id="chips"></ul>
+  <div id="groups"></div>
+
+  <section class="group">
+    <p class="gk">Cheat sheet</p>
+    <h2>Which UI move taught what</h2>
+    <dl class="sheet" id="sheet"></dl>
+  </section>
+</main>
+<footer><div class="wrap">Demo page only, not linked in Canvas. Device list from Reedsy's "Rhetorical Devices" post; definitions cross-checked with Wikipedia and Silva Rhetoricae. Every example is public domain, a short famous speech line, or written for this page. Hero art drawn for this page.</div></footer>
+
+<dialog id="modal" aria-labelledby="mh">
+  <h3 id="mh">Model answer</h3>
+  <p class="model" id="modelText"></p>
+  <button class="btn" id="closeModal">Got it, close</button>
+</dialog>
+
+<script>
+/* ======================= DATA ======================= */
+var GROUPS = [
+ {id:'again', k:'Group 1', name:'Say it again', sub:'Repetition, but on purpose.'},
+ {id:'cut', k:'Group 2', name:'Leave something out', sub:'What you skip can hit harder than what you say.'},
+ {id:'order', k:'Group 3', name:'Rearrange the furniture', sub:'Same words, different order, different punch.'},
+ {id:'stands', k:'Group 4', name:'This stands for that', sub:'Comparisons, swaps, and stand-ins.'},
+ {id:'size', k:'Group 5', name:'Too big, too small, backwards', sub:'Saying more, less, or the opposite of what you mean.'},
+ {id:'ask', k:'Group 6', name:'Questions nobody answers', sub:'Asking as a way of arguing.'},
+ {id:'talk', k:'Group 7', name:'Talking to someone, or at them', sub:'Who you address changes the move.'},
+ {id:'sound', k:'Group 8', name:'Sound and attitude', sub:'How the words feel in your mouth and your gut.'}
+];
+
+var D = [
+/* ---------- 1 SAY IT AGAIN ---------- */
+{g:'again', name:'Alliteration', ui:'Read-aloud button + build-and-check', why:'Sound devices should be heard, so the page reads the line out loud. Then the student writes one and the page counts the letters.',
+ def:'Repeating the first sound in words close together.',
+ ex:'Peter Piper picked a peck of pickled peppers.', cite:'Nursery rhyme, 1800s', say:true,
+ tr:{t:'build', q:'Write a short phrase about the cafeteria where at least three words start with the same letter.', ph:'Soggy, sad sandwiches...', chk:'allit'}},
+{g:'again', name:'Adnomination', ui:'Tap-to-highlight', why:'Spotting a root means seeing it, so the student taps every word that shares one.',
+ def:'Using words built on the same root, or words that sound almost alike, close together.',
+ ex:'Someday, somehow, somebody will fix the printer.', cite:'Written for this page',
+ tr:{t:'spot', q:'Tap every word built on the same root.', s:'Some *runners* *run* because *running* is the only thing that clears their head.'}},
+{g:'again', name:'Anaphora', ui:'Stack-on-click', why:'Anaphora lands line by line, so each click adds one line and the repeated words pile up in red.',
+ def:'Starting several sentences or lines with the same words.',
+ cite:'Winston Churchill, House of Commons, 1940',
+ demo:{t:'stack', lines:['<b>We shall fight</b> on the beaches,','<b>we shall fight</b> on the landing grounds,','<b>we shall fight</b> in the fields and in the streets,','<b>we shall</b> never surrender.'], btn:'Next line'},
+ tr:{t:'build', area:true, q:'Write three lines that each start with the same word or phrase. One line each.', ph:'Not today.\nNot this week.\nNot while I still have homework.', chk:'anaphora'}},
+{g:'again', name:'Anadiplosis', ui:'Drag-to-sort', why:'It is a chain, and the student builds the chain by ordering the links.',
+ def:'Ending one sentence with a word, then starting the next sentence with that same word.',
+ ex:'Late homework means a call home. A call home means a talk at dinner. A talk at dinner means no phone.', cite:'Written for this page',
+ tr:{t:'sort', q:'Drag the links so each sentence starts where the last one ended.', items:['Practice builds skill.','Skill builds confidence.','Confidence builds courage.','Courage gets you back to practice.']}},
+{g:'again', name:'Epizeuxis', ui:'Read-aloud button + build-and-check', why:'Back-to-back repeats are a sound thing, so hear it, then the page checks for the double.',
+ def:'Repeating a word right away, back to back, nothing in between.',
+ ex:'Words, words, words.', cite:'Shakespeare, Hamlet, 1600', say:true,
+ tr:{t:'build', q:'Write one line where a word repeats back to back for emphasis.', ph:'No, no, no, not the group project.', chk:'epizeuxis'}},
+{g:'again', name:'Parallelism', ui:'Multiple choice with instant feedback', why:'Broken parallelism is easy to hear once you compare, so three versions sit side by side.',
+ def:'Using the same grammar pattern for ideas that belong together.',
+ ex:'...government of the people, by the people, for the people...', cite:'Abraham Lincoln, Gettysburg Address, 1863',
+ tr:{t:'mc', q:'Which sentence is parallel?', o:[['I like reading, swimming, and to hike.',0,'Two "-ing" words, then "to hike." The pattern trips.'],['I like reading, swimming, and hiking.',1,'Yes. Three "-ing" words, same shape.'],['I like to read, swimming, and hikes.',0,'Three different shapes. Total pileup.']]}},
+{g:'again', name:'Chiasmus', ui:'Tile builder', why:'Chiasmus is a flip, so the student physically flips the words into place.',
+ def:'Saying something, then repeating it in reverse order: A B, then B A.',
+ ex:'Ask not what your country can do for you; ask what you can do for your country.', cite:'John F. Kennedy, inaugural address, 1961',
+ tr:{t:'tiles', q:'Tap the tiles to finish the flip.', pre:'Eat to live; don\'t', post:'.', tiles:['eat','live','to'], ans:['live','to','eat']}},
+{g:'again', name:'Pleonasm', ui:'Toggle switch', why:'Extra words only show up when you can take them away, so the switch strips them out.',
+ def:'Using more words than you need, on purpose, to pile on emphasis.',
+ demo:{t:'toggle', la:'With the extras', lb:'Trimmed', a:'I saw it <ins>with my own two eyes</ins>.', b:'I saw it.'},
+ tr:{t:'spot', q:'Tap the two words that add nothing new.', s:'Let me give you a *free* gift and some *advance* warning.'}},
+
+/* ---------- 2 LEAVE SOMETHING OUT ---------- */
+{g:'cut', name:'Asyndeton', ui:'Toggle switch (asyndeton vs. polysyndeton)', why:'The move is all about the "and"s, so the switch adds and removes them.',
+ def:'Cutting the "and"s and "but"s out of a list so it hits fast.', cite:'Julius Caesar, as reported by Plutarch',
+ demo:{t:'toggle', la:'Asyndeton (no ands)', lb:'Polysyndeton (all the ands)', a:'I came, I saw, I conquered.', b:'I came, <ins>and</ins> I saw, <ins>and</ins> I conquered.'},
+ more:'Polysyndeton is the opposite move: an "and" between every item, so the list feels endless. "We ran and ran and ran."',
+ tr:{t:'build', q:'Describe your morning as a list of three or more actions with no "and," "or," or "but."', ph:'Alarm, snooze, panic, sprint.', chk:'asyndeton'}},
+{g:'cut', name:'Ellipsis', ui:'Toggle switch (show the gap)', why:'The missing word is invisible on purpose, so the switch makes it visible.',
+ def:'Leaving out words the reader can fill in from earlier in the sentence.',
+ demo:{t:'toggle', la:'As written', lb:'Show what\'s missing', a:'Some kids want pizza; others, tacos.', b:'Some kids want pizza; others <ins>want</ins> tacos.'},
+ more:'Not the same as the dot-dot-dot mark, though writers often use those dots to show a gap.',
+ tr:{t:'mc', q:'What word got left out? "She ordered the salad; he, the burger."', o:[['ate',0,'Close, but the sentence already told you the verb.'],['ordered',1,'Yes. The second half borrows "ordered" from the first.'],['wanted',0,'Nothing in the sentence says "wanted."']]}},
+{g:'cut', name:'Aposiopesis', ui:'Typewriter that stops', why:'The device is the stopping, so the text types itself out and quits mid-thought.',
+ def:'Breaking off in the middle of a sentence and leaving the rest to the listener.',
+ demo:{t:'typer', text:'If you touch my fries one more time, I swear I\'ll'},
+ tr:{t:'mc', q:'Which line uses aposiopesis?', o:[['Don\'t make me come over there, or...',1,'Yes. The threat just... stops. Your brain finishes it.'],['Don\'t make me come over there.',0,'Complete sentence. Nothing left hanging.'],['Don\'t, don\'t, don\'t.',0,'That\'s epizeuxis: back-to-back repeats.']]}},
+{g:'cut', name:'Anacoluthon', ui:'Tap-to-find', why:'The device is one moment where the grammar jumps tracks, so the student taps that exact spot.',
+ def:'Starting a sentence one way, then switching grammar halfway, like a train jumping tracks.',
+ ex:'Whoever left these dishes in the sink, I am not your mom.', cite:'Written for this page',
+ more:'Reedsy calls this a "misdirection." Most sources define it as the grammar breaking mid-sentence, which is what this card teaches.',
+ tr:{t:'spot', q:'"Whoever left these dishes..." needs a verb to finish it. Tap the word where the sentence abandons that plan.', s:'Whoever left these dishes in the sink, *I* am not your mom.'}},
+
+/* ---------- 3 REARRANGE ---------- */
+{g:'order', name:'Antithesis', ui:'Multiple choice with instant feedback', why:'Students pick the ending that both opposes and matches, which is the whole rule in one choice.',
+ def:'Setting opposite ideas side by side in matching grammar.',
+ ex:'It was the best of times, it was the worst of times...', cite:'Charles Dickens, A Tale of Two Cities, 1859',
+ tr:{t:'mc', q:'Which ending makes an antithesis? "Easy to start, ..."', o:[['hard to finish.',1,'Yes. Opposite idea, same shape: adjective + "to" + verb.'],['and fun too.',0,'No opposite here, just more of the same.'],['but then I quit after a while.',0,'Opposite-ish, but the shape doesn\'t match.']]}},
+{g:'order', name:'Juxtaposition', ui:'Before/after compare slider', why:'Contrast is a side-by-side thing, so the student drags the line between two scenes.',
+ def:'Putting two different things next to each other so the contrast does the talking.',
+ ex:'Happy families are all alike; every unhappy family is unhappy in its own way.', cite:'Leo Tolstoy, Anna Karenina, trans. Constance Garnett, 1901',
+ demo:{t:'compare', ll:'Monday, 7:59 a.m.', l:'Hood up. Eyes shut. Tardy slip in hand.', rl:'Friday, 3:15 p.m.', r:'Hood down. Eyes wide. First one out the door.'},
+ tr:{t:'mc', q:'Antithesis and juxtaposition both contrast. Which one requires matching grammar?', o:[['Antithesis',1,'Yes. Juxtaposition just sets things side by side; any shape works.'],['Juxtaposition',0,'Juxtaposition only needs closeness. The matching grammar is antithesis.'],['Both',0,'Only one of them is picky about grammar.']]}},
+{g:'order', name:'Climax', ui:'Drag-to-sort', why:'Climax is an order, small to big, so the student builds that order.',
+ def:'Lining ideas up from least to most important, so the biggest one lands last.',
+ ex:'And now abideth faith, hope, charity, these three; but the greatest of these is charity.', cite:'1 Corinthians 13:13, King James Version, 1611',
+ tr:{t:'sort', q:'Drag these into climax order, smallest stakes to biggest.', items:['It\'s due tomorrow.','It\'s worth 30 points.','It\'s the final.','It decides whether you graduate.']}},
+{g:'order', name:'Hyperbaton', ui:'Toggle switch + tile builder', why:'Hyperbaton only feels strange next to the normal order, so the switch shows both, then the student scrambles one.',
+ def:'Shuffling normal word order to make a word stand out.', cite:'Edgar Allan Poe, "The Tell-Tale Heart," 1843',
+ demo:{t:'toggle', la:'Poe\'s order', lb:'Normal order', a:'Object there was none. Passion there was none.', b:'There was no object. There was no passion.'},
+ tr:{t:'tiles', q:'Rebuild this sentence with "Never" first: "I have never seen a stranger thing."', pre:'', post:'.', tiles:['seen','Never','a stranger thing','have I'], ans:['Never','have I','seen','a stranger thing']}},
+{g:'order', name:'Eutrepismus', ui:'Stepper', why:'Numbered points want numbered steps, so Next walks through them one at a time.',
+ def:'Splitting your point into numbered parts: first, second, third.',
+ demo:{t:'stack', dots:true, lines:['Three reasons to start the essay tonight.','<b>First,</b> Thursday-you has practice.','<b>Second,</b> Wednesday-you has a quiz.','<b>Third,</b> tonight-you is the only you with free time.'], btn:'Next'},
+ tr:{t:'mc', q:'Which opening sets up eutrepismus?', o:[['I have two problems with this plan. First...',1,'Yes. It promises a count, then starts counting.'],['I have problems with this plan, you know?',0,'No numbering, no parts.'],['Problems! Problems everywhere!',0,'That\'s an exclamation, not a list.']]}},
+{g:'order', name:'Parenthesis', ui:'Toggle switch (show/hide the aside)', why:'An aside is removable by definition, so the switch removes it and the sentence still stands.',
+ def:'Dropping a side comment into the middle of a sentence.',
+ demo:{t:'toggle', la:'With the aside', lb:'Without it', a:'My brother <ins>(who has never once cooked)</ins> says my soup needs salt.', b:'My brother says my soup needs salt.'},
+ tr:{t:'mc', q:'Which sentence uses parenthesis?', o:[['The bus (late, again) finally showed up.',1,'Yes. Pull out "(late, again)" and the sentence still works.'],['The bus finally showed up late again.',0,'Same info, but no aside dropped in.'],['The bus? Late. Again.',0,'Fragments, not an aside.']]}},
+{g:'order', name:'Zeugma', ui:'Multiple choice with instant feedback', why:'The question points straight at the one word doing double duty.',
+ def:'Using one word to govern two others, often in two different senses.',
+ ex:'Miss Bolo... went straight home, in a flood of tears and a sedan chair.', cite:'Charles Dickens, The Pickwick Papers, 1837',
+ more:'When the shared word means two different things, some writers call it syllepsis. Reedsy and most teachers just say zeugma.',
+ tr:{t:'mc', q:'Which word does double duty? "He lost his keys and his temper."', o:[['lost',1,'Yes. Losing keys and losing your temper are two kinds of "lost."'],['keys',0,'Keys only show up once, doing one job.'],['temper',0,'Look for the word that both nouns hang on.']]}},
+{g:'order', name:'Tmesis', ui:'Build-and-check', why:'Tmesis has a shape (word, hyphen, word, hyphen, word), so the page can check it.',
+ def:'Splitting a word in two and wedging another word into the middle.',
+ ex:'That is un-flipping-believable.', cite:'Written for this page',
+ tr:{t:'build', q:'Make your own: split a word and stuff another word inside. Use hyphens.', ph:'fan-flipping-tastic', chk:'tmesis'}},
+
+/* ---------- 4 STANDS FOR ---------- */
+{g:'stands', name:'Simile, metaphor, hypocatastasis', count:3, ui:'Stepped slider', why:'The three are one scale (how out loud is the comparison?), so one slider walks all three.',
+ def:'Three ways to compare: say "like," say "is," or just say the thing.',
+ demo:{t:'slider', ends:['Spelled out','Only implied'], stops:[['Simile','You\'re like a tornado.','Compares using "like" or "as."'],['Metaphor','You\'re a tornado.','Says one thing IS the other.'],['Hypocatastasis','Tornado!','The comparison is only implied. Even the "you" vanishes.']]},
+ tr:{t:'mc', q:'A teacher walks into a trashed classroom and says, "Hurricane season, I see." Which is it?', o:[['Simile',0,'No "like" or "as" anywhere.'],['Metaphor',0,'She never says "you are a hurricane."'],['Hypocatastasis',1,'Yes. The comparison is only implied. Nobody gets named.']]}},
+{g:'stands', name:'Personification', ui:'Hover state (popover)', why:'Hovering on the human word explains why a thing can\'t really do that.',
+ def:'Giving human actions or feelings to things that aren\'t human.',
+ demo:{t:'hover', html:'My alarm [[screamed|Alarms beep. Screaming is a person thing.]] at me, and the snooze button [[begged|Buttons can\'t beg. People do.]] me to stay.'},
+ tr:{t:'mc', q:'Which one is personification?', o:[['The wind whispered through the hall.',1,'Yes. Wind doesn\'t whisper. People do.'],['The wind was cold.',0,'Just a description.'],['The wind was like ice.',0,'That\'s a simile.']]}},
+{g:'stands', name:'Synecdoche and metonymy', count:2, ui:'Hover popover + pair-up matching', why:'Each stand-in hides a bigger thing, so hover reveals it, then the student matches stand-ins to what they mean.',
+ def:'Synecdoche: a part stands for the whole. Metonymy: something closely linked stands for the bigger thing.',
+ demo:{t:'hover', html:'Nice new [[wheels|Synecdoche: wheels (a part) means the whole car.]]. All [[hands|Synecdoche: hands (a part) means the whole workers.]] on deck. The [[White House|Metonymy: the building stands for the president and staff.]] had no comment.'},
+ tr:{t:'pairs', q:'Tap a stand-in, then tap what it means.', l:['wheels','hands','the crown','Hollywood'], r:['a car','workers','the king or queen','the movie industry']}},
+{g:'stands', name:'Antonomasia', ui:'Flip cards', why:'A nickname hides a name, so the front shows the nickname and the back reveals who.',
+ def:'Swapping a name for a title or nickname, or using a famous name to mean a type of person.',
+ demo:{t:'flip', cards:[['The Bard','Shakespeare'],['Honest Abe','Abraham Lincoln'],['"He\'s a real Einstein."','He\'s a genius. (Or, said with an eye roll, he\'s not.)']]},
+ tr:{t:'mc', q:'Your friend says, "Thanks, Sherlock," after you point out it\'s raining. What do they mean?', o:[['You\'re a great detective.',0,'Not unless it\'s been raining in secret.'],['You just pointed out the obvious.',1,'Yes. A famous name used as a type, here sarcastically.'],['Your name is Sherlock.',0,'That would just be your name.']]}},
+{g:'stands', name:'Synesthesia', ui:'Pair-up matching', why:'Every example crosses two senses, so the student matches each phrase to the senses it mixes.',
+ def:'Describing one sense with words from another sense.',
+ ex:'That shirt is so loud I can hear it from here.', cite:'Written for this page',
+ tr:{t:'pairs', q:'Tap a phrase, then tap the senses it mixes.', l:['a loud shirt','a sweet song','a warm color'], r:['sound describing sight','taste describing sound','touch describing sight']}},
+{g:'stands', name:'Anthimeria', ui:'Tap-to-highlight', why:'The trick hides in one word\'s job, so the student taps the words that switched jobs.',
+ def:'Using a word as a different part of speech, like turning a noun into a verb.',
+ ex:'Grace me no grace, nor uncle me no uncle.', cite:'Shakespeare, Richard II, 1595',
+ tr:{t:'spot', q:'Tap the two nouns working as verbs.', s:'Let\'s *table* this and *Zoom* tomorrow.'}},
+
+/* ---------- 5 SIZE ---------- */
+{g:'size', name:'Adynaton', ui:'Flip cards (says / means)', why:'Every adynaton says one thing and means "never," so the back of each card translates.',
+ def:'Exaggeration pushed so far it names something impossible.',
+ demo:{t:'flip', cards:[['I\'ll clean my room when pigs fly.','Never.'],['I\'d sooner count the sand on the beach than sit through that again.','Never again.']]},
+ tr:{t:'mc', q:'Which one is adynaton?', o:[['I\'ll trust him when the sun rises in the west.',1,'Yes. The sun never will, so neither will you.'],['That movie was long.',0,'Plain statement.'],['That movie was not short.',0,'That\'s litotes.']]}},
+{g:'size', name:'Litotes', ui:'Toggle switch', why:'Litotes is a "not" plus an opposite, so the switch shows the plain version beside it.',
+ def:'Saying something by denying its opposite: "not bad" for "good."',
+ demo:{t:'toggle', la:'Litotes', lb:'Plain version', a:'That pizza was <ins>not bad</ins>.', b:'That pizza was good.'},
+ tr:{t:'mc', q:'Turn "She\'s smart" into litotes.', o:[['She\'s no dummy.',1,'Yes. Deny the opposite and you land on the meaning.'],['She\'s a genius.',0,'That\'s turning it up, not denying the opposite.'],['She\'s smart, smart, smart.',0,'That\'s epizeuxis.']]}},
+{g:'size', name:'Meiosis', ui:'Stepped slider (understate to overstate)', why:'Understatement only makes sense on a scale, so the slider runs from too small to way too big.',
+ def:'Making something sound smaller or less serious than it really is.',
+ ex:'Ay, ay, a scratch, a scratch.', cite:'Mercutio, after being stabbed. Shakespeare, Romeo and Juliet, 1597',
+ demo:{t:'slider', ends:['Downplay','Blow up'], q:'You fell off your bike and broke your arm. How do you tell your friends?', stops:[['Meiosis','Eh, little scrape.','Shrinks a broken arm to a scrape.'],['Straight','I broke my arm.','Just the facts.'],['Hyperbole','I\'m basically dead.','Blows it way up.']]},
+ tr:{t:'mc', q:'Litotes and meiosis both understate. Which one needs a "not"?', o:[['Litotes',1,'Yes. Litotes denies the opposite ("not bad"). Meiosis just shrinks.'],['Meiosis',0,'"Just a scratch" has no "not." Meiosis only shrinks.'],['Neither',0,'One of them lives on "not."']]}},
+{g:'size', name:'Antiphrasis', ui:'Flip cards (says / means)', why:'Sarcasm says the reverse, so the back of the card flips the meaning.',
+ def:'Using words to mean their opposite, usually to be funny or sarcastic.',
+ demo:{t:'flip', cards:[['Take your time. We\'ve got all day.','Hurry up.'],['A 6\'5" guy whose nickname is Tiny.','He is not tiny.']]},
+ tr:{t:'mc', q:'Your friend shows up 40 minutes late. You say, "Wow, early as always." Which device?', o:[['Antiphrasis',1,'Yes. "Early" means "late" here.'],['Litotes',0,'No "not" anywhere.'],['Adynaton',0,'Nothing impossible got named.']]}},
+{g:'size', name:'Oxymoron', ui:'Pair-up matching', why:'An oxymoron is two clashing words, so the student does the clashing.',
+ def:'Two words that contradict each other, jammed together.',
+ ex:'O brawling love! O loving hate!', cite:'Shakespeare, Romeo and Juliet, 1597',
+ tr:{t:'pairs', q:'Tap a word, then tap the word that contradicts it.', l:['deafening','jumbo','bitter','original'], r:['silence','shrimp','sweet','copy']}},
+{g:'size', name:'Accismus', ui:'Flip cards (says / does)', why:'Accismus is a gap between words and actions, so the back shows what the hands are doing.',
+ def:'Pretending to refuse something you actually want.',
+ demo:{t:'flip', cards:[['"Oh no, I couldn\'t possibly take the last slice."','Already chewing.'],['"I\'m fine. I didn\'t even want to win."','Wanted to win more than anything.']]},
+ tr:{t:'mc', q:'Which line is accismus?', o:[['No, no, you take the front seat... unless you insist.',1,'Yes. A refusal built to be overruled.'],['I want the front seat.',0,'Honest. Rare, but honest.'],['Front seat! Called it!',0,'No pretending here.']]}},
+
+/* ---------- 6 QUESTIONS ---------- */
+{g:'ask', name:'Rhetorical question, hypophora, anacoenosis', count:3, ui:'Tabs', why:'Three cousins, one spot on the page: tabs let the student flip between them without scrolling.',
+ def:'Three ways to argue with a question.',
+ demo:{t:'tabs', tabs:[['Rhetorical question','A question asked to make a point, not to get an answer.','Who doesn\'t love a snow day?'],['Hypophora','Asking a question, then answering it yourself.','Why do I read the last page first? Because I hate surprises.'],['Anacoenosis','Asking the audience for their opinion, expecting them to agree with you.','Be honest: what would you have done in my place?']]},
+ tr:{t:'build', q:'Write a hypophora: ask a question, then answer it yourself.', ph:'Why do I sit in the back? Because the back is where the outlets are.', chk:'hypophora'}},
+{g:'ask', name:'Aporia', ui:'Multiple choice with instant feedback', why:'The giveaway is fake doubt, so the student picks the one line that performs it.',
+ def:'Acting unsure about what to say or do, often on purpose.',
+ ex:'To be, or not to be, that is the question.', cite:'Shakespeare, Hamlet, 1600',
+ tr:{t:'mc', q:'Which line uses aporia?', o:[['Do I laugh or cry at this report card? I honestly can\'t decide.',1,'Yes. Doubt, out loud, for effect.'],['I got a C.',0,'No doubt there.'],['Why would I care? I don\'t.',0,'That\'s hypophora.']]}},
+{g:'ask', name:'Apophasis', ui:'Flip cards (says / does)', why:'Apophasis says "I won\'t" and then does, so the card back catches it in the act.',
+ def:'Bringing something up by saying you won\'t bring it up.',
+ demo:{t:'flip', cards:[['"I won\'t even mention that you borrowed my charger and lost it."','Mentioned it.'],['"Not to bring up last week\'s fire drill, but..."','Brought it up.']]},
+ tr:{t:'mc', q:'Which line is apophasis?', o:[['I\'m not going to say your idea is bad.',1,'Yes. You just said it, while saying you wouldn\'t.'],['Your idea is bad.',0,'Direct. Rude, but direct.'],['Is your idea bad? Yes.',0,'That\'s hypophora.']]}},
+
+/* ---------- 7 TALKING ---------- */
+{g:'talk', name:'Apostrophe', ui:'Multiple choice with instant feedback', why:'The test is who\'s being talked to, so the choices change only that.',
+ def:'Talking directly to someone absent or dead, or to a thing.',
+ ex:'Twinkle, twinkle, little star, how I wonder what you are!', cite:'Jane Taylor, "The Star," 1806',
+ more:'Same name as the punctuation mark, totally different job.',
+ tr:{t:'mc', q:'Which line uses apostrophe?', o:[['Oh, coffee, you never let me down.',1,'Yes. Talking straight to the coffee.'],['Coffee never lets me down.',0,'About the coffee, not to it.'],['My friend swears coffee never lets anyone down.',0,'Reporting, not addressing.']]}},
+{g:'talk', name:'Asterismos', ui:'Tap-to-highlight', why:'It\'s one attention-grabbing word, so the student taps it.',
+ def:'Opening with a word whose only job is to grab attention: "Look," "Listen," "Behold."',
+ ex:'Lo! Death has reared himself a throne', cite:'Edgar Allan Poe, "The City in the Sea," 1845',
+ tr:{t:'spot', q:'Tap the attention-grabber.', s:'*Listen,* the bus is leaving without you.'}},
+{g:'talk', name:'Metanoia', ui:'Strike-through microinteraction', why:'Metanoia is a self-correction, so the page crosses out its own words and upgrades them.',
+ def:'Correcting yourself mid-sentence to say it stronger or better.',
+ demo:{t:'strike', keep:'This is the best taco truck ', cut:'in Pinole', add:'. No, in the whole Bay Area.'},
+ tr:{t:'mc', q:'Which line uses metanoia?', o:[['She\'s a good friend. No, she\'s the best friend I\'ve got.',1,'Yes. Says it, then upgrades it.'],['She\'s a good friend and a great one.',0,'No correction, just a pileup.'],['She\'s a good, good friend.',0,'That\'s epizeuxis.']]}},
+{g:'talk', name:'Antanagoge', ui:'Toggle switch (spin it)', why:'The move turns one line into its comeback, so the switch flips the complaint into the counter.',
+ def:'Answering a criticism by flipping it: hit back with a counter-charge, or balance the bad with a good.',
+ demo:{t:'toggle', la:'The complaint', lb:'The spin', a:'Your car is old.', b:'Old, <ins>and paid off</ins>.'},
+ more:'Sources split. Wikipedia and Reedsy call it a counter-accusation. Silva Rhetoricae calls it putting a positive spin on a negative ("When life gives you lemons, make lemonade"). Both count here.',
+ tr:{t:'mc', q:'Someone says, "You\'re always late!" Which reply is antanagoge?', o:[['And you\'re always early, which is its own kind of rude.',1,'Yes. A counter-charge instead of a defense.'],['Sorry.',0,'That\'s an apology, not a flip.'],['Am I?',0,'That\'s a question, not a comeback.']]}},
+
+/* ---------- 8 SOUND ---------- */
+{g:'sound', name:'Onomatopoeia', ui:'Read-aloud button + tap-to-highlight', why:'Hear it first, then tap the words that are sounds.',
+ def:'A word that sounds like the noise it names.',
+ ex:'The bees went buzz, and the screen door went thwack.', cite:'Written for this page', say:true,
+ tr:{t:'spot', q:'Tap every word that sounds like its noise.', s:'The kettle *hissed*, the toast *popped*, and the dog *thumped* its tail.'}},
+{g:'sound', name:'Cacophony', ui:'Toggle switch + read-aloud', why:'Harsh only reads as harsh next to smooth, so the switch swaps them and the speaker reads both.',
+ def:'Harsh, clunky sounds packed together on purpose.',
+ demo:{t:'toggle', say:true, la:'Cacophony', lb:'Euphony (the smooth opposite)', a:'Grit cracked and clanked against the jagged bucket.', b:'Soft rain slid along the silver lake.'},
+ tr:{t:'mc', q:'Which line is more cacophonous?', o:[['Crack, clatter, clunk went the cart.',1,'Yes. Hard k sounds bashing into each other.'],['Mellow moonlight melted on the meadow.',0,'That\'s smooth. That\'s euphony.']]}},
+{g:'sound', name:'Connotation', ui:'Stepped slider', why:'Connotation is a range from nasty to nice, so the slider swaps the word while the sentence stays put.',
+ def:'The feeling a word carries on top of its dictionary meaning.',
+ demo:{t:'slider', ends:['Gross','Lovely'], q:'Same smell, five words:', stops:[['Negative','The stench of her cooking filled the house.',''],['Negative-ish','The odor of her cooking filled the house.',''],['Neutral','The smell of her cooking filled the house.',''],['Positive-ish','The scent of her cooking filled the house.',''],['Positive','The aroma of her cooking filled the house.','']]},
+ tr:{t:'mc', q:'Your friend is careful with money. Which word makes them sound best?', o:[['stingy',0,'Ouch. That one sounds selfish.'],['cheap',0,'Same dictionary meaning, worse feeling.'],['thrifty',1,'Yes. Same idea, but it sounds smart.']]}},
+{g:'sound', name:'Colloquialism', ui:'Toggle switch (casual vs. formal)', why:'You hear casual best against formal, so the switch translates.',
+ def:'Everyday, informal talk on the page.',
+ ex:'You don\'t know about me without you have read a book by the name of The Adventures of Tom Sawyer; but that ain\'t no matter.', cite:'Mark Twain, Adventures of Huckleberry Finn, 1884',
+ demo:{t:'toggle', la:'Casual', lb:'Formal', a:'Y\'all better behave tonight.', b:'Everyone should behave appropriately this evening.'},
+ tr:{t:'mc', q:'Which one is colloquial?', o:[['I\'m fixin\' to head out.',1,'Yes. Everyday talk, written down.'],['I am preparing to depart.',0,'Very formal. Very butler.'],['Departure is imminent.',0,'Even more butler.']]}},
+{g:'sound', name:'Dysphemism', ui:'Toggle switch + pair-up', why:'It\'s the harsh twin of a euphemism, so the switch shows both twins.',
+ def:'Picking a harsher word on purpose. The opposite of a euphemism.',
+ demo:{t:'toggle', la:'Euphemism (softened)', lb:'Dysphemism (harshened)', a:'My uncle drives a pre-owned vehicle.', b:'My uncle drives a <ins>rust bucket</ins>.'},
+ tr:{t:'pairs', q:'Tap a plain word, then its dysphemism.', l:['a used car','cafeteria food','an old phone'], r:['a rust bucket','slop','a brick']}},
+{g:'sound', name:'Bdelygmia', ui:'Modal (try first, then peek)', why:'Students write before they see a model, so the model stays locked until they try.',
+ def:'A string of insults, the more creative the better.',
+ ex:'Thou art a boil, a plague-sore, or embossed carbuncle, in my corrupted blood.', cite:'Shakespeare, King Lear, 1606',
+ tr:{t:'modal', q:'Write a three-insult takedown of a broken vending machine. Then peek at a model.', ph:'You...', model:'You coin-eating, snack-hoarding, blinking metal liar.'}}
+];
+
+/* ======================= HELPERS ======================= */
+function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function words(s){ return s.toLowerCase().replace(/[^a-z'\s-]/g, ' ').split(/\s+/).filter(Boolean); }
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- cracked counter (saved on this device) ---------- */
+var KEY = 'rhetoric-demo-cracked';
+var cracked = {};
+try { cracked = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+var counter = document.getElementById('counter');
+function drawCount(){
+  var n = Object.keys(cracked).length;
+  counter.textContent = n === D.length ? 'All ' + n + ' cracked. Show-off.' : n + ' / ' + D.length + ' cracked';
+}
+function crack(i){
+  var card = document.getElementById('d' + i);
+  card.classList.add('cracked');
+  if (cracked[i]) return;
+  cracked[i] = 1;
+  try { localStorage.setItem(KEY, JSON.stringify(cracked)); } catch(e){}
+  drawCount();
+  counter.classList.remove('bump'); void counter.offsetWidth; counter.classList.add('bump');
+}
+function fb(p, ok, msg){ p.className = 'fb ' + (ok ? 'ok' : 'no'); p.textContent = (ok ? '✓ ' : '✗ ') + msg; }
+
+/* ---------- read aloud ---------- */
+function sayBtn(text){
+  var b = el('button', 'say', '🔊 Hear it');
+  b.type = 'button';
+  if (!('speechSynthesis' in window)){ b.disabled = true; b.textContent = 'Read it out loud yourself'; return b; }
+  b.addEventListener('click', function(){
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(typeof text === 'function' ? text() : text);
+    u.rate = .9; b.classList.add('on');
+    u.onend = u.onerror = function(){ b.classList.remove('on'); };
+    speechSynthesis.speak(u);
+  });
+  return b;
+}
+
+/* ======================= DEMO ENGINES ======================= */
+var DEMO = {
+  toggle: function(d, box){
+    var w = el('div', 'tg');
+    var sw = el('button', 'switch', '<span class="track"><span class="knob"></span></span><span class="lb">' + esc(d.la) + '</span>');
+    sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', 'false'); sw.type = 'button';
+    sw.querySelector('.track').style.background = 'var(--ev)';
+    var out = el('div', 'out', d.a); out.setAttribute('aria-live', 'polite');
+    sw.addEventListener('click', function(){
+      var on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', on);
+      sw.querySelector('.lb').textContent = on ? d.lb : d.la;
+      out.classList.add('fade');
+      setTimeout(function(){ out.innerHTML = on ? d.b : d.a; out.classList.remove('fade'); }, reduce ? 0 : 160);
+    });
+    w.append(sw, out);
+    if (d.say){ var sb = sayBtn(function(){ return out.textContent; }); sb.style.marginTop = '10px'; w.append(sb); }
+    box.append(w);
+  },
+  slider: function(d, box){
+    var w = el('div', 'sl');
+    if (d.q) w.append(el('p', '', esc(d.q)));
+    var lab = el('div', 'lab'), out = el('div', 'out'), note = el('p', 'small', '');
+    note.style.cssText = 'margin:0 0 4px;color:var(--mute);font-size:15px';
+    out.setAttribute('aria-live', 'polite');
+    var r = el('input', 'slide'); r.type = 'range'; r.min = 0; r.max = d.stops.length - 1; r.step = 1; r.value = 0;
+    r.setAttribute('aria-label', 'Slide to change the example');
+    function draw(){ var s = d.stops[r.value]; lab.textContent = s[0]; out.textContent = s[1]; note.textContent = s[2]; }
+    r.addEventListener('input', draw); draw();
+    var ends = el('div', 'ends', '<span>' + esc(d.ends[0]) + '</span><span>' + esc(d.ends[1]) + '</span>');
+    w.append(lab, out, note, r, ends); box.append(w);
+  },
+  hover: function(d, box){
+    var w = el('div', 'hov');
+    w.innerHTML = esc(d.html).replace(/\[\[(.+?)\|(.+?)\]\]/g, function(m, t, p){ return '<button type="button" class="term" aria-expanded="false" data-p="' + p + '">' + t + '</button>'; });
+    var pop = el('div', 'pop'); pop.setAttribute('role', 'tooltip'); w.append(pop);
+    var pinned = false, cur = null, canHover = window.matchMedia('(hover: hover)').matches;
+    function show(t){
+      cur = t; w.querySelectorAll('.term').forEach(function(x){ x.setAttribute('aria-expanded', x === t); });
+      pop.textContent = t.dataset.p;
+      var wr = w.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      pop.style.left = Math.max(12, Math.min(tr.left - wr.left, wr.width - pop.offsetWidth - 12)) + 'px';
+      pop.style.top = (tr.bottom - wr.top + 8) + 'px';
+      pop.classList.add('show');
+    }
+    function hide(){ pop.classList.remove('show'); pinned = false; cur = null; w.querySelectorAll('.term').forEach(function(x){ x.setAttribute('aria-expanded', 'false'); }); }
+    w.querySelectorAll('.term').forEach(function(t){
+      if (canHover){ t.addEventListener('mouseenter', function(){ if (!pinned) show(t); }); t.addEventListener('mouseleave', function(){ if (!pinned) hide(); }); }
+      t.addEventListener('click', function(e){ e.stopPropagation(); if (pinned && cur === t){ hide(); return; } show(t); pinned = true; });
+    });
+    document.addEventListener('click', function(){ if (pinned) hide(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hide(); });
+    box.append(w, el('p', 'small', 'Hover or tap the underlined words.'));
+    box.lastChild.style.cssText = 'font-size:14px;color:var(--mute);margin:6px 0 0';
+  },
+  tabs: function(d, box, i){
+    var w = el('div', 'tabs'), list = el('div'); list.setAttribute('role', 'tablist');
+    var btns = [], pans = [];
+    d.tabs.forEach(function(t, k){
+      var b = el('button', '', esc(t[0])); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'tb' + i + '_' + k;
+      var p = el('div', '', '<p>' + esc(t[1]) + '</p><div class="ex" style="margin:0">' + esc(t[2]) + '</div>');
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+      btns.push(b); pans.push(p); list.append(b);
+    });
+    function pick(k){ btns.forEach(function(b, j){ b.setAttribute('aria-selected', j === k); b.tabIndex = j === k ? 0 : -1; pans[j].hidden = j !== k; }); }
+    btns.forEach(function(b, k){
+      b.addEventListener('click', function(){ pick(k); });
+      b.addEventListener('keydown', function(e){ var s = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!s) return; var n = (k + s + btns.length) % btns.length; pick(n); btns[n].focus(); });
+    });
+    w.append(list); pans.forEach(function(p){ w.append(p); }); pick(0); box.append(w);
+  },
+  flip: function(d, box){
+    var w = el('div', 'flips');
+    d.cards.forEach(function(c){
+      var b = el('button', 'flip', '<span class="in"><span class="f">' + esc(c[0]) + '<small>tap to flip</small></span><span class="b"><small>Really means</small>' + esc(c[1]) + '</span></span>');
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+      w.append(b);
+    });
+    box.append(w);
+  },
+  stack: function(d, box){
+    var dots = el('div', 'dots'), ul = el('ul', 'stack'), n = 0;
+    if (d.dots) d.lines.slice(1).forEach(function(_, k){ dots.append(el('span', '', k + 1)); });
+    ul.setAttribute('aria-live', 'polite');
+    var nx = el('button', 'btn', esc(d.btn)); nx.type = 'button';
+    var rs = el('button', 'btn ghost', 'Start over'); rs.type = 'button';
+    function add(){
+      if (n >= d.lines.length) return;
+      ul.append(el('li', '', d.lines[n])); n++;
+      if (d.dots) dots.querySelectorAll('span').forEach(function(s, k){ s.classList.toggle('on', k < n - 1); });
+      nx.disabled = n >= d.lines.length;
+    }
+    nx.addEventListener('click', add);
+    rs.addEventListener('click', function(){ ul.innerHTML = ''; n = 0; nx.disabled = false; add(); });
+    add();
+    if (d.dots) box.append(dots);
+    var row = el('div', 'row'); row.append(nx, rs);
+    box.append(ul, row);
+  },
+  typer: function(d, box){
+    var t = el('div', 'typer'); t.setAttribute('aria-label', d.text + '...');
+    var txt = el('span'), car = el('span', 'caret');
+    t.append(txt, car);
+    var go = el('button', 'btn ghost', 'Play it again'); go.type = 'button';
+    var timer;
+    function play(){
+      clearInterval(timer); txt.textContent = '';
+      if (reduce){ txt.textContent = d.text; return; }
+      var k = 0; timer = setInterval(function(){ txt.textContent = d.text.slice(0, ++k); if (k >= d.text.length) clearInterval(timer); }, 55);
+    }
+    go.addEventListener('click', play);
+    box.append(t, go);
+    new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ play(); o.disconnect(); } }, {threshold:.6}).observe(t);
+  },
+  strike: function(d, box){
+    var t = el('div', 'typer');
+    var go = el('button', 'btn ghost', 'Play it again'); go.type = 'button';
+    var timers = [];
+    function play(){
+      timers.forEach(clearTimeout); timers = [];
+      t.innerHTML = esc(d.keep) + '<span class="cut">' + esc(d.cut) + '</span><span class="add"></span>';
+      var cut = t.querySelector('.cut'), add = t.querySelector('.add');
+      if (reduce){ cut.outerHTML = '<s>' + esc(d.cut) + '</s>'; t.querySelector('.add').textContent = d.add; return; }
+      timers.push(setTimeout(function(){ cut.innerHTML = '<s>' + esc(d.cut) + '</s>'; }, 1100));
+      for (var k = 1; k <= d.add.length; k++) (function(k){ timers.push(setTimeout(function(){ add.textContent = d.add.slice(0, k); }, 1600 + k * 45)); })(k);
+    }
+    go.addEventListener('click', play);
+    box.append(t, go);
+    new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ play(); o.disconnect(); } }, {threshold:.6}).observe(t);
+  },
+  compare: function(d, box){
+    var c = el('div', 'cmp');
+    var r = el('div', 'side r', '<small>' + esc(d.rl) + '</small>' + esc(d.r));
+    var l = el('div', 'side l', '<small>' + esc(d.ll) + '</small>' + esc(d.l));
+    var bar = el('div', 'bar');
+    c.append(r, l, bar);
+    var s = el('input', 'slide'); s.type = 'range'; s.min = 0; s.max = 100; s.value = 50; s.setAttribute('aria-label', 'Drag to compare the two scenes');
+    function draw(){ l.style.clipPath = 'inset(0 ' + (100 - s.value) + '% 0 0)'; bar.style.left = s.value + '%'; }
+    s.addEventListener('input', draw); draw();
+    box.append(c, s, el('div', 'ends', '<span>Drag left</span><span>Drag right</span>'));
+  }
+};
+
+/* ======================= TRY-IT ENGINES ======================= */
+var CHECK = {
+  allit: function(v){
+    var skip = {a:1,an:1,the:1,of:1,and:1,to:1,in:1,on:1,is:1,are:1};
+    var c = {}; words(v).forEach(function(w){ if (!skip[w] && /[a-z]/.test(w[0])) c[w[0]] = (c[w[0]] || 0) + 1; });
+    var best = Object.keys(c).sort(function(a, b){ return c[b] - c[a]; })[0];
+    return best && c[best] >= 3 ? [1, c[best] + ' words start with "' + best + '." That\'s alliteration.'] : [0, 'Get three words starting with the same letter. Little words like "the" don\'t count.'];
+  },
+  anaphora: function(v){
+    var ls = v.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+    if (ls.length < 3) return [0, 'Three lines, please. Hit Enter between them.'];
+    var f = ls.map(function(x){ return words(x)[0]; });
+    return f.every(function(w){ return w === f[0]; }) ? [1, 'All ' + ls.length + ' lines open with "' + f[0] + '." Churchill would nod.'] : [0, 'Your lines start with different words. Make them open the same way.'];
+  },
+  epizeuxis: function(v){
+    var w = words(v);
+    for (var k = 0; k < w.length - 1; k++) if (w[k] === w[k + 1]) return [1, '"' + w[k] + '" twice in a row. Nailed it.'];
+    return [0, 'No word repeats back to back yet. Try "No, no, no..."'];
+  },
+  tmesis: function(v){
+    return /\b[a-z]{2,}-[a-z]{2,}-[a-z]{2,}\b/i.test(v) ? [1, 'Word, wedge, word. That\'s tmesis.'] : [0, 'Use the shape part-WORD-part, with hyphens. Like "un-flipping-believable."'];
+  },
+  asyndeton: function(v){
+    if (/\b(and|or|but|nor)\b/i.test(v)) return [0, 'Spotted a conjunction. Cut every "and," "or," and "but."'];
+    return (v.match(/,/g) || []).length >= 2 ? [1, 'No conjunctions, just commas. Fast and choppy.'] : [0, 'Give me at least three actions, split by commas.'];
+  },
+  hypophora: function(v){
+    return /\?\s*\S+\s+\S+/.test(v) ? [1, 'Asked and answered. That\'s hypophora.'] : [0, 'Ask a question (end it with ?), then answer it right after.'];
+  }
+};
+
+var TRY = {
+  mc: function(t, box, i, p){
+    var w = el('div', 'mc');
+    t.o.forEach(function(o){
+      var b = el('button', '', esc(o[0])); b.type = 'button';
+      b.addEventListener('click', function(){
+        w.querySelectorAll('button').forEach(function(x){ x.classList.remove('right', 'wrong'); });
+        b.classList.add(o[1] ? 'right' : 'wrong'); fb(p, o[1], o[2]); if (o[1]) crack(i);
+      });
+      w.append(b);
+    });
+    box.append(w);
+  },
+  spot: function(t, box, i, p){
+    var s = el('p', 'spot'), need = 0;
+    t.s.split(' ').forEach(function(tok, k){
+      if (k) s.append(' ');
+      var hit = tok[0] === '*'; if (hit) need++;
+      var b = el('button', 'tok', esc(tok.replace(/\*/g, ''))); b.type = 'button';
+      b.dataset.hit = hit ? 1 : 0; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.classList.remove('miss'); p.textContent = ''; });
+      s.append(b);
+    });
+    var c = el('button', 'btn', 'Check'); c.type = 'button';
+    c.addEventListener('click', function(){
+      var got = 0, extra = 0;
+      s.querySelectorAll('.tok').forEach(function(b){
+        var on = b.getAttribute('aria-pressed') === 'true', hit = b.dataset.hit === '1';
+        if (on && hit) got++; if (on && !hit){ extra++; b.classList.add('miss'); }
+      });
+      if (got === need && !extra){ fb(p, 1, need === 1 ? 'That\'s the one.' : 'All ' + need + '. Clean sweep.'); crack(i); }
+      else if (extra) fb(p, 0, 'The dashed words aren\'t part of it. Untap them.');
+      else fb(p, 0, got + ' of ' + need + ' found. Keep tapping.');
+    });
+    box.append(s, c);
+  },
+  sort: function(t, box, i, p){
+    var ol = el('ol', 'sort'); ol.setAttribute('aria-label', 'Reorderable list');
+    var order = t.items.map(function(_, k){ return k; });
+    order.reverse(); /* never starts correct */
+    order.forEach(function(k){ var li = el('li', '', '<span class="grip" aria-hidden="true">⋮⋮</span>' + esc(t.items[k])); li.tabIndex = 0; li.dataset.i = k; ol.append(li); });
+    function clear(){ ol.querySelectorAll('li').forEach(function(li){ li.classList.remove('right', 'wrong'); }); p.textContent = ''; }
+    ol.addEventListener('pointerdown', function(e){
+      var item = e.target.closest('li'); if (!item || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      e.preventDefault(); clear();
+      var grab = e.clientY - item.getBoundingClientRect().top;
+      item.setPointerCapture(e.pointerId); item.classList.add('drag');
+      function mid(x){ var r = x.getBoundingClientRect(); return r.top + r.height / 2; }
+      function move(ev){
+        item.style.transform = ''; var y = ev.clientY, moved = true;
+        while (moved){ moved = false; var n = item.nextElementSibling, q = item.previousElementSibling;
+          if (n && y > mid(n)){ ol.insertBefore(n, item); moved = true; } else if (q && y < mid(q)){ ol.insertBefore(item, q); moved = true; } }
+        item.style.transform = 'translateY(' + (y - grab - item.getBoundingClientRect().top) + 'px)';
+      }
+      function up(){ item.classList.remove('drag'); item.style.transform = ''; item.removeEventListener('pointermove', move); item.removeEventListener('pointerup', up); item.removeEventListener('pointercancel', up); }
+      item.addEventListener('pointermove', move); item.addEventListener('pointerup', up); item.addEventListener('pointercancel', up);
+    });
+    ol.addEventListener('keydown', function(e){
+      var item = e.target.closest('li'); if (!item) return;
+      if (e.key === 'ArrowUp' && item.previousElementSibling){ e.preventDefault(); clear(); ol.insertBefore(item, item.previousElementSibling); item.focus(); }
+      if (e.key === 'ArrowDown' && item.nextElementSibling){ e.preventDefault(); clear(); ol.insertBefore(item.nextElementSibling, item); item.focus(); }
+    });
+    var c = el('button', 'btn', 'Check my order'); c.type = 'button';
+    c.addEventListener('click', function(){
+      var lis = ol.querySelectorAll('li'), right = 0;
+      lis.forEach(function(li, k){ var ok = +li.dataset.i === k; li.classList.toggle('right', ok); li.classList.toggle('wrong', !ok); if (ok) right++; });
+      if (right === lis.length){ fb(p, 1, 'All in order.'); crack(i); } else fb(p, 0, right + ' of ' + lis.length + ' in the right spot. Move the red ones.');
+    });
+    box.append(el('p', '', '<span style="font-size:14px;color:var(--mute)">Drag the rows. Keyboard: tab to a row, then arrow up or down.</span>'), ol, c);
+  },
+  tiles: function(t, box, i, p){
+    var slots = el('div', 'slots'), bank = el('div', 'bank');
+    var pre = t.pre ? el('span', 'fixed', esc(t.pre)) : null, post = el('span', 'fixed', esc(t.post));
+    function redraw(){ slots.innerHTML = ''; if (pre) slots.append(pre); placed.forEach(function(b){ slots.append(b); }); slots.append(post); }
+    var placed = [];
+    t.tiles.forEach(function(w){
+      var b = el('button', 'tile', esc(w)); b.type = 'button'; b.dataset.w = w;
+      b.addEventListener('click', function(){
+        p.textContent = '';
+        var k = placed.indexOf(b);
+        if (k > -1){ placed.splice(k, 1); bank.append(b); } else { placed.push(b); }
+        redraw();
+      });
+      bank.append(b);
+    });
+    redraw();
+    var c = el('button', 'btn', 'Check'); c.type = 'button';
+    c.addEventListener('click', function(){
+      var got = placed.map(function(b){ return b.dataset.w; });
+      if (got.join('|') === t.ans.join('|')){ fb(p, 1, (t.pre ? t.pre + ' ' : '') + got.join(' ') + t.post); crack(i); }
+      else fb(p, 0, got.length < t.ans.length ? 'Use every tile.' : 'Not quite. Tap a placed tile to send it back.');
+    });
+    box.append(slots, bank, c);
+  },
+  pairs: function(t, box, i, p){
+    var g = el('div', 'pairs'), L = el('div', 'col'), R = el('div', 'col'), sel = null, done = 0;
+    var ridx = t.r.map(function(_, k){ return k; }); ridx.push(ridx.shift());
+    t.l.forEach(function(w, k){
+      var b = el('button', '', esc(w)); b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ if (b.classList.contains('matched')) return; L.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); sel = b; p.textContent = ''; });
+      L.append(b);
+    });
+    ridx.forEach(function(k){
+      var b = el('button', '', esc(t.r[k])); b.type = 'button'; b.dataset.k = k;
+      b.addEventListener('click', function(){
+        if (b.classList.contains('matched')) return;
+        if (!sel){ fb(p, 0, 'Pick from the left column first.'); return; }
+        if (sel.dataset.k === b.dataset.k){
+          sel.classList.add('matched'); b.classList.add('matched'); sel.setAttribute('aria-pressed', 'false'); sel = null; done++;
+          if (done === t.l.length){ fb(p, 1, 'All matched.'); crack(i); } else fb(p, 1, 'Match. ' + (t.l.length - done) + ' to go.');
+        } else { b.classList.add('wrong'); setTimeout(function(){ b.classList.remove('wrong'); }, 400); fb(p, 0, 'Not that one. Try again.'); }
+      });
+      R.append(b);
+    });
+    g.append(L, R); box.append(g);
+  },
+  build: function(t, box, i, p){
+    var f = t.area ? el('textarea') : el('input'); if (!t.area) f.type = 'text'; else f.rows = 3;
+    f.placeholder = t.ph; f.setAttribute('aria-label', 'Your attempt');
+    var c = el('button', 'btn', 'Check it'); c.type = 'button';
+    c.addEventListener('click', function(){ var r = CHECK[t.chk](f.value); fb(p, r[0], r[1]); if (r[0]) crack(i); });
+    box.append(f, c);
+  },
+  modal: function(t, box, i, p){
+    var f = el('textarea'); f.rows = 2; f.placeholder = t.ph; f.setAttribute('aria-label', 'Your attempt');
+    var c = el('button', 'btn', 'Peek at the model'); c.type = 'button'; c.disabled = true;
+    f.addEventListener('input', function(){ c.disabled = words(f.value).length < 5; });
+    c.addEventListener('click', function(){
+      document.getElementById('modelText').textContent = t.model;
+      var m = document.getElementById('modal'); m.showModal ? m.showModal() : m.setAttribute('open', '');
+      fb(p, 1, 'You tried first. That\'s the whole point.'); crack(i);
+    });
+    var rw = el('div', 'row'); rw.append(c, el('span', '', '<span style="font-size:14px;color:var(--mute)">Unlocks after five words.</span>')); box.append(f, rw);
+  }
+};
+
+/* ======================= BUILD THE PAGE ======================= */
+var chips = document.getElementById('chips'), host = document.getElementById('groups'), sheet = {};
+GROUPS.forEach(function(G){
+  var li = el('li', '', '<a href="#' + G.id + '">' + esc(G.name) + '</a>'); chips.append(li);
+  var sec = el('section', 'group'); sec.id = G.id;
+  sec.append(el('p', 'gk', G.k), el('h2', '', esc(G.name)), el('p', 'gs', esc(G.sub)));
+  host.append(sec);
+  G.sec = sec;
+});
+var total = 0;
+D.forEach(function(d, i){
+  total += d.count || 1;
+  var G = GROUPS.filter(function(g){ return g.id === d.g; })[0];
+  var a = el('article', 'dev reveal'); a.id = 'd' + i;
+  a.append(el('span', 'tag', '<b>UI: ' + esc(d.ui) + '</b>' + esc(d.why)));
+  var hd = el('div', 'hd'); hd.append(el('h3', '', esc(d.name)), el('span', 'num', '#' + (i + 1) + (d.count ? ' · ' + d.count + ' devices' : '')), el('span', 'got', 'Cracked'));
+  a.append(hd, el('p', 'def', esc(d.def)));
+  if (d.ex) a.append(el('div', 'ex', esc(d.ex) + (d.cite ? '<cite>' + esc(d.cite) + '</cite>' : '')));
+  if (d.say) a.append(sayBtn(d.ex));
+  if (d.demo){ var dm = el('div', 'demoarea'); DEMO[d.demo.t](d.demo, dm, i); a.append(dm); if (!d.ex && d.cite) a.append(el('p', '', '<cite style="font-size:13px;color:var(--mute);font-style:normal">' + esc(d.cite) + '</cite>')); }
+  var tr = el('div', 'try'), fbp = el('p', 'fb'); fbp.setAttribute('aria-live', 'polite');
+  tr.append(el('p', 'tq', '<b>Try it</b>' + esc(d.tr.q)));
+  TRY[d.tr.t](d.tr, tr, i, fbp); tr.append(fbp); a.append(tr);
+  if (d.more){ var det = el('details', '', '<summary>One more thing</summary><div class="body">' + esc(d.more) + '</div>'); a.append(det); }
+  if (cracked[i]) a.classList.add('cracked');
+  G.sec.append(a);
+  /* cheat sheet: group devices by UI pattern family */
+  var fam = d.ui.split(/ \(| \+ /)[0];
+  (sheet[fam] = sheet[fam] || []).push(d.name);
+});
+var dl = document.getElementById('sheet');
+Object.keys(sheet).sort().forEach(function(k){ dl.append(el('dt', '', esc(k)), el('dd', '', esc(sheet[k].join(', ')))); });
+drawCount();
+document.title = 'Rhetoric Demo | ' + total + ' devices, each with its own UI move';
+
+/* ======================= PAGE-WIDE BITS ======================= */
+var sw = document.getElementById('tagSwitch');
+sw.addEventListener('click', function(){ var on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on); document.body.classList.toggle('notags', !on); });
+var bar = document.getElementById('bar'), ticking = false;
+function frame(){ ticking = false; var m = document.documentElement.scrollHeight - innerHeight; bar.style.width = (m > 0 ? scrollY / m * 100 : 0) + '%'; }
+addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
+frame();
+var modal = document.getElementById('modal');
+document.getElementById('closeModal').addEventListener('click', function(){ modal.close ? modal.close() : modal.removeAttribute('open'); });
+modal.addEventListener('click', function(e){ if (e.target === modal) modal.close(); });
+if ('IntersectionObserver' in window && !reduce){
+  document.documentElement.classList.add('can-reveal');
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.08, rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(x){ io.observe(x); });
+}
+</script>
+</body></html>
